@@ -6,7 +6,7 @@
 # ============================================================================
 # STAGE 1: Dependencies
 # ============================================================================
-FROM node:20-alpine AS deps
+FROM node:26-alpine AS deps
 
 # Install build dependencies for native modules
 RUN apk add --no-cache libc6-compat python3 make g++
@@ -22,7 +22,7 @@ RUN npm ci --include=dev --legacy-peer-deps
 # ============================================================================
 # STAGE 2: Builder
 # ============================================================================
-FROM node:20-alpine AS builder
+FROM node:26-alpine AS builder
 
 WORKDIR /app
 
@@ -39,7 +39,7 @@ RUN npm prune --production
 # ============================================================================
 # STAGE 3: Production Runner
 # ============================================================================
-FROM node:20-alpine AS runner
+FROM node:26-alpine AS runner
 
 # Security: Create non-root user
 RUN addgroup --system --gid 1001 nodejs
