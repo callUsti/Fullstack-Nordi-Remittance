@@ -111,7 +111,7 @@ const HeroCarousel: React.FC = () => {
       <section 
         className={cn(
           "relative w-full overflow-hidden bg-slate-900",
-          "h-[44vh] min-h-[320px] max-h-[400px] sm:h-[70vh] sm:min-h-0 sm:max-h-none md:h-[80vh] lg:h-[90vh]"
+          "h-[56vh] min-h-[420px] max-h-[520px] sm:h-[70vh] sm:min-h-0 sm:max-h-none md:h-[80vh] lg:h-[90vh]"
         )}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
