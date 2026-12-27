@@ -145,8 +145,8 @@ const HeroCarousel: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className={cn(
-                    "max-w-[94%] sm:max-w-xl md:max-w-2xl lg:max-w-3xl",
-                    "p-3 sm:p-6 md:p-8 lg:p-10",
+                    "max-w-[88%] sm:max-w-xl md:max-w-2xl lg:max-w-3xl",
+                    "p-2.5 sm:p-6 md:p-8 lg:p-10",
                     "bg-white/5 sm:bg-white/10 backdrop-blur-[2px] sm:backdrop-blur-md",
                     "border border-white/10 rounded-lg sm:rounded-2xl"
                   )}
@@ -154,9 +154,9 @@ const HeroCarousel: React.FC = () => {
                   {/* Heading */}
                   <h1
                     className={cn(
-                      "font-medium text-white leading-[1.15] sm:leading-[1.1] tracking-tight sm:tracking-tighter uppercase",
-                      "text-base sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl",
-                      "mb-2 sm:mb-6"
+                      "font-medium text-white leading-[1.2] sm:leading-[1.1] tracking-tight sm:tracking-tighter uppercase",
+                      "text-xs sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl",
+                      "mb-1.5 sm:mb-6"
                     )}
                   >
                     {slides[currentIndex].heading}
@@ -166,9 +166,9 @@ const HeroCarousel: React.FC = () => {
                   <p
                     className={cn(
                       "text-neutral-200 sm:text-neutral-300 leading-snug sm:leading-relaxed font-normal sm:font-medium opacity-90",
-                      "text-[11px] sm:text-base md:text-lg lg:text-xl",
-                      "mb-3 sm:mb-8 md:mb-10",
-                      "line-clamp-2 sm:line-clamp-none max-w-[96%] sm:max-w-full"
+                      "text-[10px] sm:text-base md:text-lg lg:text-xl",
+                      "mb-2 sm:mb-8 md:mb-10",
+                      "line-clamp-2 sm:line-clamp-none max-w-full"
                     )}
                   >
                     {slides[currentIndex].description}
@@ -177,10 +177,10 @@ const HeroCarousel: React.FC = () => {
                   {/* CTA Button */}
                   <Button
                     size={isMobile ? "sm" : "md"}
-                    className="bg-primary-500 hover:bg-primary-600 dark:bg-primary-600 dark:hover:bg-primary-500 text-white text-[11px] sm:text-sm h-7 sm:h-10 px-2.5 sm:px-4 font-normal sm:font-medium"
+                    className="bg-primary-500 hover:bg-primary-600 dark:bg-primary-600 dark:hover:bg-primary-500 text-white text-[10px] sm:text-sm h-6 sm:h-10 px-2 sm:px-4 font-normal sm:font-medium"
                   >
                     {branding.brandName} Access
-                    <ArrowRight className="ml-1.5 sm:ml-2 w-3 h-3 sm:w-4 sm:h-4" />
+                    <ArrowRight className="ml-1 sm:ml-2 w-2.5 h-2.5 sm:w-4 sm:h-4" />
                   </Button>
                 </motion.div>
               </div>

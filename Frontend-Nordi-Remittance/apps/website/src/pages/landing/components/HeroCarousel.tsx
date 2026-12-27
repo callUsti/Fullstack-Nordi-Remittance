@@ -150,7 +150,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
   return (
     <section
-      className={cn("relative h-[46vh] sm:h-[85vh] max-h-[900px] min-h-[300px] sm:min-h-[500px] w-full overflow-hidden", className)}
+      className={cn("relative h-[62vh] min-h-[440px] max-h-[540px] sm:h-[85vh] sm:max-h-[900px] sm:min-h-[500px] w-full overflow-hidden", className)}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -183,19 +183,19 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             variants={contentVariants}
             initial="hidden"
             animate="visible"
-            className="max-w-xl lg:max-w-2xl"
+            className="max-w-[62%] sm:max-w-xl lg:max-w-2xl"
           >
             {/* Content Card with glassmorphism */}
-            <div className="rounded-2xl border border-white/20 bg-white/10 p-6 sm:p-8 lg:backdrop-blur-md">
-              <h1 className="mb-4 text-xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl xl:text-5xl">
+            <div className="rounded-xl sm:rounded-2xl border border-white/20 bg-white/10 p-3 sm:p-8 lg:backdrop-blur-md">
+              <h1 className="mb-1.5 sm:mb-4 text-xs font-medium sm:font-bold leading-snug sm:leading-tight text-white sm:text-3xl lg:text-4xl xl:text-5xl">
                 {currentSlide.heading}
               </h1>
-              <p className="mb-6 text-sm leading-relaxed text-white/80 sm:text-base lg:text-lg">
+              <p className="mb-2.5 sm:mb-6 text-[10px] font-normal leading-snug sm:leading-relaxed text-white/80 line-clamp-3 sm:line-clamp-none sm:text-base lg:text-lg">
                 {currentSlide.description}
               </p>
 
               {currentSlide.ctaText && (
-                <Button variant="primary" size="lg" className="bg-amber-500 text-black hover:bg-amber-600">
+                <Button variant="primary" size="lg" className="bg-amber-500 text-black hover:bg-amber-600 text-[10px] sm:text-sm h-7 sm:h-11 px-2.5 sm:px-6 font-normal sm:font-medium">
                   {currentSlide.ctaText}
                 </Button>
               )}
