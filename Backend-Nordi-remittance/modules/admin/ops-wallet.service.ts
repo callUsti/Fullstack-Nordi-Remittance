@@ -879,7 +879,7 @@ export class OpsWalletService {
         application.status = 'approved';
         application.reviewedAt = new Date();
         application.reviewedBy = currentUserId;
-        application.walletId = String(existingWallet._id);
+        application.walletId = String(existingWallet._id) as any;
         application.walletNumber = existingWallet.walletNumber;
         await application.save({ session });
         await session.commitTransaction();
@@ -928,7 +928,7 @@ export class OpsWalletService {
       application.status = 'approved';
       application.reviewedAt = new Date();
       application.reviewedBy = currentUserId;
-      application.walletId = String(wallet._id);
+      application.walletId = String(wallet._id) as any;
       application.walletNumber = wallet.walletNumber;
       if (defaultInterestRate && !application.interestRate) {
         application.interestRate = defaultInterestRate;

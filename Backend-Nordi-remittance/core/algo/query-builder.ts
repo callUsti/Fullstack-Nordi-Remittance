@@ -1,5 +1,3 @@
-import { FilterQuery } from 'mongoose';
-
 /**
  * Normalizes pagination parameters and calculates skip value.
  */
@@ -24,7 +22,7 @@ export function buildTextSearchQuery(
   searchTerm: string,
   fields: string[],
   mode: 'startsWith' | 'contains' = 'startsWith',
-): FilterQuery<any> {
+): Record<string, any> {
   const q = searchTerm.trim();
   if (!q) return {};
 

@@ -198,7 +198,7 @@ export async function getLegalDocumentById(
       else throw new ValidationError("Document ID or document type is required");
     }
 
-    const docType = normalizeDocType(rawId);
+    const docType = normalizeDocType(Array.isArray(rawId) ? rawId[0] : rawId);
 
     let document = await LegalDocuments.findOne({
       $or: [
@@ -251,7 +251,7 @@ export async function getLegalDocumentByType(
       throw new ValidationError("Document type is required");
     }
 
-    const docType = normalizeDocType(rawType);
+    const docType = normalizeDocType(Array.isArray(rawType) ? rawType[0] : rawType);
 
     let document = await LegalDocuments.findOne({
       documentType: docType,

@@ -21,7 +21,7 @@ function getWalletTotalBalance(wallet: any): number {
     return total;
   }
   if (wallet.balances && typeof wallet.balances === 'object') {
-    return Object.values(wallet.balances).reduce((sum: number, val: any) => sum + (Number(val) || 0), 0);
+    return Object.values(wallet.balances).reduce<number>((sum, val) => sum + (Number(val) || 0), 0);
   }
   return 0;
 }

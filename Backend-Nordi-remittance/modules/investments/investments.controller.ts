@@ -988,7 +988,7 @@ export async function buyAsset(
 
       // If requested currency (USD) balance is insufficient, check if wallet has another currency with sufficient balance
       if (walletBalance < deductAmount && wallet.balances) {
-        const entries =
+        const entries: [string, any][] =
           wallet.balances instanceof Map
             ? Array.from(wallet.balances.entries())
             : Object.entries(wallet.balances);
@@ -1693,7 +1693,7 @@ export async function exchangeForexWallet(
     }
 
     const reference = generateReferenceNumber();
-    const transaction = await Transactions.create(
+    const txDocs = (await Transactions.create(
       [
         {
           wallet: sourceWallet._id,
@@ -1710,15 +1710,16 @@ export async function exchangeForexWallet(
           initiatedBy: req.user.userId,
           description: `FX Exchange: ${amount} ${fromCurrency} → ${conversion.netConvertedAmount} ${toCurrency} @ ${conversion.rate}`,
         },
-      ],
+      ] as any,
       { session },
-    );
+    )) as any[];
+    const txId = txDocs?.[0]?._id;
 
     await LedgerEntries.create(
       [
         {
           wallet: sourceWallet._id,
-          transaction: transaction[0]._id,
+          transaction: txId,
           entryType: "debit",
           amount,
           currency: fromCurrency,
@@ -1728,7 +1729,7 @@ export async function exchangeForexWallet(
         },
         {
           wallet: destWallet._id,
-          transaction: transaction[0]._id,
+          transaction: txId,
           entryType: "credit",
           amount: conversion.netConvertedAmount,
           currency: toCurrency,
@@ -1759,7 +1760,7 @@ export async function exchangeForexWallet(
         exchange: {
           reference,
           ...conversion,
-          transactionId: transaction[0]._id,
+          transactionId: txId,
         },
       },
       `Exchanged ${amount} ${fromCurrency} to ${conversion.netConvertedAmount} ${toCurrency}`,

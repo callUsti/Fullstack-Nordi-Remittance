@@ -3,7 +3,7 @@
 // Builds consistent connection options for plain Redis and BullMQ
 // ============================================================================
 import Redis, { type RedisOptions } from 'ioredis';
-import { createRetryStrategy } from '../core/network/retry.ts';
+import { createRetryStrategy } from '../core/network/retry.js';
 
 // ============================================================================
 // TYPES

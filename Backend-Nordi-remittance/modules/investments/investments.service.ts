@@ -438,7 +438,7 @@ export async function syncCryptoMarket(force = false): Promise<{
   }));
 
   if (bulkOps.length > 0) {
-    await Assets.bulkWrite(bulkOps, { ordered: false }).catch(() => {});
+    await Assets.bulkWrite(bulkOps as any[], { ordered: false }).catch(() => {});
   }
 
   lastCryptoSync = now;
@@ -581,7 +581,7 @@ export async function syncForexMarket(force = false): Promise<{
   }));
 
   if (bulkOps.length > 0) {
-    await Assets.bulkWrite(bulkOps, { ordered: false }).catch(() => {});
+    await Assets.bulkWrite(bulkOps as any[], { ordered: false }).catch(() => {});
   }
 
   lastForexSync = now;

@@ -71,8 +71,7 @@ down-v: ## Stop all dev services and remove volumes (destructive)
 dev: up ## Alias for 'make up'
 
 # ── Local Development (No Docker) ─────────────────────────────────────────────
-
-dev-local: ## Start Backend API and Website Frontend locally (Kafka disabled)
+: ## Start Backend API and Website Frontend locally (Kafka disabled)
 	@powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\dev-local.ps1"
 
 # dev-local-init: ## Re-initialize local KRaft storage and recreate all Kafka topics

@@ -118,7 +118,7 @@ export class OpsLoanService {
 
         try {
           const emailContent = emailGenerator.loanApplicationEmail({
-            applicantName: user.firstName,
+            applicantName: String(user.firstName || 'Customer'),
             status: 'approved',
             currency: loan.currency || 'USD',
             amount: String(finalAmount),
@@ -198,13 +198,13 @@ export class OpsLoanService {
 
       try {
         const emailContent = emailGenerator.loanApplicationEmail({
-          applicantName: user.firstName,
+          applicantName: String(user.firstName || 'Customer'),
           status: 'rejected',
-          currency: application.currency || 'USD',
+          currency: (application as any).currency || 'USD',
           amount: String(application.requestedAmount),
           requestedAmount: String(application.requestedAmount),
           loanType: application.loanType || 'Personal Loan',
-          term: application.termMonths,
+          term: (application as any).termMonths || application.term || 12,
           applicationId: String(application._id)
         });
         await queueTemplatedMail(String(user.email), emailContent);
