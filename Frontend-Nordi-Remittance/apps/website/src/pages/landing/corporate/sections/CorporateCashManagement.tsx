@@ -143,7 +143,7 @@ const CorporateCashManagement: React.FC = () => {
                 <feature.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <p className="font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{feature.title}</p>
+                <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{feature.title}</p>
                 <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 leading-tight">{feature.value}</p>
               </div>
             </div>
@@ -151,7 +151,7 @@ const CorporateCashManagement: React.FC = () => {
         </motion.div>
 
         {/* Solutions Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6 mb-6 sm:mb-12">
           {cashSolutions.map((solution, index) => (
             <motion.div
               key={solution.id}
@@ -193,11 +193,11 @@ const CorporateCashManagement: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative p-8 rounded-2xl bg-gradient-to-br from-teal-600 to-teal-800 text-white overflow-hidden"
+          className="relative p-4 sm:p-8 rounded-2xl bg-gradient-to-br from-teal-600 to-teal-800 text-white overflow-hidden"
         >
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
           
-          <div className="relative grid lg:grid-cols-2 gap-8 items-center">
+          <div className="relative grid lg:grid-cols-2 gap-4 sm:gap-8 items-center">
             <div>
               <h3 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4 leading-tight">Enterprise Treasury Platform</h3>
               <p className="text-sm sm:text-base text-teal-100 mb-6 sm:mb-8 leading-relaxed max-w-lg">
@@ -205,11 +205,11 @@ const CorporateCashManagement: React.FC = () => {
                 workstations through our unified platform with seamless API integration.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                <Button variant="primary" className="w-full sm:w-auto bg-white dark:bg-neutral-800 text-teal-700 hover:bg-teal-50 text-sm py-2.5 sm:py-3 px-6">
+                <Button variant="primary" className="w-full sm:w-auto bg-white dark:bg-neutral-800 text-teal-700 hover:bg-teal-50 text-sm py-2.5 sm:py-3 px-4 sm:px-6">
                   Request Demo
                   <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-1.5 sm:ml-2" />
                 </Button>
-                <Button variant="outline" className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10 text-sm py-2.5 sm:py-3 px-6">
+                <Button variant="outline" className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10 text-sm py-2.5 sm:py-3 px-4 sm:px-6">
                   View API Docs
                 </Button>
               </div>
@@ -222,8 +222,8 @@ const CorporateCashManagement: React.FC = () => {
                 { label: "Uptime SLA", value: "99.99%" },
               ].map((stat) => (
                 <div key={stat.label} className="p-3 sm:p-4 rounded-xl bg-white/10 text-center">
-                  <p className="text-xl sm:text-2xl font-semibold text-white">{stat.value}</p>
-                  <p className="text-[10px] sm:text-xs text-teal-200 mt-1 uppercase tracking-wider font-medium">{stat.label}</p>
+                  <p className="text-xl sm:text-2xl font-normal sm:font-semibold text-white">{stat.value}</p>
+                  <p className="text-[10px] sm:text-xs text-teal-200 mt-1 uppercase tracking-wider font-normal sm:font-medium">{stat.label}</p>
                 </div>
               ))}
             </div>

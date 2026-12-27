@@ -76,7 +76,7 @@ const ContactHero: React.FC = () => {
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/30 rounded-full blur-3xl" />
 
       <Container className="relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-5 sm:gap-12 items-center">
           {/* Content */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -93,7 +93,7 @@ const ContactHero: React.FC = () => {
                 to Help
               </span>
             </h1>
-            <p className="text-lg text-teal-100 mb-8 max-w-xl">
+            <p className="text-sm sm:text-lg text-teal-100 mb-4 sm:mb-8 max-w-xl">
               Get in touch with our customer support team. We're available 24/7 
               to assist you with any questions, concerns, or feedback.
             </p>
@@ -130,10 +130,10 @@ const ContactHero: React.FC = () => {
                         : contact.icon}
                     </div>
                     <div>
-                      <p className="text-[10px] sm:text-xs text-teal-300 font-medium uppercase tracking-widest mb-1">{contact.label}</p>
-                      <p className="text-sm sm:text-base font-medium text-white tracking-tight">{contact.value}</p>
+                      <p className="text-[10px] sm:text-xs text-teal-300 font-normal sm:font-medium uppercase tracking-widest mb-1">{contact.label}</p>
+                      <p className="text-sm sm:text-base font-normal sm:font-medium text-white tracking-tight">{contact.value}</p>
                       {contact.subtext && (
-                        <p className="text-[10px] sm:text-xs text-teal-400 font-medium opacity-80">{contact.subtext}</p>
+                        <p className="text-[10px] sm:text-xs text-teal-400 font-normal sm:font-medium opacity-80">{contact.subtext}</p>
                       )}
                     </div>
                   </div>

@@ -124,7 +124,7 @@ const Xtravaganza: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-sm font-medium mb-4">
             <PartyPopper className="w-4 h-4" />
@@ -133,7 +133,7 @@ const Xtravaganza: React.FC = () => {
           <h2 className="text-3xl lg:text-5xl font-bold text-white mb-4">
             Bank More, <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-pink-300">Win More!</span>
           </h2>
-          <p className="text-lg text-purple-100">
+          <p className="text-sm sm:text-lg text-purple-100">
             Every transaction brings you closer to amazing rewards. 
             Earn points, climb tiers, and unlock exclusive benefits.
           </p>
@@ -152,8 +152,8 @@ const Xtravaganza: React.FC = () => {
             { value: "10K+", label: "Winners" },
           ].map((stat) => (
             <div key={stat.label} className="text-center p-4 sm:p-6 rounded-2xl bg-white/10 backdrop-blur-md border border-white/10 shadow-2xl">
-              <p className="text-xl sm:text-3xl font-bold text-white tabular-nums tracking-tighter">{stat.value}</p>
-              <p className="text-[10px] sm:text-xs text-purple-200 font-medium uppercase tracking-widest mt-1">{stat.label}</p>
+              <p className="text-xl sm:text-3xl font-normal sm:font-bold text-white tabular-nums tracking-tighter">{stat.value}</p>
+              <p className="text-[10px] sm:text-xs text-purple-200 font-normal sm:font-medium uppercase tracking-widest mt-1">{stat.label}</p>
             </div>
           ))}
         </motion.div>
@@ -169,7 +169,7 @@ const Xtravaganza: React.FC = () => {
             <div
               key={tier.name}
               className={cn(
-                "relative p-8 rounded-[2.5rem] overflow-hidden group transition-all duration-500",
+                "relative p-4 sm:p-8 rounded-[2.5rem] overflow-hidden group transition-all duration-500",
                 "bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl hover:bg-white/15",
                 index === 2 && "lg:scale-110 lg:-translate-y-2 lg:z-20 border-white/40"
               )}
@@ -186,7 +186,7 @@ const Xtravaganza: React.FC = () => {
               </div>
 
               <div className="flex items-baseline gap-2 mb-6">
-                <span className="text-3xl font-bold text-white tracking-tighter">
+                <span className="text-lg sm:text-3xl font-bold text-white tracking-tighter">
                   {tier.pointsRequired === "0" ? "FREE" : tier.pointsRequired}
                 </span>
                 <span className="text-[10px] text-white/50 font-medium uppercase tracking-widest">Points Threshold</span>
@@ -207,17 +207,17 @@ const Xtravaganza: React.FC = () => {
         </motion.div>
 
         {/* How to Earn & Redeem */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8">
           {/* How to Earn */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20"
+            className="p-3.5 sm:p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20"
           >
             <div className="flex items-center gap-2 mb-4">
               <Zap className="w-5 h-5 text-amber-400" />
-              <h3 className="text-xl font-semibold text-white">How to Earn Points</h3>
+              <h3 className="text-sm sm:text-xl font-semibold text-white">How to Earn Points</h3>
             </div>
             <div className="space-y-3">
               {earnMethods.map((method) => (
@@ -226,7 +226,7 @@ const Xtravaganza: React.FC = () => {
                     {method.icon}
                   </div>
                   <div className="flex-1">
-                    <p className="font-medium text-white">{method.action}</p>
+                    <p className="font-normal sm:font-medium text-white">{method.action}</p>
                     <p className="text-sm text-purple-200">{method.points}</p>
                   </div>
                 </div>
@@ -239,11 +239,11 @@ const Xtravaganza: React.FC = () => {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20"
+            className="p-3.5 sm:p-6 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20"
           >
             <div className="flex items-center gap-2 mb-4">
               <Gift className="w-5 h-5 text-pink-400" />
-              <h3 className="text-xl font-semibold text-white">Redeem Your Points</h3>
+              <h3 className="text-sm sm:text-xl font-semibold text-white">Redeem Your Points</h3>
             </div>
             <div className="grid grid-cols-2 gap-3">
               {redemptionOptions.map((option) => (
@@ -276,7 +276,7 @@ const Xtravaganza: React.FC = () => {
           viewport={{ once: true }}
           className="mt-12 sm:mt-20 text-center"
         >
-          <div className="inline-flex flex-col sm:flex-row items-center gap-6 p-6 sm:p-8 rounded-[3rem] bg-white/10 backdrop-blur-md border border-white/20 shadow-3xl">
+          <div className="inline-flex flex-col sm:flex-row items-center gap-3 sm:gap-6 p-6 sm:p-8 rounded-[3rem] bg-white/10 backdrop-blur-md border border-white/20 shadow-3xl">
             <div className="flex -space-x-4">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div
@@ -288,8 +288,8 @@ const Xtravaganza: React.FC = () => {
               ))}
             </div>
             <div className="text-center sm:text-left">
-              <p className="text-lg sm:text-xl font-semibold text-white uppercase tracking-tighter">Join 2M+ Legacy Earners</p>
-              <p className="text-xs sm:text-sm text-purple-200 font-medium uppercase tracking-widest">Your first 1,000 points await your command!</p>
+              <p className="text-lg sm:text-xl font-normal sm:font-semibold text-white uppercase tracking-tighter">Join 2M+ Legacy Earners</p>
+              <p className="text-xs sm:text-sm text-purple-200 font-normal sm:font-medium uppercase tracking-widest">Your first 1,000 points await your command!</p>
             </div>
             <Button variant="secondary" size="lg" className="w-full sm:w-auto bg-white text-purple-900 font-medium py-4 px-10 rounded-2xl shadow-2xl hover:scale-105 transition-transform uppercase tracking-widest text-xs">
               <Users className="w-5 h-5 mr-3" />

@@ -142,7 +142,7 @@ const CorporateLoans: React.FC = () => {
         </motion.div>
 
         {/* Loan Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6 mb-6 sm:mb-12">
           {loanProducts.map((product, index) => (
             <motion.div
               key={product.id}
@@ -167,16 +167,16 @@ const CorporateLoans: React.FC = () => {
               {/* Key Metrics */}
               <div className="grid grid-cols-3 gap-1 sm:gap-3 p-3 sm:p-4 rounded-xl bg-slate-50 dark:bg-neutral-900 mb-4 border border-slate-100 dark:border-neutral-700 shadow-inner">
                 <div className="text-center">
-                  <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-medium mb-1">Amount</p>
-                  <p className="text-[11px] sm:text-sm font-medium text-neutral-900 dark:text-white leading-tight">{product.amount}</p>
+                  <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-normal sm:font-medium mb-1">Amount</p>
+                  <p className="text-[11px] sm:text-sm font-normal sm:font-medium text-neutral-900 dark:text-white leading-tight">{product.amount}</p>
                 </div>
                 <div className="text-center border-x border-slate-200 dark:border-neutral-700 px-1">
-                  <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-medium mb-1">Tenor</p>
-                  <p className="text-[11px] sm:text-sm font-medium text-neutral-900 dark:text-white leading-tight">{product.tenor}</p>
+                  <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-normal sm:font-medium mb-1">Tenor</p>
+                  <p className="text-[11px] sm:text-sm font-normal sm:font-medium text-neutral-900 dark:text-white leading-tight">{product.tenor}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-medium mb-1">Rate</p>
-                  <p className="text-[11px] sm:text-sm font-medium text-neutral-900 dark:text-white leading-tight">{product.rate}</p>
+                  <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-normal sm:font-medium mb-1">Rate</p>
+                  <p className="text-[11px] sm:text-sm font-normal sm:font-medium text-neutral-900 dark:text-white leading-tight">{product.rate}</p>
                 </div>
               </div>
 
@@ -226,7 +226,7 @@ const CorporateLoans: React.FC = () => {
                   <span>Competitive Rates</span>
                 </div>
               </div>
-              <Button variant="primary" size="lg" className="w-full sm:w-auto bg-rose-600 hover:bg-rose-700 text-sm py-2.5 sm:py-3 px-8">
+              <Button variant="primary" size="lg" className="w-full sm:w-auto bg-rose-600 hover:bg-rose-700 text-sm py-2.5 sm:py-3 px-4 sm:px-8">
                 Start Application
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
               </Button>
@@ -242,7 +242,7 @@ const CorporateLoans: React.FC = () => {
                       {step.step}
                     </div>
                     <div className="ml-5 sm:ml-6">
-                      <p className="text-[13px] sm:text-base font-semibold leading-tight">{step.title}</p>
+                      <p className="text-[13px] sm:text-base font-normal sm:font-semibold leading-tight">{step.title}</p>
                       <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 leading-tight">{step.duration}</p>
                     </div>
                   </div>

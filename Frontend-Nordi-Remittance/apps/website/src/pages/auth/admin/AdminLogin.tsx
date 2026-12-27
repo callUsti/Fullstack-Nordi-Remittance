@@ -19,6 +19,7 @@ import { TokenManager } from "../../../core/api/client";
 import { processAuthSyncResponse } from "../../../core/auth/clerkSync.helper";
 import { loginSchema, type LoginFormData } from "@utils/validators/auth.validators";
 import { Logo } from "@components/shared";
+import { useBranding } from "@hooks/queries/useBranding";
 
 // ============================================================================
 // ANIMATION VARIANTS
@@ -51,6 +52,7 @@ const FeaturePill: React.FC<{ icon: React.ReactNode; text: string }> = ({ icon, 
 // ============================================================================
 const AdminLogin = () => {
   const navigate = useNavigate();
+  const { branding } = useBranding();
   const { setAuthenticated } = useAuthStore();
   const loginMutation = useAdminLogin();
   const clerkSyncAdminMutation = useClerkSyncAdmin();
@@ -359,7 +361,7 @@ const AdminLogin = () => {
           transition={{ delay: 0.7 }}
           className="mt-auto pt-8 text-center text-xs text-neutral-500 dark:text-neutral-400"
         >
-          <p>&copy; {new Date().getFullYear()} Nordea Bank PLC. (Licensed by the International Monetary Fund)</p>
+          <p>&copy; {new Date().getFullYear()} {branding.fullName}. (Licensed by the International Monetary Fund)</p>
           <div className="mt-2 flex items-center justify-center gap-4">
             <Link to="/privacy" className="transition-colors hover:text-primary-600 dark:hover:text-primary-400">
               Privacy Policy

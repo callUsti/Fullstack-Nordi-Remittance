@@ -75,7 +75,7 @@ const CustomerFeedback: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 dark:bg-indigo-800/30 text-indigo-700 text-sm font-medium mb-4">
             <MessageSquare className="w-4 h-4" />
@@ -84,7 +84,7 @@ const CustomerFeedback: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Your Voice Matters
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             We continuously improve based on your feedback. Share your thoughts, 
             suggestions, or concerns and help us serve you better.
           </p>
@@ -99,8 +99,8 @@ const CustomerFeedback: React.FC = () => {
         >
           {feedbackStats.map((stat) => (
             <div key={stat.label} className="text-center p-4 sm:p-6 rounded-2xl bg-indigo-50 dark:bg-indigo-900/10 border border-indigo-100 dark:border-indigo-800/30 shadow-sm hover:shadow-xl transition-all">
-              <p className="text-xl sm:text-3xl font-bold text-indigo-600 dark:text-indigo-400 tabular-nums tracking-tighter">{stat.value}</p>
-              <p className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-widest mt-1">{stat.label}</p>
+              <p className="text-xl sm:text-3xl font-normal sm:font-bold text-indigo-600 dark:text-indigo-400 tabular-nums tracking-tighter">{stat.value}</p>
+              <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium uppercase tracking-widest mt-1">{stat.label}</p>
             </div>
           ))}
         </motion.div>
@@ -112,9 +112,9 @@ const CustomerFeedback: React.FC = () => {
           viewport={{ once: true }}
           className="max-w-2xl mx-auto"
         >
-          <form onSubmit={handleSubmit} className="p-6 rounded-2xl bg-slate-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700">
+          <form onSubmit={handleSubmit} className="p-3.5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700">
             {/* Category Selection */}
-            <div className="mb-8">
+            <div className="mb-4 sm:mb-8">
               <label className="block text-[10px] sm:text-xs font-medium text-neutral-400 uppercase tracking-widest mb-4">
                 Transmission Source
               </label>
@@ -224,7 +224,7 @@ const CustomerFeedback: React.FC = () => {
           viewport={{ once: true }}
           className="mt-12 max-w-2xl mx-auto"
         >
-          <h3 className="text-lg font-semibold text-neutral-900 dark:text-white mb-4 text-center">
+          <h3 className="text-sm sm:text-lg font-semibold text-neutral-900 dark:text-white mb-4 text-center">
             Recent Improvements Based on Your Feedback
           </h3>
           <div className="space-y-3">

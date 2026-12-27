@@ -9,6 +9,7 @@ import { Card } from "@components/ui/Card";
 import { Avatar } from "@components/ui/Avatar";
 import { Linkedin, Twitter, Mail } from "lucide-react";
 import Images from "@constants/images";
+import { useBranding } from "@hooks/queries/useBranding";
 
 // ========================
 // TYPES
@@ -89,7 +90,7 @@ interface TeamMemberCardProps {
 const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member }) => {
   return (
     <motion.div variants={itemVariants}>
-      <Card variant="default" hoverable className="h-full p-6 text-center">
+      <Card variant="default" hoverable className="h-full p-3.5 sm:p-6 text-center">
         {/* Avatar */}
         <div className="mb-4 flex justify-center">
           <Avatar src={member.image} name={member.name} size="xl" className="h-24 w-24 sm:h-28 sm:w-28" />
@@ -97,7 +98,7 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member }) => {
 
         {/* Info */}
         <h3 className="mb-1 text-lg font-semibold text-neutral-900 dark:text-white sm:text-xl">{member.name}</h3>
-        <p className="mb-3 text-sm font-medium text-primary-600">{member.role}</p>
+        <p className="mb-3 text-sm font-normal sm:font-medium text-primary-600">{member.role}</p>
 
         {member.bio && <p className="mb-4 line-clamp-2 text-sm text-neutral-500 dark:text-neutral-400">{member.bio}</p>}
 
@@ -145,6 +146,7 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member }) => {
 // MAIN COMPONENT
 // ========================
 export const TeamSection: React.FC = () => {
+  const { branding } = useBranding();
   return (
     <Section id="team" background="light" size="lg">
       <Container>
@@ -158,7 +160,7 @@ export const TeamSection: React.FC = () => {
         >
           <span className="mb-2 block text-sm font-semibold uppercase tracking-wider text-primary-600">Our Team</span>
           <h2 className="mb-4 text-2xl font-bold text-neutral-900 dark:text-white sm:text-3xl lg:text-4xl">
-            Meet the experts behind Nordea Remit
+            Meet the experts behind {branding.brandName} Remit
           </h2>
           <p className="mx-auto max-w-xl text-sm text-neutral-500 dark:text-neutral-400 sm:text-base">
             Our dedicated team of professionals works tirelessly to provide you with the best money transfer experience.

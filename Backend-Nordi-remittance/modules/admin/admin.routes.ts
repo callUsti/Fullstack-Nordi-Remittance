@@ -17,6 +17,7 @@ import {
   requestLoggingMiddleware,
   auditLogMiddleware,
 } from "../../middleware/core.middleware.js";
+import { upload, multerErrorHandler } from "../../services/cloudinary.service.js";
 
 const router = Router();
 
@@ -34,6 +35,13 @@ router.use(sanitizeInput);
  * @access  Public
  */
 router.post("/login", authRateLimit, AdminController.adminLogin);
+
+/**
+ * @route   GET /api/v1/admin/branding
+ * @desc    Get public site branding (logo URL, brand name, short name, tagline, support email)
+ * @access  Public
+ */
+router.get("/branding", AdminController.getBranding);
 
 // ============================================================================
 // PROTECTED ADMIN ROUTES
@@ -242,6 +250,19 @@ router.put(
   // auditLogMiddleware('update_system_setting'),
   auditLogMiddleware,
   AdminController.updateSystemSetting,
+);
+
+/**
+ * @route   PUT /api/v1/admin/branding
+ * @desc    Update site branding (name, logo URL, or upload logo image)
+ * @access  Admin
+ */
+router.put(
+  "/branding",
+  upload.single("logo"),
+  multerErrorHandler,
+  auditLogMiddleware,
+  AdminController.updateBranding,
 );
 
 // ============================================================================

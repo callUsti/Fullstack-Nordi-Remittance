@@ -177,19 +177,19 @@ const Rewards: React.FC = () => {
             </div>
 
             {/* Stats */}
-            <div className="mt-8 flex items-center gap-6 p-4 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700">
+            <div className="mt-8 flex items-center gap-3 sm:gap-6 p-4 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700">
               <div>
-                <div className="text-2xl font-semibold text-indigo-600">$125M+</div>
+                <div className="text-base sm:text-2xl font-semibold text-indigo-600">$125M+</div>
                 <div className="text-xs text-neutral-500 dark:text-neutral-400">Cashback paid</div>
               </div>
               <div className="w-px h-10 bg-neutral-200" />
               <div>
-                <div className="text-2xl font-semibold text-indigo-600">2.5M</div>
+                <div className="text-base sm:text-2xl font-semibold text-indigo-600">2.5M</div>
                 <div className="text-xs text-neutral-500 dark:text-neutral-400">Members</div>
               </div>
               <div className="w-px h-10 bg-neutral-200" />
               <div>
-                <div className="text-2xl font-semibold text-indigo-600">4.8★</div>
+                <div className="text-base sm:text-2xl font-semibold text-indigo-600">4.8★</div>
                 <div className="text-xs text-neutral-500 dark:text-neutral-400">Avg rating</div>
               </div>
             </div>
@@ -203,7 +203,7 @@ const Rewards: React.FC = () => {
               viewport={{ once: true }}
               className="mb-6"
             >
-              <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">
+              <h3 className="text-sm sm:text-lg font-semibold text-neutral-900 dark:text-white">
                 Membership Tiers
               </h3>
               <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">

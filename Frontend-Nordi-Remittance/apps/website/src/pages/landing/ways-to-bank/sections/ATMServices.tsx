@@ -72,7 +72,7 @@ const ATMServices: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-medium mb-4">
             <MapPin className="w-4 h-4" />
@@ -81,7 +81,7 @@ const ATMServices: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Largest ATM Network in the Region
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             Access cash and banking services from over 3,500 ATMs across all 
             36 states, available 24/7 for your convenience.
           </p>
@@ -99,20 +99,20 @@ const ATMServices: React.FC = () => {
               key={stat.label}
               className="text-center p-4 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700 shadow-sm hover:shadow-xl transition-all"
             >
-              <p className="text-2xl sm:text-4xl font-bold text-purple-600 dark:text-purple-400 tabular-nums tracking-tighter">{stat.value}</p>
-              <p className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-widest mt-2">{stat.label}</p>
+              <p className="text-2xl sm:text-4xl font-normal sm:font-bold text-purple-600 dark:text-purple-400 tabular-nums tracking-tighter">{stat.value}</p>
+              <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium uppercase tracking-widest mt-2">{stat.label}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8">
           {/* Services Grid */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"
+            className="p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"
           >
             <h4 className="font-semibold text-neutral-900 dark:text-white mb-6">Available Services</h4>
             <div className="grid grid-cols-2 gap-4">
@@ -168,7 +168,7 @@ const ATMServices: React.FC = () => {
             ))}
 
             {/* Locator CTA */}
-            <div className="p-6 rounded-xl bg-purple-600 text-white">
+            <div className="p-3.5 sm:p-6 rounded-xl bg-purple-600 text-white">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
                   <MapPin className="w-6 h-6" />

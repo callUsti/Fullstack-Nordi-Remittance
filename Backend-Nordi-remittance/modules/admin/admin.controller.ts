@@ -11,6 +11,7 @@ import { CustomerManagementService } from "./customer-management.service.js";
 import { AuditTasksService } from "./audit-tasks.service.js";
 import { AdminPermissionsService } from "./admin-permissions.service.js";
 import { LimitsService } from "../accounts/limits.service.js";
+import { uploadToCloudinary } from "../../services/cloudinary.service.js";
 
 // ============================================================================
 // ADMIN AUTHENTICATION
@@ -181,6 +182,43 @@ export async function updateSystemSetting(req: AuthenticatedRequest, res: Respon
     const settingKey = (req.params.key || req.body.key) as string;
     const result = await SystemSettingsService.updateSystemSetting(req.user.userId, settingKey, req.body.value, req.ip || "", req.headers["user-agent"] || "");
     sendSuccess(res, result, "Setting updated successfully");
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getBranding(_req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
+  try {
+    const branding = await SystemSettingsService.getSiteBranding();
+    sendSuccess(res, { branding }, "Branding retrieved successfully");
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function updateBranding(req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> {
+  try {
+    if (!req.user) throw new UnauthorizedError("Authentication required");
+    const updates: Record<string, any> = { ...req.body };
+
+    if (req.file?.buffer) {
+      const uploaded = await uploadToCloudinary(
+        req.file.buffer,
+        req.file.originalname,
+        "projects/banking/branding",
+      );
+      if (uploaded?.url) {
+        updates.logoUrl = uploaded.url;
+      }
+    }
+
+    const branding = await SystemSettingsService.updateSiteBranding(
+      req.user.userId,
+      updates,
+      req.ip || "",
+      req.headers["user-agent"] || "",
+    );
+    sendSuccess(res, { branding }, "Branding updated successfully");
   } catch (error) {
     next(error);
   }

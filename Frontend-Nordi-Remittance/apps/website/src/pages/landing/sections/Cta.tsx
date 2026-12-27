@@ -9,6 +9,7 @@ import { cn } from '@utils/cn';
 import { useBreakpoint, useIsMobile } from '@hooks/index';
 import { Section } from '@components/layout/Section';
 import { Container } from '@components/layout/Container';
+import { useBranding } from '@hooks/queries/useBranding';
 import Images from '@constants/images';
 import Section_divider from '@components/custom_shapes/Section_divider';
 
@@ -109,6 +110,7 @@ const CtaCard: React.FC<CtaCardProps> = ({ item, index }) => {
 // MAIN COMPONENT
 // ========================
 const CtaSection: React.FC = () => {
+  const { branding } = useBranding();
   const [currentIndex, setCurrentIndex] = useState(0);
   const isMobile = useIsMobile();
   const { isSmUp, isMdUp, isLgUp } = useBreakpoint();
@@ -154,7 +156,7 @@ const CtaSection: React.FC = () => {
             className="text-center mb-6 sm:mb-10 md:mb-16"
           >
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold">
-              <span className="text-amber-500">Nordea more</span> ways to bank.
+              <span className="text-amber-500">{branding.brandName} more</span> ways to bank.
             </h2>
             <p className="mt-2 sm:mt-4 max-w-xl mx-auto text-xs sm:text-sm md:text-base text-neutral-600 dark:text-neutral-400 px-2 sm:px-4">
               The less time you spend in a bank, the more time you have for yourself. 

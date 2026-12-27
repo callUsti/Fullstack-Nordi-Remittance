@@ -99,7 +99,7 @@ const Biometrics: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-sm font-medium mb-4">
             <Fingerprint className="w-4 h-4" />
@@ -108,7 +108,7 @@ const Biometrics: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Secure Banking with Your Biometrics
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             Your fingerprint, face, and iris are your most secure passwords. 
             Enjoy seamless, passwordless authentication across all our channels.
           </p>
@@ -125,7 +125,7 @@ const Biometrics: React.FC = () => {
             <div
               key={type.name}
               className={cn(
-                "p-8 rounded-[2.5rem] border border-neutral-100 dark:border-neutral-700 shadow-xl bg-white dark:bg-neutral-800 group transition-all duration-500",
+                "p-4 sm:p-8 rounded-[2.5rem] border border-neutral-100 dark:border-neutral-700 shadow-xl bg-white dark:bg-neutral-800 group transition-all duration-500",
                 "hover:shadow-2xl dark:hover:shadow-neutral-900/50 hover:border-violet-500/30"
               )}
             >
@@ -135,10 +135,10 @@ const Biometrics: React.FC = () => {
                   : type.icon}
               </div>
               <h3 className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white mb-3 uppercase tracking-tight">{type.name}</h3>
-              <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-semibold leading-relaxed mb-6">{type.description}</p>
+              <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-normal sm:font-semibold leading-relaxed mb-6">{type.description}</p>
               
               <div className="space-y-3">
-                <p className="text-[10px] sm:text-xs font-medium text-neutral-400 uppercase tracking-widest mb-2">Auth Protocols:</p>
+                <p className="text-[10px] sm:text-xs font-normal sm:font-medium text-neutral-400 uppercase tracking-widest mb-2">Auth Protocols:</p>
                 {type.useCases.map((use) => (
                   <div key={use} className="flex items-center gap-3 text-[13px] sm:text-sm text-neutral-600 dark:text-neutral-300 font-medium group/use">
                     <div className="w-5 h-5 rounded-full bg-emerald-500/10 flex items-center justify-center shrink-0 group-hover/use:scale-110 transition-transform">
@@ -153,15 +153,15 @@ const Biometrics: React.FC = () => {
         </motion.div>
 
         {/* Enrollment & Security */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8">
           {/* Enrollment Steps */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="p-6 rounded-2xl bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-200"
+            className="p-3.5 sm:p-6 rounded-2xl bg-gradient-to-br from-violet-50 to-purple-50 border border-violet-200"
           >
-            <h3 className="text-xl font-semibold text-neutral-900 dark:text-white mb-6">How to Enroll</h3>
+            <h3 className="text-sm sm:text-xl font-semibold text-neutral-900 dark:text-white mb-6">How to Enroll</h3>
             <div className="space-y-4">
               {enrollmentSteps.map((item, index) => (
                 <div key={item.step} className="flex gap-4">
@@ -187,11 +187,11 @@ const Biometrics: React.FC = () => {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="p-6 rounded-2xl bg-neutral-900 text-white"
+            className="p-3.5 sm:p-6 rounded-2xl bg-neutral-900 text-white"
           >
             <div className="flex items-center gap-2 mb-6">
               <Shield className="w-6 h-6 text-emerald-400" />
-              <h3 className="text-xl font-semibold">Security & Privacy</h3>
+              <h3 className="text-sm sm:text-xl font-semibold">Security & Privacy</h3>
             </div>
 
             <p className="text-neutral-300 mb-6">
@@ -213,7 +213,7 @@ const Biometrics: React.FC = () => {
               <div className="flex items-start gap-3">
                 <AlertTriangle className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-medium text-amber-200 text-sm">Privacy First</p>
+                  <p className="font-normal sm:font-medium text-amber-200 text-sm">Privacy First</p>
                   <p className="text-sm text-amber-200/80">
                     We never store raw biometric images. Only encrypted mathematical 
                     templates are used for verification.

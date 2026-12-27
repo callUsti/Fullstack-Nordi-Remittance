@@ -177,7 +177,7 @@ const CardVisual: React.FC<CardVisualProps> = ({ card }) => (
     
     {/* Card name */}
     <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6">
-      <p className="text-white/90 text-xs sm:text-sm font-semibold">{card.name}</p>
+      <p className="text-white/90 text-xs sm:text-sm font-normal sm:font-semibold">{card.name}</p>
     </div>
     
     {/* Logo placeholder */}
@@ -207,7 +207,7 @@ const CreditCardCard: React.FC<CreditCardCardProps> = ({ card, index }) => (
     viewport={{ once: true }}
     transition={{ duration: 0.4, delay: index * 0.1 }}
     className={cn(
-      "relative flex flex-col p-6 rounded-2xl bg-white dark:bg-neutral-800 border",
+      "relative flex flex-col p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border",
       card.popular
         ? "border-indigo-200 shadow-xl ring-2 ring-indigo-500"
         : card.premium
@@ -244,17 +244,17 @@ const CreditCardCard: React.FC<CreditCardCardProps> = ({ card, index }) => (
     <div className="grid grid-cols-2 gap-2 sm:gap-3 py-3 sm:py-4 border-y border-neutral-100 dark:border-neutral-700 mb-3 sm:mb-4">
       <div>
         <p className="text-[10px] text-neutral-400">Annual Fee</p>
-        <p className="text-base sm:text-lg font-semibold text-neutral-900 dark:text-white">{card.annualFee}</p>
+        <p className="text-base sm:text-lg font-normal sm:font-semibold text-neutral-900 dark:text-white">{card.annualFee}</p>
       </div>
       <div>
         <p className="text-[10px] text-neutral-400">Sign-up Bonus</p>
-        <p className="text-base sm:text-lg font-semibold text-emerald-600">{card.signupBonus}</p>
+        <p className="text-base sm:text-lg font-normal sm:font-semibold text-emerald-600">{card.signupBonus}</p>
       </div>
     </div>
 
     {/* Rewards */}
     <div className="mb-3 sm:mb-4">
-      <p className="text-[10px] font-medium text-neutral-500 dark:text-neutral-400 uppercase mb-1.5 sm:mb-2">Rewards</p>
+      <p className="text-[10px] font-normal sm:font-medium text-neutral-500 dark:text-neutral-400 uppercase mb-1.5 sm:mb-2">Rewards</p>
       <div className="space-y-1 sm:space-y-1.5">
         {card.rewards.slice(0, 3).map((reward) => (
           <div key={reward.category} className="flex items-center justify-between text-xs sm:text-sm">
@@ -332,14 +332,14 @@ const CreditCards: React.FC = () => {
               <div className="w-8 h-8 sm:w-10 sm:h-10 mx-auto rounded-full bg-violet-100 text-violet-600 flex items-center justify-center mb-2 sm:mb-3">
                 <benefit.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <p className="font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
+              <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
               <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5 sm:mt-1 leading-tight">{benefit.description}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {creditCards.map((card, index) => (
             <CreditCardCard key={card.id} card={card} index={index} />
           ))}

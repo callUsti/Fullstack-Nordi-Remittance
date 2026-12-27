@@ -58,7 +58,7 @@ const IVRBanking: React.FC = () => {
   return (
     <Section id="ivr" className="py-16 lg:py-24 bg-slate-50 dark:bg-neutral-900">
       <Container>
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-5 sm:gap-12 items-center">
           {/* Content */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -72,7 +72,7 @@ const IVRBanking: React.FC = () => {
             <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
               Bank with Just a Phone Call
             </h2>
-            <p className="text-lg text-neutral-600 dark:text-neutral-300 mb-6">
+            <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300 mb-6">
               No internet? No smartphone? No problem! Access all your banking 
               services by simply calling our Interactive Voice Response line.
             </p>
@@ -84,23 +84,23 @@ const IVRBanking: React.FC = () => {
                   <Phone className="w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-sm text-rose-600 font-medium">Call Our IVR Line</p>
-                  <p className="text-2xl font-semibold text-neutral-900 dark:text-white">0700-REMIT-00</p>
+                  <p className="text-sm text-rose-600 font-normal sm:font-medium">Call Our IVR Line</p>
+                  <p className="text-base sm:text-2xl font-normal sm:font-semibold text-neutral-900 dark:text-white">0700-REMIT-00</p>
                   <p className="text-sm text-neutral-500 dark:text-neutral-400">Or dial 0700-736-4800</p>
                 </div>
               </div>
             </div>
 
             {/* Features */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-8">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-8">
               {features.map((feature) => (
                 <div key={feature.label} className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3 p-4 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700 shadow-sm group hover:shadow-xl transition-all">
                   <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform shadow-inner">
                     <feature.icon className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="font-medium text-[13px] sm:text-sm text-neutral-900 dark:text-white uppercase tracking-tight leading-tight mb-1">{feature.label}</p>
-                    <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">{feature.desc}</p>
+                    <p className="font-normal sm:font-medium text-[13px] sm:text-sm text-neutral-900 dark:text-white uppercase tracking-tight leading-tight mb-1">{feature.label}</p>
+                    <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-normal sm:font-medium leading-relaxed">{feature.desc}</p>
                   </div>
                 </div>
               ))}
@@ -125,7 +125,7 @@ const IVRBanking: React.FC = () => {
                   {/* Phone Header */}
                   <div className="text-center mb-4">
                     <p className="text-neutral-400 text-xs">Incoming Call</p>
-                    <p className="text-white font-medium">0700-REMIT-00</p>
+                    <p className="text-white font-normal sm:font-medium">0700-REMIT-00</p>
                     <p className="text-emerald-400 text-xs">Connected</p>
                   </div>
 
@@ -154,7 +154,7 @@ const IVRBanking: React.FC = () => {
                           {service.code}
                         </div>
                         <div className="flex-1">
-                          <p className="text-white text-xs font-medium">{service.name}</p>
+                          <p className="text-white text-xs font-normal sm:font-medium">{service.name}</p>
                         </div>
                       </div>
                     ))}
@@ -193,7 +193,7 @@ const IVRBanking: React.FC = () => {
             <div className="flex items-start gap-3">
               <HelpCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-amber-800 dark:text-amber-200">Quick Tips</p>
+                <p className="font-normal sm:font-medium text-amber-800 dark:text-amber-200">Quick Tips</p>
                 <ul className="text-sm text-amber-700 dark:text-amber-300 mt-1 space-y-1">
                   <li>• Have your account number and PIN ready</li>
                   <li>• Speak clearly when voice prompts ask for input</li>

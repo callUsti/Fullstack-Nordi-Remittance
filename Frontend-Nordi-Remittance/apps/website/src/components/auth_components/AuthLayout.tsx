@@ -10,6 +10,7 @@ import { cn } from "@utils/cn";
 import Images from "@constants/images";
 import GetLocation from "@utils/GetLocation";
 import { Logo } from "@components/shared";
+import { useBranding } from "@hooks/queries/useBranding";
 
 // ========================
 // TYPES
@@ -79,6 +80,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
   alternateAction,
   variant = "login",
 }) => {
+  const { branding } = useBranding();
   // Background gradient based on variant
   const gradientClass =
     variant === "login"
@@ -157,7 +159,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
           transition={{ delay: 0.6 }}
           className="mt-auto pt-8 text-center text-xs text-neutral-500 dark:text-neutral-400"
         >
-          <p>© 2024 Nordea Bank PLC. (Licensed by the International Monetary Fund)</p>
+          <p>© {new Date().getFullYear()} {branding.fullName}. (Licensed by the International Monetary Fund)</p>
           <div className="mt-2 flex items-center justify-center gap-4">
             <Link to="/privacy" className="transition-colors hover:text-primary-600 dark:hover:text-primary-400">
               Privacy Policy
@@ -216,7 +218,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
               {variant === "login"
                 ? "Welcome Back!"
                 : variant === "signup"
-                  ? "Join Nordea Banking"
+                  ? `Join ${branding.brandName} Banking`
                   : "Verify Your Identity"}
             </h2>
             <p className="text-white/80">

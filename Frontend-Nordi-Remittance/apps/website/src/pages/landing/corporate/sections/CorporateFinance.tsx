@@ -126,7 +126,7 @@ const CorporateFinance: React.FC = () => {
         </motion.div>
 
         {/* Financing Solutions Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6 mb-6 sm:mb-12">
           {financingSolutions.map((solution, index) => (
             <motion.div
               key={solution.id}
@@ -181,7 +181,7 @@ const CorporateFinance: React.FC = () => {
                 transactions, helping you navigate the financial landscape 
                 and achieve your objectives.
               </p>
-              <Button variant="outline" size="lg" className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10 text-sm py-2.5 px-8">
+              <Button variant="outline" size="lg" className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10 text-sm py-2.5 px-4 sm:px-8">
                 Meet Our Team
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
               </Button>

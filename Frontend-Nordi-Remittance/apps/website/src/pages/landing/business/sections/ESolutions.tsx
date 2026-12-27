@@ -171,10 +171,10 @@ const SolutionCard: React.FC<SolutionCardProps> = ({ solution, index }) => (
 
     {/* Transaction Fee */}
     <div className="py-3 sm:py-4 border-y border-neutral-100 dark:border-neutral-700 mb-3 sm:mb-4">
-      <p className="text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-widest font-medium mb-0.5">Transaction Fee</p>
+      <p className="text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-widest font-normal sm:font-medium mb-0.5">Transaction Fee</p>
       <div className="flex items-baseline gap-1">
-        <p className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white">{solution.transactionFee}</p>
-        <p className="text-[10px] sm:text-xs text-neutral-500 font-medium">per transaction</p>
+        <p className="text-xl sm:text-2xl font-normal sm:font-semibold text-neutral-900 dark:text-white">{solution.transactionFee}</p>
+        <p className="text-[10px] sm:text-xs text-neutral-500 font-normal sm:font-medium">per transaction</p>
       </div>
     </div>
 
@@ -239,7 +239,7 @@ const ESolutions: React.FC = () => {
                 <benefit.icon className="w-6 h-6 sm:w-8 sm:h-8" />
               </div>
               <div>
-                <p className="font-semibold text-neutral-900 dark:text-white text-base sm:text-lg leading-tight mb-1">{benefit.title}</p>
+                <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-base sm:text-lg leading-tight mb-1">{benefit.title}</p>
                 <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 leading-tight">{benefit.description}</p>
               </div>
             </div>
@@ -272,11 +272,11 @@ const ESolutions: React.FC = () => {
               for your business in as little as 24 hours. No hidden fees, no stress.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
-              <Button variant="primary" size="lg" className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-base py-4 px-10 font-medium shadow-lg">
+              <Button variant="primary" size="lg" className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-xs sm:text-base py-4 px-10 font-medium shadow-lg">
                 Get Started Now
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
-              <Button variant="outline" size="lg" className="w-full sm:w-auto text-base py-4 px-10 font-medium border-2">
+              <Button variant="outline" size="lg" className="w-full sm:w-auto text-xs sm:text-base py-4 px-10 font-medium border-2">
                 View API Docs
               </Button>
             </div>

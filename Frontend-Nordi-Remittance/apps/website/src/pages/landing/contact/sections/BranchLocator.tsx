@@ -118,7 +118,7 @@ const BranchLocator: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-700 text-sm font-medium mb-4">
             <MapPin className="w-4 h-4" />
@@ -127,7 +127,7 @@ const BranchLocator: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Branch & ATM Locator
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             Find the nearest branch, ATM, or agent location. We're closer than you think.
           </p>
         </motion.div>
@@ -142,8 +142,8 @@ const BranchLocator: React.FC = () => {
           {stats.map((stat) => (
             <div key={stat.label} className="text-center p-4 sm:p-6 rounded-2xl bg-teal-50 dark:bg-teal-900/10 border border-teal-100 dark:border-teal-800/30 shadow-sm hover:shadow-xl transition-all group">
               <stat.icon className="w-6 h-6 sm:w-8 sm:h-8 text-teal-600 dark:text-teal-400 mx-auto mb-3 group-hover:scale-110 transition-transform" />
-              <p className="text-xl sm:text-3xl font-bold text-neutral-900 dark:text-white tabular-nums tracking-tighter">{stat.value}</p>
-              <p className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-widest mt-1">{stat.label}</p>
+              <p className="text-xl sm:text-3xl font-normal sm:font-bold text-neutral-900 dark:text-white tabular-nums tracking-tighter">{stat.value}</p>
+              <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium uppercase tracking-widest mt-1">{stat.label}</p>
             </div>
           ))}
         </motion.div>
@@ -153,7 +153,7 @@ const BranchLocator: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-4xl mx-auto mb-12"
+          className="max-w-4xl mx-auto mb-6 sm:mb-12"
         >
           <div className="flex flex-col md:flex-row gap-4 sm:gap-6">
             {/* Search Input */}
@@ -185,7 +185,7 @@ const BranchLocator: React.FC = () => {
             </div>
 
             {/* Use Location Button */}
-            <Button variant="primary" size="lg" className="w-full md:w-auto bg-teal-600 hover:bg-teal-700 font-medium py-4 px-8 rounded-2xl shadow-xl transition-all active:scale-95 uppercase tracking-widest text-xs">
+            <Button variant="primary" size="lg" className="w-full md:w-auto bg-teal-600 hover:bg-teal-700 font-medium py-4 px-4 sm:px-8 rounded-2xl shadow-xl transition-all active:scale-95 uppercase tracking-widest text-xs">
               <Navigation className="w-5 h-5 mr-3 animate-pulse" />
               Target My Position
             </Button>
@@ -193,7 +193,7 @@ const BranchLocator: React.FC = () => {
         </motion.div>
 
         {/* Map Placeholder & Branch List */}
-        <div className="grid lg:grid-cols-2 gap-6">
+        <div className="grid lg:grid-cols-2 gap-3 sm:gap-6">
           {/* Map */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -237,7 +237,7 @@ const BranchLocator: React.FC = () => {
                 )}
               >
                 <div className="flex items-start gap-3">
-                  <div className="text-2xl">{getBranchIcon(branch.type)}</div>
+                  <div className="text-base sm:text-2xl">{getBranchIcon(branch.type)}</div>
                   <div className="flex-1">
                     <div className="flex items-start justify-between">
                       <div>

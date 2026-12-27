@@ -155,7 +155,7 @@ const EconomicResearch: React.FC = () => {
                 <theme.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <p className="font-medium text-neutral-900 dark:text-white text-[11px] sm:text-sm leading-tight">{theme.name}</p>
+                <p className="font-normal sm:font-medium text-neutral-900 dark:text-white text-[11px] sm:text-sm leading-tight">{theme.name}</p>
                 <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 leading-tight">{theme.count} reports</p>
               </div>
             </div>
@@ -163,11 +163,11 @@ const EconomicResearch: React.FC = () => {
         </motion.div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-4 sm:gap-8">
           {/* Reports List */}
           <div className="lg:col-span-2">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-semibold text-neutral-900 dark:text-white">Latest Reports</h3>
+              <h3 className="text-sm sm:text-xl font-semibold text-neutral-900 dark:text-white">Latest Reports</h3>
               <Button variant="ghost" className="text-sm text-indigo-600">
                 View All
                 <ArrowRight className="w-4 h-4 ml-1" />
@@ -267,9 +267,9 @@ const EconomicResearch: React.FC = () => {
                       </div>
                     </div>
                     <div>
-                      <p className="text-[13px] sm:text-sm font-medium text-neutral-900 dark:text-white group-hover:text-indigo-600 transition-colors leading-tight">{economist.name}</p>
+                      <p className="text-[13px] sm:text-sm font-normal sm:font-medium text-neutral-900 dark:text-white group-hover:text-indigo-600 transition-colors leading-tight">{economist.name}</p>
                       <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 leading-tight">{economist.role}</p>
-                      <p className="text-[10px] sm:text-xs text-indigo-500 font-semibold mt-0.5 uppercase tracking-wider">{economist.specialty}</p>
+                      <p className="text-[10px] sm:text-xs text-indigo-500 font-normal sm:font-semibold mt-0.5 uppercase tracking-wider">{economist.specialty}</p>
                     </div>
                   </div>
                 ))}

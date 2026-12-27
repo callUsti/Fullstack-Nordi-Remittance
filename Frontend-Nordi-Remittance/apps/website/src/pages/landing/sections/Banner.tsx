@@ -10,6 +10,7 @@ import { useBreakpoint, useIsMobile } from "@hooks/index";
 import { Section } from "@components/layout/Section";
 import { Container } from "@components/layout/Container";
 import { Grid } from "@components/layout/Grid";
+import { useBranding } from "@hooks/queries/useBranding";
 import Images from "@constants/images";
 
 // ========================
@@ -60,7 +61,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
     >
       <div
         className={cn(
-          "flex h-full flex-col rounded-xl p-4 sm:rounded-2xl sm:p-6 md:p-8",
+          "flex h-full flex-col rounded-xl p-3 sm:rounded-2xl sm:p-6 md:p-8",
           "bg-white/80 backdrop-blur-sm dark:bg-neutral-800/80",
           "border border-neutral-100 shadow-lg dark:border-neutral-700",
           "transition-all duration-300 hover:bg-white hover:shadow-xl dark:bg-neutral-800 dark:hover:bg-neutral-800 dark:hover:shadow-neutral-900/50",
@@ -79,12 +80,12 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
           >
             {service.icon}
           </div>
-          <h3 className="text-base font-semibold leading-tight text-neutral-800 dark:text-neutral-200 sm:text-lg">
+          <h3 className="text-sm font-medium leading-tight text-neutral-800 dark:text-neutral-200 sm:text-lg sm:font-semibold">
             {service.title}
           </h3>
         </div>
         <div className="flex-grow">
-          <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
+          <p className="text-xs font-normal leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-base">
             {service.description}
           </p>
           <a
@@ -109,11 +110,12 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => {
 // MAIN BANNER COMPONENT
 // ========================
 const Banner: React.FC = () => {
+  const { branding } = useBranding();
   const isMobile = useIsMobile();
   const { isMdUp } = useBreakpoint();
 
   return (
-    <Section className="relative overflow-hidden py-8 sm:py-12 md:py-16 lg:py-24">
+    <Section className="relative overflow-hidden py-5 sm:py-12 md:py-16 lg:py-24">
       <Container>
         {/* Section Header */}
         <motion.div
@@ -121,15 +123,15 @@ const Banner: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-8 text-center sm:mb-12 md:mb-16 lg:mb-20"
+          className="mb-5 text-center sm:mb-12 md:mb-16 lg:mb-20"
         >
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-500 sm:text-xs md:text-sm">
+          <span className="text-[10px] font-medium uppercase tracking-wider text-indigo-500 sm:text-xs sm:font-semibold md:text-sm">
             Driving Growth & Sustainability
           </span>
-          <h2 className="mt-2 text-lg font-bold text-neutral-900 dark:text-neutral-100 sm:text-xl md:text-3xl lg:text-4xl">
+          <h2 className="mt-1.5 text-base font-semibold text-neutral-900 dark:text-neutral-100 sm:mt-2 sm:text-xl sm:font-bold md:text-3xl lg:text-4xl">
             Empowering Businesses with Smart Financial Solutions
           </h2>
-          <p className="mx-auto mt-2 max-w-2xl px-2 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400 sm:mt-4 sm:px-4 sm:text-sm md:text-base">
+          <p className="mx-auto mt-1.5 max-w-2xl px-1 text-[11px] font-normal leading-relaxed text-neutral-600 dark:text-neutral-400 sm:mt-4 sm:px-4 sm:text-sm md:text-base">
             Whether you're scaling your business or seeking sustainable banking practices, we offer tailor-made
             solutions to meet your unique needs.
           </p>
@@ -145,14 +147,14 @@ const Banner: React.FC = () => {
         >
           <motion.img
             src={Images.bannerCard1}
-            alt="Nordea bank card"
-            className={cn("w-64 lg:w-auto", "transition-transform duration-300 hover:-rotate-6")}
+            alt={`${branding.brandName} bank card`}
+            className={cn("w-36 sm:w-64 lg:w-auto", "transition-transform duration-300 hover:-rotate-6")}
             whileHover={{ scale: 1.05 }}
           />
           <motion.img
             src={Images.bannerCard2}
-            alt="Nordea bank card"
-            className={cn("w-64 lg:w-auto", "transition-transform duration-300 hover:rotate-6")}
+            alt={`${branding.brandName} bank card`}
+            className={cn("w-36 sm:w-64 lg:w-auto", "transition-transform duration-300 hover:rotate-6")}
             whileHover={{ scale: 1.05 }}
           />
         </motion.div>

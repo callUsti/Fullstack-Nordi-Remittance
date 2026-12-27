@@ -143,14 +143,14 @@ const ExportersForum: React.FC = () => {
               key={metric.label}
               className="text-center p-3 sm:p-4 rounded-xl bg-cyan-50 dark:bg-cyan-900/20 border border-cyan-100 dark:border-cyan-800/30"
             >
-              <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-cyan-600 dark:text-cyan-400 leading-none">{metric.value}</p>
-              <p className="text-[10px] sm:text-xs text-neutral-600 dark:text-neutral-400 mt-1.5 uppercase tracking-wider font-medium">{metric.label}</p>
+              <p className="text-xl sm:text-2xl lg:text-3xl font-normal sm:font-bold text-cyan-600 dark:text-cyan-400 leading-none">{metric.value}</p>
+              <p className="text-[10px] sm:text-xs text-neutral-600 dark:text-neutral-400 mt-1.5 uppercase tracking-wider font-normal sm:font-medium">{metric.label}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Solutions Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6 mb-6 sm:mb-12">
           {exportSolutions.map((solution, index) => (
             <motion.div
               key={solution.id}
@@ -188,7 +188,7 @@ const ExportersForum: React.FC = () => {
         </div>
 
         {/* Export Destinations & Member Benefits */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8">
           {/* Export Destinations */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -218,7 +218,7 @@ const ExportersForum: React.FC = () => {
                 </div>
               ))}
             </div>
-            <p className="text-[10px] sm:text-xs text-neutral-400 dark:text-neutral-500 mt-6 sm:mt-8 font-medium">
+            <p className="text-[10px] sm:text-xs text-neutral-400 dark:text-neutral-500 mt-6 sm:mt-8 font-normal sm:font-medium">
               * Based on 2024 export finance volume
             </p>
           </motion.div>
@@ -250,7 +250,7 @@ const ExportersForum: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <Button variant="primary" size="lg" className="w-full bg-white dark:bg-neutral-800 text-cyan-600 hover:bg-cyan-50 text-sm py-2.5 sm:py-3 px-8">
+            <Button variant="primary" size="lg" className="w-full bg-white dark:bg-neutral-800 text-cyan-600 hover:bg-cyan-50 text-sm py-2.5 sm:py-3 px-4 sm:px-8">
               Join Exporters Forum
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
             </Button>

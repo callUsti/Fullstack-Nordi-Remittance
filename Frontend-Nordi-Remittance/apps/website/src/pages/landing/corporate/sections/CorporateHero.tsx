@@ -56,7 +56,7 @@ const CorporateHero: React.FC = () => {
       <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-slate-900/80 to-transparent" />
 
       <Container className="relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-5 sm:gap-12 items-center">
           {/* Content */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -119,13 +119,13 @@ const CorporateHero: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="hidden lg:block"
           >
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-8 border border-white/20">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center">
                   <Shield className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <p className="text-lg font-semibold text-white">Trusted Partner</p>
+                  <p className="text-sm sm:text-lg font-normal sm:font-semibold text-white">Trusted Partner</p>
                   <p className="text-sm text-slate-300">For Global Corporations</p>
                 </div>
               </div>
@@ -142,7 +142,7 @@ const CorporateHero: React.FC = () => {
                     <div className="w-10 h-10 mx-auto rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mb-3">
                       <stat.icon className="w-5 h-5" />
                     </div>
-                    <p className="text-2xl font-semibold text-white">{stat.value}</p>
+                    <p className="text-base sm:text-2xl font-normal sm:font-semibold text-white">{stat.value}</p>
                     <p className="text-xs text-slate-400 mt-1">{stat.label}</p>
                   </motion.div>
                 ))}

@@ -123,7 +123,7 @@ const TreasuryServices: React.FC = () => {
         </motion.div>
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-4 sm:gap-8">
           {/* Products Grid */}
           <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4">
             {treasuryProducts.map((product, index) => (
@@ -190,7 +190,7 @@ const TreasuryServices: React.FC = () => {
                   >
                     <span className="font-medium text-[13px] sm:text-sm">{insight.pair}</span>
                     <div className="text-right">
-                      <p className="font-medium text-[13px] sm:text-sm">{insight.rate}</p>
+                      <p className="font-normal sm:font-medium text-[13px] sm:text-sm">{insight.rate}</p>
                       <p className={cn(
                         "text-[10px] sm:text-xs font-medium",
                         insight.trend === "up" ? "text-emerald-400" : "text-red-400"
@@ -215,7 +215,7 @@ const TreasuryServices: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold text-neutral-900 dark:text-white text-sm sm:text-base leading-tight">Risk Assessment</h4>
-                  <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-medium uppercase tracking-wider mt-0.5">Free consultation</p>
+                  <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-normal sm:font-medium uppercase tracking-wider mt-0.5">Free consultation</p>
                 </div>
               </div>
               <p className="text-[13px] sm:text-sm text-neutral-600 dark:text-neutral-300 mb-5 sm:mb-6 leading-relaxed">

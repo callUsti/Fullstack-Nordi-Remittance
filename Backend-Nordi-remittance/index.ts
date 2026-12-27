@@ -154,7 +154,7 @@ async function startServer(): Promise<void> {
   registerProcessHandlers(server);
 
   // 7. Start listening
-  server.listen(PORT, () => {
+  server.listen(PORT, env.HOST, () => {
     printStartupBanner(PORT, API_PREFIX);
   });
 }

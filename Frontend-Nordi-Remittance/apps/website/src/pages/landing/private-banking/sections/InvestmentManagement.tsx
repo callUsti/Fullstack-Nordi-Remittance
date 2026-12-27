@@ -107,7 +107,7 @@ const InvestmentManagement: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-medium mb-4">
             <TrendingUp className="w-4 h-4" />
@@ -116,7 +116,7 @@ const InvestmentManagement: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Grow & Protect Your Wealth
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             Sophisticated investment strategies managed by our team of experts, 
             tailored to your risk profile and financial goals.
           </p>
@@ -148,7 +148,7 @@ const InvestmentManagement: React.FC = () => {
               </div>
 
               <h3 className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white mb-2 sm:mb-3 uppercase tracking-tight">{strategy.name}</h3>
-              <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 mb-6 sm:mb-8 leading-relaxed font-medium">{strategy.description}</p>
+              <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 mb-6 sm:mb-8 leading-relaxed font-normal sm:font-medium">{strategy.description}</p>
 
               <div className="p-4 sm:p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-900/50 mb-6 sm:mb-8 border border-neutral-100 dark:border-neutral-700 shadow-inner">
                 <div className="flex items-center justify-between">
@@ -177,7 +177,7 @@ const InvestmentManagement: React.FC = () => {
         </div>
 
         {/* Portfolio Allocation & Advisory */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8">
           {/* Portfolio Visualization */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -196,8 +196,8 @@ const InvestmentManagement: React.FC = () => {
               <div className="relative w-48 h-48 sm:w-64 sm:h-64">
                 <div className="absolute inset-0 flex items-center justify-center z-10">
                   <div className="text-center group">
-                    <p className="text-2xl sm:text-4xl font-bold text-neutral-900 dark:text-white tabular-nums tracking-tighter group-hover:scale-110 transition-transform">$1M+</p>
-                    <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-medium uppercase tracking-widest mt-1">Min. Investment</p>
+                    <p className="text-2xl sm:text-4xl font-normal sm:font-bold text-neutral-900 dark:text-white tabular-nums tracking-tighter group-hover:scale-110 transition-transform">$1M+</p>
+                    <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-normal sm:font-medium uppercase tracking-widest mt-1">Min. Investment</p>
                   </div>
                 </div>
                 <svg className="w-full h-full -rotate-90 filter drop-shadow-2xl" viewBox="0 0 100 100">
@@ -253,7 +253,7 @@ const InvestmentManagement: React.FC = () => {
                 <h4 className="text-lg sm:text-xl font-semibold uppercase tracking-tight">Advisory Excellence</h4>
               </div>
 
-              <p className="text-sm sm:text-lg text-emerald-100/80 mb-8 sm:mb-12 font-medium leading-relaxed">
+              <p className="text-sm sm:text-lg text-emerald-100/80 mb-8 sm:mb-12 font-normal sm:font-medium leading-relaxed">
                 Our team of <span className="text-emerald-400 font-medium">CFA-certified</span> investment professionals work closely 
                 with you to build and manage portfolios aligned with your goals.
               </p>
@@ -270,8 +270,8 @@ const InvestmentManagement: React.FC = () => {
                       <item.icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
                     <div>
-                      <p className="font-medium text-[13px] sm:text-sm uppercase tracking-tight group-hover:text-emerald-400 transition-colors">{item.title}</p>
-                      <p className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-widest mt-1">{item.desc}</p>
+                      <p className="font-normal sm:font-medium text-[13px] sm:text-sm uppercase tracking-tight group-hover:text-emerald-400 transition-colors">{item.title}</p>
+                      <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium uppercase tracking-widest mt-1">{item.desc}</p>
                     </div>
                   </div>
                 ))}

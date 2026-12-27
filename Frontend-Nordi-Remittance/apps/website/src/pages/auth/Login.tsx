@@ -14,6 +14,7 @@ import { useToast } from "@store/toast.store";
 // Components
 import { Button, Input, Spinner } from "@components/ui";
 import AuthLayout from "@components/auth_components/AuthLayout";
+import { useBranding } from "@hooks/queries/useBranding";
 
 // Auth hooks and store
 import { useLogin, useClerkSync } from "@hooks/api-queries/useAuth";
@@ -30,6 +31,7 @@ import { loginSchema, type LoginFormData } from "@utils/validators/auth.validato
 
 const Login = () => {
   const navigate = useNavigate();
+  const { branding } = useBranding();
 
   // Auth store and mutations
   const { setAuthenticated } = useAuthStore();
@@ -170,8 +172,8 @@ const Login = () => {
 
   return (
     <AuthLayout
-      title="Welcome to Nordea Internet Banking"
-      subtitle="Sign in with your Internet Banking details or Nordea More login details."
+      title={`Welcome to ${branding.brandName} Internet Banking`}
+      subtitle={`Sign in with your Internet Banking details or ${branding.brandName} More login details.`}
       variant="login"
       alternateAction={{
         text: "Not registered?",
@@ -293,7 +295,7 @@ const Login = () => {
           onClick={() => navigate("/auth/signup")}
           className="border-primary-600 text-primary-600 hover:bg-primary-50"
         >
-          Register on Nordea Banking
+          Register on {branding.brandName} Banking
         </Button>
       </form>
 

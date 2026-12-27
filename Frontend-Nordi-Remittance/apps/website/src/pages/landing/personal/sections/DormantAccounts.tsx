@@ -135,10 +135,10 @@ const DormantAccounts: React.FC = () => {
         </motion.div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8">
           {/* Reactivation Steps */}
           <div className="lg:col-span-2">
-            <h3 className="text-xl font-semibold text-neutral-900 dark:text-white mb-6">
+            <h3 className="text-sm sm:text-xl font-semibold text-neutral-900 dark:text-white mb-6">
               How to Reactivate Your Account
             </h3>
             <div className="space-y-3 sm:space-y-4">
@@ -230,14 +230,14 @@ const DormantAccounts: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />
                   <div>
-                    <p className="text-xs sm:text-sm font-medium">Call Us</p>
+                    <p className="text-xs sm:text-sm font-normal sm:font-medium">Call Us</p>
                     <p className="text-[11px] sm:text-xs text-indigo-200">1-800-NORDEA (24/7)</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <Building2 className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />
                   <div>
-                    <p className="text-xs sm:text-sm font-medium">Visit a Branch</p>
+                    <p className="text-xs sm:text-sm font-normal sm:font-medium">Visit a Branch</p>
                     <p className="text-[11px] sm:text-xs text-indigo-200">Mon-Fri: 9AM - 5PM</p>
                   </div>
                 </div>

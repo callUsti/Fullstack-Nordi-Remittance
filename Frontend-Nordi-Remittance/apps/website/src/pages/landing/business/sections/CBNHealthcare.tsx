@@ -155,22 +155,22 @@ const LoanCard: React.FC<LoanCardProps> = ({ loan, index }) => (
     {/* Loan Details */}
     <div className="grid grid-cols-3 gap-2 py-3 sm:py-5 border-y border-neutral-100 dark:border-neutral-700 mb-4 sm:mb-5">
       <div>
-        <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-medium leading-tight mb-0.5">Max Amount</p>
-        <p className="text-base sm:text-lg font-semibold text-neutral-900 dark:text-white leading-tight">{loan.maxAmount}</p>
+        <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-normal sm:font-medium leading-tight mb-0.5">Max Amount</p>
+        <p className="text-base sm:text-lg font-normal sm:font-semibold text-neutral-900 dark:text-white leading-tight">{loan.maxAmount}</p>
       </div>
       <div>
-        <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-medium leading-tight mb-0.5">Rate</p>
-        <p className="text-base sm:text-lg font-semibold text-emerald-600 leading-tight">{loan.rate}</p>
+        <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-normal sm:font-medium leading-tight mb-0.5">Rate</p>
+        <p className="text-base sm:text-lg font-normal sm:font-semibold text-emerald-600 leading-tight">{loan.rate}</p>
       </div>
       <div>
-        <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-medium leading-tight mb-0.5">Tenure</p>
-        <p className="text-base sm:text-lg font-semibold text-neutral-900 dark:text-white leading-tight">{loan.tenure}</p>
+        <p className="text-[10px] text-neutral-400 uppercase tracking-wider font-normal sm:font-medium leading-tight mb-0.5">Tenure</p>
+        <p className="text-base sm:text-lg font-normal sm:font-semibold text-neutral-900 dark:text-white leading-tight">{loan.tenure}</p>
       </div>
     </div>
 
     {/* Eligible For */}
     <div className="flex-1 mb-6 sm:mb-8">
-      <p className="text-[10px] font-medium text-neutral-400 uppercase tracking-widest mb-2 sm:mb-3">Eligible Businesses</p>
+      <p className="text-[10px] font-normal sm:font-medium text-neutral-400 uppercase tracking-widest mb-2 sm:mb-3">Eligible Businesses</p>
       <div className="flex flex-wrap gap-2">
         {loan.eligibleFor.map((item) => (
           <span
@@ -233,14 +233,14 @@ const CBNHealthcare: React.FC = () => {
               <div className="w-8 h-8 sm:w-10 sm:h-10 mx-auto rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-2 sm:mb-3">
                 <benefit.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <p className="font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
+              <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
               <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5 sm:mt-1 leading-tight">{benefit.description}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Loan Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-6 sm:mb-12">
           {loanCategories.map((loan, index) => (
             <LoanCard key={loan.id} loan={loan} index={index} />
           ))}
@@ -277,8 +277,8 @@ const CBNHealthcare: React.FC = () => {
               <div className="w-16 h-16 sm:w-20 sm:h-20 bg-amber-400/20 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-6 shadow-lg">
                 <Heart className="w-8 h-8 sm:w-10 sm:h-10 text-amber-400" />
               </div>
-              <p className="text-3xl sm:text-5xl font-bold text-amber-400 mb-2 sm:mb-3 leading-tight tracking-tighter">$50M+</p>
-              <p className="text-sm sm:text-lg text-blue-200 mb-8 sm:mb-10 font-semibold leading-tight">Total funds disbursed to Nigeria's healthcare sector</p>
+              <p className="text-3xl sm:text-5xl font-normal sm:font-bold text-amber-400 mb-2 sm:mb-3 leading-tight tracking-tighter">$50M+</p>
+              <p className="text-sm sm:text-lg text-blue-200 mb-8 sm:mb-10 font-normal sm:font-semibold leading-tight">Total funds disbursed to Nigeria's healthcare sector</p>
               <Button variant="primary" size="lg" className="w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-blue-900 font-medium px-10 py-4 shadow-xl">
                 Check Your Eligibility
                 <ArrowRight className="w-5 h-5 ml-2" />

@@ -6,9 +6,11 @@ import HeroImage from "@assets/hero.png";
 import Phone from "@assets/phone.png";
 import StoreLinks, { BtnTypes } from "@components/common/StoreLinks";
 import Section_divider from "@components/custom_shapes/Section_divider";
+import { useBranding } from "@hooks/queries/useBranding";
 import Images from '@constants/images';
 
 function Features() {
+  const { branding } = useBranding();
   return (
     <>
       <div className="relative">
@@ -27,7 +29,7 @@ function Features() {
               way
             </h1>
             <p className="mt-4 text-slate-300 md:max-w-md">
-              Manage your finances anywhere with Nordea Remittance, designed for
+              Manage your finances anywhere with {branding.brandName} Remittance, designed for
               cross-border transactions.
             </p>
             <div className="mt-6">
@@ -60,7 +62,7 @@ function Features() {
         {/* Main section with content */}
         <section
           id="features"
-          className="container relative z-10 flex flex-col gap-8 px-6 pt-8 lg:px-10 xl:m-auto xl:pt-16"
+          className="container relative z-10 flex flex-col gap-4 sm:gap-8 px-6 pt-8 lg:px-10 xl:m-auto xl:pt-16"
         >
           <article className="text-gray-400 dark:text-neutral-500 m-auto w-[25ch] text-center md:m-0 md:w-full">
             <h2 className="text-gray-700 dark:text-neutral-200 mb-2 sm:mb-3 text-xl sm:text-3xl font-semibold">
@@ -74,12 +76,12 @@ function Features() {
             </p>
           </article>
 
-          <article className="flex w-full flex-col gap-6 overflow-hidden xl:h-96 xl:flex-row">
+          <article className="flex w-full flex-col gap-3 sm:gap-6 overflow-hidden xl:h-96 xl:flex-row">
             <div className="flex flex-col rounded-2xl bg-slate-100 dark:bg-neutral-700 px-4 sm:px-0 md:flex-row md:gap-6 xl:w-2/3">
               <div className="mt-6 sm:mt-8 flex flex-col justify-center gap-3 sm:gap-4 text-center sm:mx-8 md:mx-0 md:ml-8 md:w-1/2 md:text-left">
                 <h2 className="text-gray-700 dark:text-neutral-200 m-auto text-center text-lg sm:text-2xl font-semibold sm:w-[16ch] md:m-0 md:text-left">
                   Receive Pay with{" "}
-                  <span className="text-lime-500">Nordea Remittance,</span>{" "}
+                  <span className="text-lime-500">{branding.brandName} Remittance,</span>{" "}
                   quick, simple and easy
                 </h2>
                 <p className="text-gray-500 dark:text-neutral-400 m-auto text-center sm:w-[30ch] md:m-0 md:text-left">
@@ -108,7 +110,7 @@ function Features() {
             </div>
           </article>
 
-          <article className="flex w-full flex-col gap-6 xl:h-96 xl:flex-row">
+          <article className="flex w-full flex-col gap-3 sm:gap-6 xl:h-96 xl:flex-row">
             <div className="flex flex-col justify-center gap-3 sm:gap-4 rounded-2xl  bg-slate-200 p-5 sm:p-8 xl:w-1/3">
               <div className="w-fit rounded-full bg-slate-300 dark:bg-neutral-600 p-3 sm:p-4">
                 <img src={Coins} alt="Coins" className="w-8 h-8 sm:w-auto sm:h-auto" />
@@ -117,7 +119,7 @@ function Features() {
                 Cost reduction
               </h2>
               <p className="text-gray-500 dark:text-neutral-400 text-sm">
-                Nordea reduces payment maintenance and processing fees. No time
+                {branding.brandName} reduces payment maintenance and processing fees. No time
                 wasted!
               </p>
             </div>
@@ -129,7 +131,7 @@ function Features() {
                   exchange money
                 </h2>
                 <p className="text-gray-500 dark:text-neutral-400 m-auto text-center sm:w-[30ch] md:m-0 md:text-left">
-                  Transfers and payments all work on Nordea business remittance.
+                  Transfers and payments all work on {branding.brandName} business remittance.
                   Verify your Payment Account and get your alert message
                   immediately after a completed transaction.
                 </p>

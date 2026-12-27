@@ -108,7 +108,7 @@ const Cards: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium mb-4">
             <CreditCard className="w-4 h-4" />
@@ -117,7 +117,7 @@ const Cards: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             The Right Card for Every Need
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             From everyday spending to international travel, choose from our 
             range of debit, credit, and prepaid cards with world-class security.
           </p>
@@ -139,15 +139,15 @@ const Cards: React.FC = () => {
                 <feature.icon className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <p className="font-medium text-[13px] sm:text-sm text-neutral-900 dark:text-white uppercase tracking-tight leading-tight mb-1">{feature.title}</p>
-                <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">{feature.description}</p>
+                <p className="font-normal sm:font-medium text-[13px] sm:text-sm text-neutral-900 dark:text-white uppercase tracking-tight leading-tight mb-1">{feature.title}</p>
+                <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-normal sm:font-medium leading-relaxed">{feature.description}</p>
               </div>
             </div>
           ))}
         </motion.div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {cardProducts.map((card, index) => (
             <motion.div
               key={card.id}
@@ -180,7 +180,7 @@ const Cards: React.FC = () => {
                       <CreditCard className="w-6 h-6 opacity-50" />
                     </div>
                     <div>
-                      <p className="font-medium">{card.name}</p>
+                      <p className="font-normal sm:font-medium">{card.name}</p>
                       <p className="text-xs opacity-80">{card.limit}</p>
                     </div>
                   </div>
@@ -211,9 +211,9 @@ const Cards: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-12 p-6 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white text-center"
+          className="mt-12 p-3.5 sm:p-6 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white text-center"
         >
-          <h3 className="text-xl font-semibold mb-2">Manage Your Cards Digitally</h3>
+          <h3 className="text-sm sm:text-xl font-semibold mb-2">Manage Your Cards Digitally</h3>
           <p className="text-blue-100 mb-4 max-w-xl mx-auto">
             Block, unblock, set limits, and track spending all from your mobile app. 
             Get instant virtual cards for immediate online use.

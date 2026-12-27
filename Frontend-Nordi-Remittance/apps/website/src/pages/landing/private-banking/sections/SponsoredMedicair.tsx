@@ -93,7 +93,7 @@ const SponsoredMedicair: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-sm font-medium mb-4">
             <Heart className="w-4 h-4" />
@@ -102,7 +102,7 @@ const SponsoredMedicair: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Premium Healthcare Coverage
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             Exclusive medical coverage program providing access to the world's 
             best healthcare facilities, available to our private banking members.
           </p>
@@ -128,13 +128,13 @@ const SponsoredMedicair: React.FC = () => {
                   : feature.icon}
               </div>
               <h3 className="font-semibold text-[13px] sm:text-lg text-neutral-900 dark:text-white mb-2 uppercase tracking-tight leading-tight">{feature.title}</h3>
-              <p className="text-[10px] sm:text-[13px] text-neutral-500 dark:text-neutral-400 font-semibold leading-relaxed">{feature.description}</p>
+              <p className="text-[10px] sm:text-[13px] text-neutral-500 dark:text-neutral-400 font-normal sm:font-semibold leading-relaxed">{feature.description}</p>
             </motion.div>
           ))}
         </div>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8">
           {/* Coverage Details */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -166,8 +166,8 @@ const SponsoredMedicair: React.FC = () => {
                 <span className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-medium uppercase tracking-widest">Annual Integrity Limit</span>
                 <Award className="w-6 h-6 sm:w-8 sm:h-8 text-rose-600 animate-pulse" />
               </div>
-              <p className="text-3xl sm:text-5xl font-bold text-rose-600 dark:text-rose-400 tabular-nums tracking-tighter">$5,000,000</p>
-              <p className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-widest mt-2">Per member, per annum • Global Access</p>
+              <p className="text-3xl sm:text-5xl font-normal sm:font-bold text-rose-600 dark:text-rose-400 tabular-nums tracking-tighter">$5,000,000</p>
+              <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium uppercase tracking-widest mt-2">Per member, per annum • Global Access</p>
             </div>
           </motion.div>
 
@@ -197,7 +197,7 @@ const SponsoredMedicair: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <p className="text-[10px] sm:text-xs text-neutral-500 font-medium uppercase tracking-widest relative z-10">+ 500 Legacy partner facilities worldwide</p>
+              <p className="text-[10px] sm:text-xs text-neutral-500 font-normal sm:font-medium uppercase tracking-widest relative z-10">+ 500 Legacy partner facilities worldwide</p>
             </div>
 
             {/* Emergency Contact */}
@@ -208,11 +208,11 @@ const SponsoredMedicair: React.FC = () => {
                   <Phone className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
                 <div>
-                  <p className="text-[10px] sm:text-xs text-rose-100 font-medium uppercase tracking-[0.2em] mb-1">Emergency Lifeline</p>
-                  <p className="text-xl sm:text-2xl font-semibold tabular-nums tracking-tight group-hover:tracking-widest transition-all uppercase">+1 800-MED-CARE</p>
+                  <p className="text-[10px] sm:text-xs text-rose-100 font-normal sm:font-medium uppercase tracking-[0.2em] mb-1">Emergency Lifeline</p>
+                  <p className="text-xl sm:text-2xl font-normal sm:font-semibold tabular-nums tracking-tight group-hover:tracking-widest transition-all uppercase">+1 800-MED-CARE</p>
                 </div>
               </div>
-              <p className="text-[13px] sm:text-base text-rose-50 font-medium mb-8 sm:mb-10 leading-relaxed">
+              <p className="text-[13px] sm:text-base text-rose-50 font-normal sm:font-medium mb-8 sm:mb-10 leading-relaxed">
                 Our global medical concierge is standing by <span className="underline decoration-2 underline-offset-4">24/7/365</span> for immediate deployment of emergency wealth-care.
               </p>
               <Button variant="primary" size="lg" className="w-full bg-white text-rose-600 font-medium py-4 px-10 shadow-xl hover:bg-rose-50 transform hover:-translate-y-1 transition-all uppercase tracking-widest text-xs sm:text-sm">
@@ -222,8 +222,8 @@ const SponsoredMedicair: React.FC = () => {
             </div>
 
             {/* Eligibility Note */}
-            <div className="p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-200 dark:border-neutral-700 shadow-inner">
-              <p className="text-[11px] sm:text-sm text-neutral-600 dark:text-neutral-400 font-medium leading-relaxed">
+            <div className="p-3.5 sm:p-6 rounded-2xl bg-neutral-50 dark:bg-neutral-800/50 border border-neutral-200 dark:border-neutral-700 shadow-inner">
+              <p className="text-[11px] sm:text-sm text-neutral-600 dark:text-neutral-400 font-normal sm:font-medium leading-relaxed">
                 <span className="font-medium text-rose-600 uppercase tracking-tighter mr-2">Note:</span> 
                 Complimentary for Private Banking members with AUM exceeding $1M. Additional family legacy members added at custom rates.
               </p>

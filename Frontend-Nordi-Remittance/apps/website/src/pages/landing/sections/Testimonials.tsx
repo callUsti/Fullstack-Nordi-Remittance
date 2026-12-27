@@ -8,6 +8,7 @@ import { Star, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { cn } from "@utils/cn";
 import { Section } from "@components/layout/Section";
 import { Container } from "@components/layout/Container";
+import { useBranding } from "@hooks/queries/useBranding";
 
 // ========================
 // TESTIMONIAL DATA
@@ -153,29 +154,32 @@ const TestimonialCard: React.FC<TestimonialCardProps> = ({ testimonial, index })
 // MAIN COMPONENT
 // ========================
 const Testimonials: React.FC = () => {
+  const { branding } = useBranding();
   const [currentPage, setCurrentPage] = useState(0);
   const itemsPerPage = 3;
   const totalPages = Math.ceil(testimonials.length / itemsPerPage);
 
-  const currentTestimonials = testimonials.slice(
-    currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
-  );
+  const currentTestimonials = testimonials
+    .slice(currentPage * itemsPerPage, (currentPage + 1) * itemsPerPage)
+    .map((t) => ({
+      ...t,
+      text: t.text.replace(/Nordea/g, branding.brandName),
+    }));
 
   return (
-    <Section background="white" className="py-8 sm:py-12 lg:py-16">
+    <Section background="white" className="py-5 sm:py-12 lg:py-16">
       <Container size="xl">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-8 sm:mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3 sm:gap-4 mb-5 sm:mb-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <span className="inline-block px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-semibold text-indigo-600 bg-indigo-50 dark:bg-indigo-900/30 rounded-full mb-2 sm:mb-3">
+            <span className="inline-block px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-medium sm:font-semibold text-indigo-600 bg-indigo-50 dark:bg-indigo-900/30 rounded-full mb-1.5 sm:mb-3">
               Testimonials
             </span>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-900 dark:text-white">
+            <h2 className="text-base font-semibold sm:text-2xl sm:font-bold lg:text-3xl text-neutral-900 dark:text-white">
               What Our Customers Say
             </h2>
             <p className="mt-1 sm:mt-2 text-sm sm:text-base text-neutral-600 dark:text-neutral-300 max-w-xl">
@@ -223,7 +227,7 @@ const Testimonials: React.FC = () => {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.3 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6"
           >
             {currentTestimonials.map((testimonial, index) => (
               <TestimonialCard
@@ -240,7 +244,7 @@ const Testimonials: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-6 text-center"
+          className="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-center"
         >
           <div className="flex items-center gap-2">
             <RatingStars rating={5} />

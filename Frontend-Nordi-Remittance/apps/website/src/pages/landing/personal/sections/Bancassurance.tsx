@@ -258,7 +258,7 @@ const Bancassurance: React.FC = () => {
               <div className="w-8 h-8 sm:w-10 sm:h-10 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mb-2 sm:mb-3">
                 <benefit.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <p className="font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
+              <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
               <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5 sm:mt-1 leading-tight">{benefit.description}</p>
             </div>
           ))}

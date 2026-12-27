@@ -121,7 +121,7 @@ const MobileApp: React.FC = () => {
             </div>
 
             {/* Ratings */}
-            <div className="mt-6 flex flex-wrap gap-6">
+            <div className="mt-6 flex flex-wrap gap-3 sm:gap-6">
               {appRatings.map((item) => (
                 <div key={item.store} className="flex items-center gap-2">
                   <div className="flex">
@@ -166,7 +166,7 @@ const MobileApp: React.FC = () => {
                 {/* Screen */}
                 <div className="bg-white dark:bg-neutral-800 rounded-[2rem] overflow-hidden">
                   {/* Status Bar */}
-                  <div className="flex justify-between items-center px-6 py-2 bg-indigo-600 text-white text-xs">
+                  <div className="flex justify-between items-center px-4 sm:px-6 py-2 bg-indigo-600 text-white text-xs">
                     <span>9:41</span>
                     <div className="flex items-center gap-1">
                       <span>📶</span>
@@ -178,7 +178,7 @@ const MobileApp: React.FC = () => {
                   <div className="p-5 space-y-4">
                     <div className="text-center">
                       <div className="text-xs text-neutral-500 dark:text-neutral-400">Total Balance</div>
-                      <div className="text-2xl font-semibold text-neutral-900 dark:text-white">$24,580.50</div>
+                      <div className="text-base sm:text-2xl font-semibold text-neutral-900 dark:text-white">$24,580.50</div>
                     </div>
                     
                     <div className="flex justify-between">

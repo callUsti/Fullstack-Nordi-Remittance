@@ -9,6 +9,7 @@ import { NetworkStatusBanner } from "@components/shared/NetworkStatusBanner";
 import { PageLoader } from "@components/ui/Spinner";
 import ThemeProvider from "@contexts/ThemeProvider";
 import { ProtectedRoute } from "@components/shared/ProtectedRoute";
+import { useBranding } from "@hooks/queries/useBranding";
 import "./App.css";
 
 // Landing Routes
@@ -25,6 +26,9 @@ const UserMainLayout = lazy(() => import("@pages/client/app/UserMainLayout"));
 // MAIN APP COMPONENT
 // ============================================================================
 function App() {
+  // Fetch & sync global site branding (logo, brand name, document title, favicon)
+  useBranding();
+
   return (
     <ErrorBoundary>
       <ThemeProvider>

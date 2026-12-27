@@ -45,7 +45,7 @@ const BusinessHero: React.FC = () => {
       </div>
 
       <Container className="relative z-10 py-10 sm:py-16 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-12 items-center">
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -126,8 +126,8 @@ const BusinessHero: React.FC = () => {
                 )}
               >
                 <stat.icon className="w-6 h-6 sm:w-8 sm:h-8 text-emerald-400 mb-2 sm:mb-3" />
-                <p className="text-xl sm:text-3xl font-bold text-white mb-0.5 sm:mb-1 leading-tight">{stat.value}</p>
-                <p className="text-[10px] sm:text-sm text-slate-400 font-medium uppercase tracking-wider">{stat.label}</p>
+                <p className="text-xl sm:text-3xl font-normal sm:font-bold text-white mb-0.5 sm:mb-1 leading-tight">{stat.value}</p>
+                <p className="text-[10px] sm:text-sm text-slate-400 font-normal sm:font-medium uppercase tracking-wider">{stat.label}</p>
               </motion.div>
             ))}
           </motion.div>

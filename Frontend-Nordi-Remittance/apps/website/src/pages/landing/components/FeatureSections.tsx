@@ -63,7 +63,7 @@ export const FeatureHeroSection: React.FC = () => {
               <span className="text-amber-400">Receive payments</span>
               <span className="text-white"> the smart way</span>
             </h2>
-            <p className="text-white/80 text-sm sm:text-base lg:text-lg mb-8 max-w-lg">
+            <p className="text-white/80 text-sm sm:text-base lg:text-lg mb-4 sm:mb-8 max-w-lg">
               Manage your finances anywhere with Nordea Remittance, designed for
               cross-border transactions.
             </p>
@@ -202,7 +202,7 @@ export const FeaturesSection: React.FC = () => {
           className="space-y-6"
         >
           {/* First row - Large + Small */}
-          <div className="flex flex-col xl:flex-row gap-6">
+          <div className="flex flex-col xl:flex-row gap-3 sm:gap-6">
             <FeatureCard
               icon={<img src={ShieldCheck} alt="Shield" className="w-8 h-8" />}
               title="Receive Pay with Nordea Remittance, quick, simple and easy"
@@ -221,7 +221,7 @@ export const FeaturesSection: React.FC = () => {
           </div>
 
           {/* Second row - Small + Large */}
-          <div className="flex flex-col xl:flex-row gap-6">
+          <div className="flex flex-col xl:flex-row gap-3 sm:gap-6">
             <FeatureCard
               icon={<img src={CoinsIcon} alt="Coins" className="w-8 h-8" />}
               title="Cost reduction"

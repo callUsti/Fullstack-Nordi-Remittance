@@ -164,15 +164,15 @@ const LoanCard: React.FC<LoanCardProps> = ({ loan, index }) => (
     <div className="grid grid-cols-3 gap-1 sm:gap-2 py-2.5 sm:py-3 border-y border-neutral-100 dark:border-neutral-700 mb-2.5 sm:mb-3">
       <div>
         <p className="text-[10px] text-neutral-400 leading-tight">Amount</p>
-        <p className="text-[11px] sm:text-sm font-semibold text-neutral-900 dark:text-white leading-tight">{loan.amountRange}</p>
+        <p className="text-[11px] sm:text-sm font-normal sm:font-semibold text-neutral-900 dark:text-white leading-tight">{loan.amountRange}</p>
       </div>
       <div>
         <p className="text-[10px] text-neutral-400 leading-tight">Rate from</p>
-        <p className="text-[11px] sm:text-sm font-semibold text-emerald-600 leading-tight">{loan.rateFrom}</p>
+        <p className="text-[11px] sm:text-sm font-normal sm:font-semibold text-emerald-600 leading-tight">{loan.rateFrom}</p>
       </div>
       <div>
         <p className="text-[10px] text-neutral-400 leading-tight">Tenure</p>
-        <p className="text-[11px] sm:text-sm font-semibold text-neutral-900 dark:text-white leading-tight">{loan.tenure}</p>
+        <p className="text-[11px] sm:text-sm font-normal sm:font-semibold text-neutral-900 dark:text-white leading-tight">{loan.tenure}</p>
       </div>
     </div>
 
@@ -236,7 +236,7 @@ const BusinessLoans: React.FC = () => {
               <div className="w-8 h-8 sm:w-10 sm:h-10 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2 sm:mb-3">
                 <benefit.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <p className="font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
+              <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
               <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5 sm:mt-1 leading-tight">{benefit.description}</p>
             </div>
           ))}
@@ -268,7 +268,7 @@ const BusinessLoans: React.FC = () => {
                 </p>
               </div>
             </div>
-            <Button variant="primary" size="lg" className="w-full md:w-auto bg-amber-400 hover:bg-amber-500 text-emerald-900 font-medium px-8 shadow-xl">
+            <Button variant="primary" size="lg" className="w-full md:w-auto bg-amber-400 hover:bg-amber-500 text-emerald-900 font-medium px-4 sm:px-8 shadow-xl">
               Calculate Now
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
             </Button>

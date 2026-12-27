@@ -9,61 +9,70 @@ import { cn } from "@utils/cn";
 import { useBreakpoint, useIsMobile } from "@hooks/index";
 import { Button } from "@components/ui/Button";
 import Images from '@constants/images';
+import { useBranding } from '@hooks/queries/useBranding';
 import Contents from "./Contents";
 
-const slides = [
+const getSlides = (brandName: string, shortName: string) => {
+  const product = `${brandName} ${shortName === "RemitWave" ? "Remit" : shortName}`.trim();
+  return [
   {
     image: Images.carousel6,
     heading:
       "Invest globally to unlock unlimited opportunities for a prosperous and financially secure future.",
     description:
-      "Expand your horizons with Nordea Remit’s global investment options. Designed to secure your financial future, our investment solutions provide you with access to global markets, innovative strategies, and personalized advice. Start investing globally today and take your financial success to the next level with Nordea Remit’s guidance and expertise.",
+      `Expand your horizons with ${product}’s global investment options. Designed to secure your financial future, our investment solutions provide you with access to global markets, innovative strategies, and personalized advice. Start investing globally today and take your financial success to the next level with ${product}’s guidance and expertise.`,
   },
   {
     image: Images.carousel4,
     heading:
       "Elevate your lifestyle with American Express, offering exclusive rewards and unmatched banking services.",
     description:
-      "With our exclusive American Express partnerships, experience premium banking services designed for individuals who value sophistication. From concierge services to rewards, Nordea Remit offers tailored solutions to elevate your financial lifestyle. Join today and enjoy the unparalleled benefits of American Express and Nordea Remit, designed to support your ambitions.",
+      `With our exclusive American Express partnerships, experience premium banking services designed for individuals who value sophistication. From concierge services to rewards, ${product} offers tailored solutions to elevate your financial lifestyle. Join today and enjoy the unparalleled benefits of American Express and ${product}, designed to support your ambitions.`,
   },
   {
     image: Images.carousel1,
     heading:
-      "Stay protected with Nordea Remit’s cutting-edge security and theft protection for your peace of mind.",
+      `Stay protected with ${product}’s cutting-edge security and theft protection for your peace of mind.`,
     description:
-      "Prioritize your financial security with Nordea Remit’s top-tier security and theft protection features. Our robust solutions ensure that your accounts and transactions remain safe, allowing you to focus on your goals without worry. Whether at home or abroad, our comprehensive protection gives you the confidence to manage your finances securely.",
+      `Prioritize your financial security with ${product}’s top-tier security and theft protection features. Our robust solutions ensure that your accounts and transactions remain safe, allowing you to focus on your goals without worry. Whether at home or abroad, our comprehensive protection gives you the confidence to manage your finances securely.`,
   },
   {
     image: Images.carousel2,
     heading:
       "Tailored banking solutions for businesses, empowering growth and innovation across all industries and sectors.",
     description:
-      "Nordea Remit understands the unique challenges businesses face, which is why we offer industry-specific banking solutions. From startups to large corporations, our tailored services help businesses optimize financial management, reduce risk, and grow. We work alongside you to support your growth journey, ensuring your business thrives in a competitive market.",
+      `${product} understands the unique challenges businesses face, which is why we offer industry-specific banking solutions. From startups to large corporations, our tailored services help businesses optimize financial management, reduce risk, and grow. We work alongside you to support your growth journey, ensuring your business thrives in a competitive market.`,
   },
   {
     image: Images.carousel3,
     heading:
-      "Empower your business with Nordea Remit’s flexible loan options for growth and financial stability.",
+      `Empower your business with ${product}’s flexible loan options for growth and financial stability.`,
     description:
-      "At Nordea Remit, we believe in supporting businesses at every stage of their journey. Our flexible loan options provide the financial backing your business needs for expansion, innovation, or stability. Whether you’re starting out or scaling up, we’re here to empower your growth and provide the financial solutions you need.",
+      `At ${product}, we believe in supporting businesses at every stage of their journey. Our flexible loan options provide the financial backing your business needs for expansion, innovation, or stability. Whether you’re starting out or scaling up, we’re here to empower your growth and provide the financial solutions you need.`,
   },
   {
     image: Images.carousel5,
     heading:
-      "Unlock a world of convenience and rewards with the Nordea Bank Card – your global partner.",
+      `Unlock a world of convenience and rewards with the ${brandName} Bank Card – your global partner.`,
     description:
-      "The Nordea Bank Card offers a world of benefits, providing seamless transactions and exclusive rewards. With worldwide acceptance, it’s your perfect companion for both personal and business finances. Whether you’re traveling or shopping, enjoy the convenience and support of Nordea Remit’s cutting-edge banking solutions wherever life takes you.",
+      `The ${brandName} Bank Card offers a world of benefits, providing seamless transactions and exclusive rewards. With worldwide acceptance, it’s your perfect companion for both personal and business finances. Whether you’re traveling or shopping, enjoy the convenience and support of ${product}’s cutting-edge banking solutions wherever life takes you.`,
   },
   {
     image: Images.carousel7,
     heading:
-      "Explore limitless potential with Nordea Remit’s innovative solutions for global remittance and banking.",
+      `Explore limitless potential with ${product}’s innovative solutions for global remittance and banking.`,
     description:
-      "With Nordea Remit’s advanced global remittance and banking services, you have the tools to expand your financial horizons. Our solutions empower individuals and businesses to send money across borders quickly, securely, and affordably. Discover a world of opportunities as we provide the technology and support to help you thrive internationally.",
+      `With ${product}’s advanced global remittance and banking services, you have the tools to expand your financial horizons. Our solutions empower individuals and businesses to send money across borders quickly, securely, and affordably. Discover a world of opportunities as we provide the technology and support to help you thrive internationally.`,
   },
 ];
+};
 
 const HeroCarousel: React.FC = () => {
+  const { branding } = useBranding();
+  const slides = React.useMemo(
+    () => getSlides(branding.brandName, branding.shortName),
+    [branding.brandName, branding.shortName],
+  );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
@@ -102,7 +111,7 @@ const HeroCarousel: React.FC = () => {
       <section 
         className={cn(
           "relative w-full overflow-hidden bg-slate-900",
-          "h-[60vh] sm:h-[70vh] md:h-[80vh] lg:h-[90vh]"
+          "h-[44vh] min-h-[320px] max-h-[400px] sm:h-[70vh] sm:min-h-0 sm:max-h-none md:h-[80vh] lg:h-[90vh]"
         )}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
@@ -136,7 +145,7 @@ const HeroCarousel: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.6 }}
                   className={cn(
-                    "max-w-[90%] sm:max-w-xl md:max-w-2xl lg:max-w-3xl",
+                    "max-w-[94%] sm:max-w-xl md:max-w-2xl lg:max-w-3xl",
                     "p-3 sm:p-6 md:p-8 lg:p-10",
                     "bg-white/5 sm:bg-white/10 backdrop-blur-[2px] sm:backdrop-blur-md",
                     "border border-white/10 rounded-lg sm:rounded-2xl"
@@ -145,9 +154,9 @@ const HeroCarousel: React.FC = () => {
                   {/* Heading */}
                   <h1
                     className={cn(
-                      "font-medium text-white leading-[1.1] tracking-tighter uppercase",
-                      "text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl",
-                      "mb-3 sm:mb-6"
+                      "font-medium text-white leading-[1.15] sm:leading-[1.1] tracking-tight sm:tracking-tighter uppercase",
+                      "text-base sm:text-3xl md:text-4xl lg:text-5xl xl:text-7xl",
+                      "mb-2 sm:mb-6"
                     )}
                   >
                     {slides[currentIndex].heading}
@@ -156,10 +165,10 @@ const HeroCarousel: React.FC = () => {
                   {/* Description */}
                   <p
                     className={cn(
-                      "text-neutral-300 leading-relaxed font-medium opacity-90",
-                      "text-[10px] sm:text-base md:text-lg lg:text-xl",
-                      "mb-4 sm:mb-8 md:mb-10",
-                      "line-clamp-3 sm:line-clamp-none max-w-[90%] sm:max-w-full"
+                      "text-neutral-200 sm:text-neutral-300 leading-snug sm:leading-relaxed font-normal sm:font-medium opacity-90",
+                      "text-[11px] sm:text-base md:text-lg lg:text-xl",
+                      "mb-3 sm:mb-8 md:mb-10",
+                      "line-clamp-2 sm:line-clamp-none max-w-[96%] sm:max-w-full"
                     )}
                   >
                     {slides[currentIndex].description}
@@ -168,10 +177,10 @@ const HeroCarousel: React.FC = () => {
                   {/* CTA Button */}
                   <Button
                     size={isMobile ? "sm" : "md"}
-                    className="bg-primary-500 hover:bg-primary-600 dark:bg-primary-600 dark:hover:bg-primary-500 text-white text-xs sm:text-sm h-8 sm:h-10 px-3 sm:px-4"
+                    className="bg-primary-500 hover:bg-primary-600 dark:bg-primary-600 dark:hover:bg-primary-500 text-white text-[11px] sm:text-sm h-7 sm:h-10 px-2.5 sm:px-4 font-normal sm:font-medium"
                   >
-                    Nordea Access
-                    <ArrowRight className="ml-1.5 sm:ml-2 w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                    {branding.brandName} Access
+                    <ArrowRight className="ml-1.5 sm:ml-2 w-3 h-3 sm:w-4 sm:h-4" />
                   </Button>
                 </motion.div>
               </div>

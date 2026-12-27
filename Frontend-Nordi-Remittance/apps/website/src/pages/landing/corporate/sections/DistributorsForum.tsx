@@ -141,14 +141,14 @@ const DistributorsForum: React.FC = () => {
               key={stat.label}
               className="text-center p-3 sm:p-4 rounded-xl bg-orange-50 dark:bg-neutral-900 border border-orange-100 dark:border-neutral-800"
             >
-              <p className="text-xl sm:text-2xl lg:text-3xl font-bold text-orange-600">{stat.value}</p>
-              <p className="text-[10px] sm:text-xs text-neutral-600 dark:text-neutral-400 mt-1 uppercase tracking-wider font-medium">{stat.label}</p>
+              <p className="text-xl sm:text-2xl lg:text-3xl font-normal sm:font-bold text-orange-600">{stat.value}</p>
+              <p className="text-[10px] sm:text-xs text-neutral-600 dark:text-neutral-400 mt-1 uppercase tracking-wider font-normal sm:font-medium">{stat.label}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Benefits Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-6 mb-6 sm:mb-12">
           {forumBenefits.map((benefit, index) => (
             <motion.div
               key={benefit.id}
@@ -236,7 +236,7 @@ const DistributorsForum: React.FC = () => {
                 ))}
               </div>
 
-              <Button variant="primary" size="lg" className="w-full sm:w-auto bg-white dark:bg-neutral-800 text-orange-600 hover:bg-orange-50 text-sm py-2.5 sm:py-3 px-8">
+              <Button variant="primary" size="lg" className="w-full sm:w-auto bg-white dark:bg-neutral-800 text-orange-600 hover:bg-orange-50 text-sm py-2.5 sm:py-3 px-4 sm:px-8">
                 Apply for Membership
                 <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
               </Button>

@@ -150,7 +150,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, index }) => (
     viewport={{ once: true }}
     transition={{ duration: 0.4, delay: index * 0.1 }}
     className={cn(
-      "relative flex flex-col h-full p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
+      "relative flex flex-col h-full p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
       "hover:shadow-lg dark:hover:shadow-neutral-900/50 hover:border-neutral-300 transition-all duration-300"
     )}
   >
@@ -223,16 +223,16 @@ const DiasporaBanking: React.FC = () => {
               <div className="w-8 h-8 sm:w-10 sm:h-10 mx-auto rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-2 sm:mb-3">
                 <benefit.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <p className="font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
+              <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
               <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5 sm:mt-1 leading-tight">{benefit.description}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8">
           {/* Services Grid */}
-          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
             {diasporaServices.map((service, index) => (
               <ServiceCard key={service.id} service={service} index={index} />
             ))}
@@ -259,7 +259,7 @@ const DiasporaBanking: React.FC = () => {
                     className="p-3 sm:p-4 rounded-xl bg-white/10 border border-white/10"
                   >
                     <p className="text-xs sm:text-sm text-indigo-200 mb-0.5 sm:mb-1">{rate.corridor}</p>
-                    <p className="text-lg sm:text-xl font-semibold text-amber-400 leading-tight">{rate.rate}</p>
+                    <p className="text-lg sm:text-xl font-normal sm:font-semibold text-amber-400 leading-tight">{rate.rate}</p>
                     <p className="text-[10px] sm:text-xs text-indigo-300">Fee: {rate.fee}</p>
                   </div>
                 ))}

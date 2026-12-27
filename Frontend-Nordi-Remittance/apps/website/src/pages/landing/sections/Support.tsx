@@ -18,6 +18,7 @@ import {
 import { cn } from "@utils/cn";
 import { Section } from "@components/layout/Section";
 import { Container } from "@components/layout/Container";
+import { useBranding } from "@hooks/queries/useBranding";
 
 // ========================
 // SUPPORT CHANNELS DATA
@@ -36,7 +37,7 @@ const supportChannels: SupportChannel[] = [
   {
     title: "Call Us",
     description: "Speak directly with a banking specialist",
-    action: "1-800-NORDEA",
+    action: "1-800-BRAND",
     href: "tel:1-800-667332",
     icon: <Phone className="w-6 h-6" />,
     availability: "24/7",
@@ -54,8 +55,8 @@ const supportChannels: SupportChannel[] = [
   {
     title: "Email Support",
     description: "Send us a detailed message",
-    action: "support@nordea.com",
-    href: "mailto:support@nordea.com",
+    action: "support@example.com",
+    href: "mailto:support@example.com",
     icon: <Mail className="w-6 h-6" />,
     availability: "Response in 24h",
     color: "bg-violet-500",
@@ -105,50 +106,63 @@ interface SupportCardProps {
   index: number;
 }
 
-const SupportCard: React.FC<SupportCardProps> = ({ channel, index }) => (
+const SupportCard: React.FC<SupportCardProps> = ({ channel, index }) => {
+  const { branding } = useBranding();
+  const displayAction =
+    channel.action === "1-800-BRAND"
+      ? `1-800-${branding.brandName.toUpperCase()}`
+      : channel.action === "support@example.com"
+        ? branding.supportEmail || "support@remitwave.com"
+        : channel.action;
+  const displayHref =
+    channel.action === "support@example.com"
+      ? `mailto:${branding.supportEmail || "support@remitwave.com"}`
+      : channel.href;
+  return (
   <motion.a
-    href={channel.href}
+    href={displayHref}
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.4, delay: index * 0.08 }}
     className={cn(
-      "group block p-5 rounded-xl",
+      "group block p-3.5 sm:p-5 rounded-xl",
       "bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700",
       "hover:shadow-lg dark:hover:shadow-neutral-900/50 hover:border-neutral-200 dark:border-neutral-700 transition-all duration-300"
     )}
   >
-    <div className="flex items-start gap-4">
-      <div className={cn("p-3 rounded-xl text-white", channel.color)}>
+    <div className="flex items-start gap-3 sm:gap-4">
+      <div className={cn("p-2 sm:p-3 rounded-xl text-white", channel.color)}>
         {channel.icon}
       </div>
       <div className="flex-1">
-        <h4 className="font-semibold text-neutral-900 dark:text-white group-hover:text-indigo-600 transition-colors">
+        <h4 className="text-sm sm:text-base font-medium sm:font-semibold text-neutral-900 dark:text-white group-hover:text-indigo-600 transition-colors">
           {channel.title}
         </h4>
-        <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">{channel.description}</p>
-        <div className="mt-3 flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-xs text-neutral-400">
-            <Clock className="w-3.5 h-3.5" />
+        <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm font-normal text-neutral-500 dark:text-neutral-400">{channel.description}</p>
+        <div className="mt-2 sm:mt-3 flex items-center justify-between">
+          <span className="flex items-center gap-1.5 text-[11px] sm:text-xs text-neutral-400">
+            <Clock className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
             {channel.availability}
           </span>
-          <span className="text-sm font-medium text-indigo-600 group-hover:underline">
-            {channel.action}
+          <span className="text-xs sm:text-sm font-medium text-indigo-600 group-hover:underline">
+            {displayAction}
           </span>
         </div>
       </div>
     </div>
   </motion.a>
-);
+  );
+};
 
 // ========================
 // MAIN COMPONENT
 // ========================
 const Support: React.FC = () => {
   return (
-    <Section background="white" className="py-12 lg:py-16">
+    <Section background="white" className="py-6 sm:py-12 lg:py-16">
       <Container size="xl">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-10">
           {/* Left - Support Channels */}
           <div className="lg:col-span-2">
             <motion.div
@@ -182,7 +196,7 @@ const Support: React.FC = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               className={cn(
-                "p-6 rounded-xl",
+                "p-3.5 sm:p-6 rounded-xl",
                 "bg-neutral-50 dark:bg-neutral-700/50 border border-neutral-100 dark:border-neutral-700"
               )}
             >

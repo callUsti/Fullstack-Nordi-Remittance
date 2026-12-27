@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Check, Shield, Globe, CreditCard } from "lucide-react";
 import Images from '@constants/images';
+import { useBranding } from '@hooks/queries/useBranding';
 import GetLocation from "@utils/GetLocation";
 import useThemeStore from "@store/theme.store";
 import { lightTheme, darkTheme, gradients } from "@constants/colors";
@@ -16,6 +17,7 @@ interface FormContainerProps {
 
 const FormContainer: React.FC<FormContainerProps> = ({ children, step, totalSteps = 7 }) => {
   const location = useLocation();
+  const { branding, logoSrc } = useBranding();
   const isAdminRoute = location.pathname.includes("admin");
   const { isDarkMode } = useThemeStore();
   const theme = useMemo(() => (isDarkMode ? darkTheme : lightTheme), [isDarkMode]);
@@ -56,8 +58,8 @@ const FormContainer: React.FC<FormContainerProps> = ({ children, step, totalStep
           <Link to="/" className="flex items-center">
             <motion.img
               whileHover={{ scale: 1.05 }}
-              src={Images.headerLogo}
-              alt="Nordea"
+              src={logoSrc}
+              alt={branding.brandName}
               className="h-8 md:h-10 w-auto"
             />
           </Link>
@@ -149,7 +151,7 @@ const FormContainer: React.FC<FormContainerProps> = ({ children, step, totalStep
           className="mt-4 pt-4 border-t text-center text-xs"
           style={{ borderColor: theme.border.primary, color: theme.text.muted }}
         >
-          <p>© 2024 Nordea Bank PLC. (Licensed by the International Monetary Fund)</p>
+          <p>© {new Date().getFullYear()} {branding.fullName}. (Licensed by the International Monetary Fund)</p>
         </div>
       </motion.div>
 
@@ -194,7 +196,7 @@ const FormContainer: React.FC<FormContainerProps> = ({ children, step, totalStep
             transition={{ delay: 0.5 }}
             className="text-center mb-6"
           >
-            <h2 className="text-2xl font-bold text-white mb-2">Join Nordea Banking</h2>
+            <h2 className="text-2xl font-bold text-white mb-2">Join {branding.brandName} Banking</h2>
             <p className="text-white/80 text-sm">Start your journey to better banking today</p>
           </motion.div>
 

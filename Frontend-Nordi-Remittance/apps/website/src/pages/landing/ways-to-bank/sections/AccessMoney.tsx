@@ -80,7 +80,7 @@ const AccessMoney: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-sm font-medium mb-4">
             <Banknote className="w-4 h-4" />
@@ -89,7 +89,7 @@ const AccessMoney: React.FC = () => {
           <h2 className="text-3xl sm:text-5xl font-bold text-neutral-900 dark:text-white uppercase tracking-tighter mb-6 leading-tight">
             Access <span className="text-blue-600 dark:text-blue-400">Money</span>.
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             No card? No problem! Withdraw cash from any of our ATMs using just 
             your phone. Perfect for emergencies or when you've forgotten your card.
           </p>
@@ -110,8 +110,8 @@ const AccessMoney: React.FC = () => {
               <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform shadow-inner">
                 <benefit.icon className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <p className="font-medium text-[13px] sm:text-sm text-neutral-900 dark:text-white uppercase tracking-tight leading-tight mb-1">{benefit.title}</p>
-              <p className="text-[10px] sm:text-[13px] text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">{benefit.description}</p>
+              <p className="font-normal sm:font-medium text-[13px] sm:text-sm text-neutral-900 dark:text-white uppercase tracking-tight leading-tight mb-1">{benefit.title}</p>
+              <p className="text-[10px] sm:text-[13px] text-neutral-500 dark:text-neutral-400 font-normal sm:font-medium leading-relaxed">{benefit.description}</p>
             </div>
           ))}
         </motion.div>
@@ -121,9 +121,9 @@ const AccessMoney: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="p-8 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white"
+          className="p-4 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white"
         >
-          <h3 className="text-xl font-semibold text-center mb-8">How Access Money Works</h3>
+          <h3 className="text-sm sm:text-xl font-semibold text-center mb-4 sm:mb-8">How Access Money Works</h3>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10">
             {withdrawalSteps.map((step, index) => (
@@ -154,7 +154,7 @@ const AccessMoney: React.FC = () => {
                     </span>
                   </div>
                   <h4 className="text-lg sm:text-xl font-semibold mb-3 uppercase tracking-tight">{step.title}</h4>
-                  <p className="text-[13px] sm:text-sm text-emerald-50 font-semibold leading-relaxed opacity-80">{step.description}</p>
+                  <p className="text-[13px] sm:text-sm text-emerald-50 font-normal sm:font-semibold leading-relaxed opacity-80">{step.description}</p>
                 </div>
               </motion.div>
             ))}
@@ -177,9 +177,9 @@ const AccessMoney: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-8 grid md:grid-cols-2 gap-6"
+          className="mt-8 grid md:grid-cols-2 gap-3 sm:gap-6"
         >
-          <div className="p-6 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
+          <div className="p-3.5 sm:p-6 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
             <h4 className="font-semibold text-neutral-900 dark:text-white mb-4">Withdrawal Limits</h4>
             <ul className="space-y-3">
               {[
@@ -195,7 +195,7 @@ const AccessMoney: React.FC = () => {
             </ul>
           </div>
           
-          <div className="p-6 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
+          <div className="p-3.5 sm:p-6 rounded-xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
             <h4 className="font-semibold text-neutral-900 dark:text-white mb-4">Security Features</h4>
             <ul className="space-y-2">
               {[

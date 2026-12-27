@@ -8,6 +8,7 @@ import { Calendar, ArrowRight, Clock, Tag } from "lucide-react";
 import { cn } from "@utils/cn";
 import { Section } from "@components/layout/Section";
 import { Container } from "@components/layout/Container";
+import { useBranding } from "@hooks/queries/useBranding";
 
 // ========================
 // NEWS DATA
@@ -148,6 +149,7 @@ const NewsCard: React.FC<NewsCardProps> = ({ article, index }) => (
 // MAIN COMPONENT
 // ========================
 const News: React.FC = () => {
+  const { branding } = useBranding();
   return (
     <Section background="white" className="py-8 sm:py-12 lg:py-16">
       <Container size="xl">
@@ -162,7 +164,7 @@ const News: React.FC = () => {
               News & Updates
             </span>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-neutral-900 dark:text-white">
-              Latest From Nordea Access
+              Latest From {branding.brandName} Access
             </h2>
           </motion.div>
 

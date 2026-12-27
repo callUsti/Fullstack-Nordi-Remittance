@@ -157,7 +157,7 @@ const InterestRates: React.FC = () => {
         </div>
 
         {/* Rates Tables */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-6">
           <RateTable
             title="Savings & CDs"
             rates={savingsRates}
@@ -183,7 +183,7 @@ const InterestRates: React.FC = () => {
           <div className="flex gap-3">
             <Info className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
             <div className="text-sm text-amber-800 dark:text-amber-200">
-              <p className="font-medium">Rate Information</p>
+              <p className="font-normal sm:font-medium">Rate Information</p>
               <p className="mt-1 text-amber-700 dark:text-amber-300">
                 Annual Percentage Yields (APY) and rates are accurate as of the date shown and are
                 subject to change without notice. Fees may reduce earnings. Additional terms and

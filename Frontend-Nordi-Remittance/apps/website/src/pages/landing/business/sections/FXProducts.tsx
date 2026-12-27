@@ -183,9 +183,9 @@ const FXProducts: React.FC = () => {
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8">
           {/* Products Grid */}
-          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
             {fxProducts.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index} />
             ))}
@@ -218,7 +218,7 @@ const FXProducts: React.FC = () => {
                     >
                       <span className="text-sm sm:text-lg font-semibold group-hover:text-blue-400 transition-colors uppercase tracking-tight">{rate.pair}</span>
                       <div className="text-right">
-                        <p className="text-base sm:text-xl font-semibold leading-tight tabular-nums">{rate.rate}</p>
+                        <p className="text-base sm:text-xl font-normal sm:font-semibold leading-tight tabular-nums">{rate.rate}</p>
                         <p className={cn(
                           "text-[10px] sm:text-xs font-medium py-0.5",
                           rate.change.startsWith("+") ? "text-emerald-400" : "text-red-400"
@@ -231,10 +231,10 @@ const FXProducts: React.FC = () => {
                 </div>
 
                 <div className="mt-8 sm:mt-10 pt-8 sm:pt-10 border-t border-white/10">
-                  <p className="text-[11px] sm:text-[13px] text-slate-400 mb-6 leading-relaxed font-medium">
+                  <p className="text-[11px] sm:text-[13px] text-slate-400 mb-6 leading-relaxed font-normal sm:font-medium">
                     * Rates are indicative only. Contact our professional traders for live market quotes and best spreads.
                   </p>
-                  <Button variant="primary" size="lg" className="w-full bg-blue-600 hover:bg-blue-700 text-base py-4 font-medium shadow-xl shadow-blue-500/20">
+                  <Button variant="primary" size="lg" className="w-full bg-blue-600 hover:bg-blue-700 text-xs sm:text-base py-4 font-medium shadow-xl shadow-blue-500/20">
                     Contact FX Desk
                     <ArrowRight className="w-5 h-5 ml-2" />
                   </Button>
@@ -246,8 +246,8 @@ const FXProducts: React.FC = () => {
                       <Shield className="w-6 h-6 text-amber-400" />
                     </div>
                     <div>
-                      <p className="text-sm sm:text-base font-medium text-amber-400 leading-tight uppercase tracking-tight">Hedging Advisory</p>
-                      <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 font-medium">Mitigate your currency exposure today.</p>
+                      <p className="text-sm sm:text-base font-normal sm:font-medium text-amber-400 leading-tight uppercase tracking-tight">Hedging Advisory</p>
+                      <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 font-normal sm:font-medium">Mitigate your currency exposure today.</p>
                     </div>
                   </div>
                 </div>

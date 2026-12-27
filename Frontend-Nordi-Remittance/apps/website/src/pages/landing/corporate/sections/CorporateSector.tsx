@@ -156,7 +156,7 @@ const CorporateSector: React.FC = () => {
         </motion.div>
 
         {/* Sectors Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {industrySectors.map((sector, index) => (
             <motion.div
               key={sector.id}
@@ -221,11 +221,11 @@ const CorporateSector: React.FC = () => {
             Connect with a relationship manager to discuss your specific needs.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
-            <Button variant="primary" size="lg" className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-sm py-2.5 sm:py-3 px-8">
+            <Button variant="primary" size="lg" className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-sm py-2.5 sm:py-3 px-4 sm:px-8">
               Contact Us
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
             </Button>
-            <Button variant="outline" size="lg" className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10 text-sm py-2.5 sm:py-3 px-8">
+            <Button variant="outline" size="lg" className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10 text-sm py-2.5 sm:py-3 px-4 sm:px-8">
               View All Industries
             </Button>
           </div>

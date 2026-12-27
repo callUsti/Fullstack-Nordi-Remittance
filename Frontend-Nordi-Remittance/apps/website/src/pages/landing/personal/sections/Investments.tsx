@@ -161,7 +161,7 @@ const InvestmentCard: React.FC<InvestmentCardProps> = ({ option, index }) => (
     viewport={{ once: true }}
     transition={{ duration: 0.4, delay: index * 0.1 }}
     className={cn(
-      "group relative p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
+      "group relative p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
       "hover:shadow-xl dark:hover:shadow-neutral-900/50 hover:border-neutral-300 transition-all duration-300"
     )}
   >
@@ -181,11 +181,11 @@ const InvestmentCard: React.FC<InvestmentCardProps> = ({ option, index }) => (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 py-3 sm:py-4 border-y border-neutral-100 dark:border-neutral-700 mb-3 sm:mb-4">
       <div>
         <p className="text-[10px] text-neutral-400">Expected Return</p>
-        <p className="text-base sm:text-lg font-semibold text-emerald-600">{option.expectedReturn}</p>
+        <p className="text-base sm:text-lg font-normal sm:font-semibold text-emerald-600">{option.expectedReturn}</p>
       </div>
       <div>
         <p className="text-[10px] text-neutral-400">Min. Investment</p>
-        <p className="text-base sm:text-lg font-semibold text-neutral-900 dark:text-white">{option.minInvestment}</p>
+        <p className="text-base sm:text-lg font-normal sm:font-semibold text-neutral-900 dark:text-white">{option.minInvestment}</p>
       </div>
     </div>
 
@@ -250,7 +250,7 @@ const Investments: React.FC = () => {
                 <benefit.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
               <div>
-                <p className="font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
+                <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
                 <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5 leading-tight">{benefit.description}</p>
               </div>
             </div>
@@ -258,7 +258,7 @@ const Investments: React.FC = () => {
         </motion.div>
 
         {/* Investment Options Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {investmentOptions.map((option, index) => (
             <InvestmentCard key={option.id} option={option} index={index} />
           ))}

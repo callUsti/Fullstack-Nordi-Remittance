@@ -82,7 +82,7 @@ const WiFiBranches: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-sm font-medium mb-4">
             <Wifi className="w-4 h-4" />
@@ -91,7 +91,7 @@ const WiFiBranches: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
             Bank, Work, Connect
           </h2>
-          <p className="text-lg text-cyan-100">
+          <p className="text-sm sm:text-lg text-cyan-100">
             Visit our WiFi-enabled branches with modern lounges, free internet, 
             and digital banking support. The perfect spot to get things done.
           </p>
@@ -107,7 +107,7 @@ const WiFiBranches: React.FC = () => {
           {amenities.map((amenity) => (
             <div
               key={amenity.name}
-              className="group p-6 rounded-[2rem] bg-white/10 backdrop-blur-md border border-white/10 text-center hover:bg-white/20 transition-all duration-500 shadow-2xl"
+              className="group p-3.5 sm:p-6 rounded-[2rem] bg-white/10 backdrop-blur-md border border-white/10 text-center hover:bg-white/20 transition-all duration-500 shadow-2xl"
             >
               <div className="w-14 h-14 rounded-2xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform shadow-inner">
                 {React.isValidElement(amenity.icon) 
@@ -115,7 +115,7 @@ const WiFiBranches: React.FC = () => {
                   : amenity.icon}
               </div>
               <h4 className="font-semibold text-white text-[13px] sm:text-sm uppercase tracking-tight leading-tight mb-2">{amenity.name}</h4>
-              <p className="text-[10px] sm:text-xs text-cyan-200 font-medium opacity-80">{amenity.description}</p>
+              <p className="text-[10px] sm:text-xs text-cyan-200 font-normal sm:font-medium opacity-80">{amenity.description}</p>
             </div>
           ))}
         </motion.div>
@@ -165,7 +165,7 @@ const WiFiBranches: React.FC = () => {
           <div className="inline-flex items-center gap-4 p-4 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20">
             <Users className="w-10 h-10 text-cyan-300" />
             <div className="text-left">
-              <p className="font-semibold text-white">More Locations Coming Soon</p>
+              <p className="font-normal sm:font-semibold text-white">More Locations Coming Soon</p>
               <p className="text-sm text-cyan-200">We're expanding our WiFi branch network</p>
             </div>
             <Button variant="secondary" className="ml-4 bg-white dark:bg-neutral-800 text-cyan-900 hover:bg-cyan-50">

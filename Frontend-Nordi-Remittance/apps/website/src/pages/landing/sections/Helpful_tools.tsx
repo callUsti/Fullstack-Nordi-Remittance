@@ -97,7 +97,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, index }) => {
       )}>
         {tool.icon}
       </div>
-      <p className="text-xs sm:text-sm font-semibold tracking-tight text-neutral-800 dark:text-neutral-100 text-center leading-tight">
+      <p className="text-xs sm:text-sm font-normal sm:font-semibold tracking-tight text-neutral-800 dark:text-neutral-100 text-center leading-tight">
         {tool.title}
       </p>
       {tool.description && (

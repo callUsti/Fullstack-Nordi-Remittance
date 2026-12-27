@@ -134,7 +134,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, index }) => (
     <h3 className="text-base sm:text-xl font-semibold text-neutral-900 dark:text-white group-hover:text-indigo-600 transition-colors uppercase tracking-tight">
       {product.title}
     </h3>
-    <p className="mt-2 text-[11px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-medium opacity-80 leading-relaxed">{product.description}</p>
+    <p className="mt-2 text-[11px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-normal sm:font-medium opacity-80 leading-relaxed">{product.description}</p>
 
     {/* Features */}
     <ul className="mt-6 space-y-2">
@@ -172,7 +172,7 @@ const Products: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-10"
+          className="text-center mb-5 sm:mb-10"
         >
           <span className="inline-block px-2 sm:px-3 py-0.5 sm:py-1 text-[10px] sm:text-xs font-semibold text-indigo-600 bg-indigo-50 dark:bg-indigo-900/30 rounded-full mb-2 sm:mb-3">
             Products & Services

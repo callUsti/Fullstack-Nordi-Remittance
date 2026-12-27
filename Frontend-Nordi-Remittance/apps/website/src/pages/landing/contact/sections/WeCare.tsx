@@ -98,7 +98,7 @@ const WeCare: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-sm font-medium mb-4">
             <Heart className="w-4 h-4" />
@@ -107,7 +107,7 @@ const WeCare: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Making a Difference, One Community at a Time
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             At Remit Bank, we believe in giving back. Our Corporate Social Responsibility 
             initiatives touch lives across education, healthcare, environment, and community development.
           </p>
@@ -122,8 +122,8 @@ const WeCare: React.FC = () => {
         >
           {impactStats.map((stat) => (
             <div key={stat.label} className="text-center p-4 sm:p-8 rounded-[2rem] bg-white dark:bg-neutral-800 border border-rose-100 dark:border-rose-900/30 shadow-sm hover:shadow-xl transition-all group">
-              <p className="text-xl sm:text-3xl font-bold text-rose-600 dark:text-rose-400 tabular-nums tracking-tighter group-hover:scale-110 transition-transform">{stat.value}</p>
-              <p className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-widest mt-1">{stat.label}</p>
+              <p className="text-xl sm:text-3xl font-normal sm:font-bold text-rose-600 dark:text-rose-400 tabular-nums tracking-tighter group-hover:scale-110 transition-transform">{stat.value}</p>
+              <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium uppercase tracking-widest mt-1">{stat.label}</p>
             </div>
           ))}
         </motion.div>
@@ -139,7 +139,7 @@ const WeCare: React.FC = () => {
             <div
               key={pillar.name}
               className={cn(
-                "p-8 rounded-[2.5rem] bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700 shadow-xl group transition-all duration-500",
+                "p-4 sm:p-8 rounded-[2.5rem] bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700 shadow-xl group transition-all duration-500",
                 "hover:shadow-2xl dark:hover:shadow-neutral-900/50 hover:border-rose-500/30"
               )}
             >
@@ -152,9 +152,9 @@ const WeCare: React.FC = () => {
                   : pillar.icon}
               </div>
               <h3 className="text-lg sm:text-xl font-semibold text-neutral-900 dark:text-white mb-3 uppercase tracking-tight">{pillar.name}</h3>
-              <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-semibold leading-relaxed mb-6">{pillar.description}</p>
+              <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-normal sm:font-semibold leading-relaxed mb-6">{pillar.description}</p>
               <div className="pt-4 border-t border-neutral-100 dark:border-neutral-700">
-                <p className="text-[11px] sm:text-xs font-medium text-rose-600 uppercase tracking-widest">{pillar.impact}</p>
+                <p className="text-[11px] sm:text-xs font-normal sm:font-medium text-rose-600 uppercase tracking-widest">{pillar.impact}</p>
               </div>
             </div>
           ))}
@@ -165,14 +165,14 @@ const WeCare: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="grid lg:grid-cols-2 gap-8 items-center"
+          className="grid lg:grid-cols-2 gap-4 sm:gap-8 items-center"
         >
           {/* Image Placeholder */}
           <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-rose-400 to-pink-500 h-80">
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center text-white">
                 <HeartHandshake className="w-16 h-16 mx-auto mb-4 opacity-80" />
-                <p className="text-xl font-semibold">Together We Rise</p>
+                <p className="text-sm sm:text-xl font-normal sm:font-semibold">Together We Rise</p>
                 <p className="text-rose-100">Building stronger communities</p>
               </div>
             </div>
@@ -181,7 +181,7 @@ const WeCare: React.FC = () => {
 
           {/* Content */}
           <div>
-            <h3 className="text-2xl font-semibold text-neutral-900 dark:text-white mb-4">Our Ongoing Initiatives</h3>
+            <h3 className="text-base sm:text-2xl font-semibold text-neutral-900 dark:text-white mb-4">Our Ongoing Initiatives</h3>
             <p className="text-neutral-600 dark:text-neutral-300 mb-6">
               We're committed to sustainable development and creating lasting positive impact 
               in the communities we serve. Here are some of our key programs:
@@ -216,10 +216,10 @@ const WeCare: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-12 p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-rose-200 text-center"
+          className="mt-12 p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-rose-200 text-center"
         >
           <Users className="w-10 h-10 text-rose-500 mx-auto mb-3" />
-          <h3 className="text-xl font-semibold text-neutral-900 dark:text-white mb-2">Partner With Us</h3>
+          <h3 className="text-sm sm:text-xl font-semibold text-neutral-900 dark:text-white mb-2">Partner With Us</h3>
           <p className="text-neutral-600 dark:text-neutral-300 max-w-xl mx-auto mb-4">
             Are you an NGO, community organization, or social enterprise? 
             Let's collaborate to create meaningful impact together.

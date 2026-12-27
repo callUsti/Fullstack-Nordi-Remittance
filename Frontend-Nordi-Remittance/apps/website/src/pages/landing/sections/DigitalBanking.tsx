@@ -110,7 +110,7 @@ const FeatureItem: React.FC<FeatureItemProps> = ({ feature, index }) => (
     </div>
     <div>
       <h4 className="text-sm sm:text-base font-semibold text-neutral-900 dark:text-neutral-100 uppercase tracking-tight">{feature.title}</h4>
-      <p className="mt-1 text-[10px] sm:text-xs text-neutral-400 font-medium opacity-75 leading-relaxed">{feature.description}</p>
+      <p className="mt-1 text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium opacity-75 leading-relaxed">{feature.description}</p>
     </div>
   </motion.div>
 );
@@ -141,7 +141,7 @@ const DigitalBanking: React.FC = () => {
         </motion.div>
 
         {/* Two Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8">
           {/* Online Banking */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -283,7 +283,7 @@ const DigitalBanking: React.FC = () => {
             <div
               key={stat.label}
               className={cn(
-                "text-center p-6 rounded-[2rem]",
+                "text-center p-3.5 sm:p-6 rounded-[2rem]",
                 "bg-neutral-50 dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700 shadow-sm hover:shadow-xl transition-all group"
               )}
             >

@@ -57,7 +57,7 @@ const WaysHero: React.FC = () => {
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-indigo-400/20 rounded-full blur-3xl" />
 
       <Container className="relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-5 sm:gap-12 items-center">
           {/* Content */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -74,13 +74,13 @@ const WaysHero: React.FC = () => {
               <span className="text-cyan-300"> Anywhere</span>
             </h1>
             
-            <p className="text-lg text-blue-100 mb-8 max-w-lg">
+            <p className="text-sm sm:text-lg text-blue-100 mb-4 sm:mb-8 max-w-lg">
               Experience the future of banking with our comprehensive digital channels. 
               From USSD to mobile apps, we make banking accessible, fast, and secure.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-4 mb-12">
+            <div className="flex flex-wrap gap-4 mb-6 sm:mb-12">
               <Button variant="primary" className="bg-white dark:bg-neutral-800 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/30">
                 Download App
                 <ArrowRight className="w-5 h-5 ml-2" />
@@ -120,13 +120,13 @@ const WaysHero: React.FC = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="hidden lg:block"
           >
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 sm:p-8 border border-white/20">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-12 h-12 rounded-full bg-cyan-400 flex items-center justify-center">
                   <Zap className="w-6 h-6 text-blue-900" />
                 </div>
                 <div>
-                  <p className="text-lg font-semibold text-white">Digital Banking</p>
+                  <p className="text-sm sm:text-lg font-normal sm:font-semibold text-white">Digital Banking</p>
                   <p className="text-sm text-blue-200">Always at your fingertips</p>
                 </div>
               </div>
@@ -143,7 +143,7 @@ const WaysHero: React.FC = () => {
                     <div className="w-10 h-10 mx-auto rounded-full bg-cyan-400/20 text-cyan-300 flex items-center justify-center mb-3">
                       <stat.icon className="w-5 h-5" />
                     </div>
-                    <p className="text-2xl font-semibold text-white">{stat.value}</p>
+                    <p className="text-base sm:text-2xl font-normal sm:font-semibold text-white">{stat.value}</p>
                     <p className="text-xs text-blue-200 mt-1">{stat.label}</p>
                   </motion.div>
                 ))}
@@ -153,7 +153,7 @@ const WaysHero: React.FC = () => {
               <div className="mt-6 pt-6 border-t border-white/10 flex items-center gap-3">
                 <Shield className="w-8 h-8 text-emerald-400" />
                 <div>
-                  <p className="text-sm font-semibold text-white">Bank-Grade Security</p>
+                  <p className="text-sm font-normal sm:font-semibold text-white">Bank-Grade Security</p>
                   <p className="text-xs text-blue-200">256-bit encryption on all channels</p>
                 </div>
               </div>

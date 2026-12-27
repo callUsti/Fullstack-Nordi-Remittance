@@ -193,14 +193,14 @@ const CashManagement: React.FC = () => {
               <div className="w-8 h-8 sm:w-10 sm:h-10 mx-auto rounded-full bg-violet-100 text-violet-600 flex items-center justify-center mb-2 sm:mb-3">
                 <benefit.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <p className="font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
+              <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{benefit.title}</p>
               <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5 sm:mt-1 leading-tight">{benefit.description}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {cashServices.map((service, index) => (
             <ServiceCard key={service.id} service={service} index={index} />
           ))}
@@ -236,7 +236,7 @@ const CashManagement: React.FC = () => {
                   </li>
                 ))}
               </ul>
-              <Button variant="primary" size="lg" className="w-full sm:w-auto bg-violet-600 hover:bg-violet-700 text-sm py-3 px-8 shadow-xl">
+              <Button variant="primary" size="lg" className="w-full sm:w-auto bg-violet-600 hover:bg-violet-700 text-sm py-3 px-4 sm:px-8 shadow-xl">
                 Request Demo
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 ml-2" />
               </Button>
@@ -250,7 +250,7 @@ const CashManagement: React.FC = () => {
               ].map((stat) => (
                 <div key={stat.label} className="p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/5 text-center group hover:bg-white/10 transition-colors">
                   <p className={cn("text-2xl sm:text-4xl font-bold mb-1 group-hover:scale-110 transition-transform", stat.accent)}>{stat.value}</p>
-                  <p className="text-[10px] sm:text-xs text-slate-400 font-medium uppercase tracking-widest">{stat.label}</p>
+                  <p className="text-[10px] sm:text-xs text-slate-400 font-normal sm:font-medium uppercase tracking-widest">{stat.label}</p>
                 </div>
               ))}
             </div>

@@ -86,7 +86,7 @@ const BlackCard: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-900/200/20 text-amber-400 text-sm font-medium mb-4 border border-amber-500/30">
             <Crown className="w-4 h-4" />
@@ -96,14 +96,14 @@ const BlackCard: React.FC = () => {
             The Ultimate Symbol of
             <span className="text-amber-400"> Prestige</span>
           </h2>
-          <p className="text-lg text-neutral-400">
+          <p className="text-sm sm:text-lg text-neutral-400">
             Crafted from premium materials and backed by unparalleled benefits, 
             the Black Card opens doors to a world of privilege.
           </p>
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-5 sm:gap-12 items-center">
           {/* Card Visual */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -145,12 +145,12 @@ const BlackCard: React.FC = () => {
 
                   <div className="flex items-end justify-between">
                     <div className="min-w-0">
-                      <p className="text-[8px] sm:text-[10px] text-neutral-500 uppercase font-medium tracking-widest mb-0.5">Card Holder</p>
-                      <p className="font-medium text-[12px] sm:text-base uppercase truncate">PREFERRED MEMBER</p>
+                      <p className="text-[8px] sm:text-[10px] text-neutral-500 uppercase font-normal sm:font-medium tracking-widest mb-0.5">Card Holder</p>
+                      <p className="font-normal sm:font-medium text-[12px] sm:text-base uppercase truncate">PREFERRED MEMBER</p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="text-[8px] sm:text-[10px] text-neutral-500 uppercase font-medium tracking-widest mb-0.5">Valid Thru</p>
-                      <p className="font-medium text-[12px] sm:text-base tabular-nums">12/28</p>
+                      <p className="text-[8px] sm:text-[10px] text-neutral-500 uppercase font-normal sm:font-medium tracking-widest mb-0.5">Valid Thru</p>
+                      <p className="font-normal sm:font-medium text-[12px] sm:text-base tabular-nums">12/28</p>
                     </div>
                   </div>
                 </div>
@@ -168,7 +168,7 @@ const BlackCard: React.FC = () => {
             viewport={{ once: true }}
             className="flex flex-col justify-center"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-8">
               {cardBenefits.map((benefit, index) => (
                 <motion.div
                   key={benefit.title}
@@ -215,16 +215,16 @@ const BlackCard: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 className={cn(
-                  "relative p-8 rounded-3xl border border-white/10 text-center bg-white/5 shadow-xl transition-all group",
+                  "relative p-4 sm:p-8 rounded-3xl border border-white/10 text-center bg-white/5 shadow-xl transition-all group",
                   "hover:border-amber-400 hover:bg-white/10 hover:-translate-y-2"
                 )}
               >
                 <div className={cn("w-20 h-12 mx-auto rounded-xl mb-6 shadow-lg transform group-hover:scale-110 group-hover:rotate-3 transition-transform", tier.color)} />
                 <h4 className="font-semibold text-xl sm:text-2xl mb-3 uppercase tracking-tighter">{tier.name}</h4>
                 <div className="py-2.5 px-4 rounded-full bg-amber-400/10 border border-amber-400/20 inline-block mb-4">
-                  <p className="text-amber-400 font-medium text-sm uppercase tracking-widest">{tier.fee}</p>
+                  <p className="text-amber-400 font-normal sm:font-medium text-sm uppercase tracking-widest">{tier.fee}</p>
                 </div>
-                <p className="text-xs sm:text-sm text-neutral-400 font-medium uppercase tracking-wider">Min. annual spend: <span className="text-white">{tier.spend}</span></p>
+                <p className="text-xs sm:text-sm text-neutral-400 font-normal sm:font-medium uppercase tracking-wider">Min. annual spend: <span className="text-white">{tier.spend}</span></p>
               </motion.div>
             ))}
           </div>

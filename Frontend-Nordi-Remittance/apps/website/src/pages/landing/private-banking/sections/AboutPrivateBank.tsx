@@ -70,7 +70,7 @@ const AboutPrivateBank: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-200 text-sm font-medium mb-4">
             <Building2 className="w-4 h-4" />
@@ -79,7 +79,7 @@ const AboutPrivateBank: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             A Legacy of Trusted Stewardship
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             For over 25 years, we've been the trusted wealth partner for 
             discerning individuals and families across generations.
           </p>
@@ -110,7 +110,7 @@ const AboutPrivateBank: React.FC = () => {
         </motion.div>
 
         {/* Timeline & Awards */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8">
           {/* Timeline */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -140,7 +140,7 @@ const AboutPrivateBank: React.FC = () => {
                   <div className="bg-white dark:bg-neutral-800/80 p-4 sm:p-6 rounded-2xl border border-neutral-100 dark:border-neutral-700 shadow-sm">
                     <span className="text-[10px] sm:text-xs font-medium text-amber-600 uppercase tracking-[0.2em] mb-1 block">{milestone.year}</span>
                     <h5 className="font-semibold text-neutral-900 dark:text-white text-base sm:text-lg mb-1 leading-tight">{milestone.title}</h5>
-                    <p className="text-[12px] sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed font-medium">{milestone.description}</p>
+                    <p className="text-[12px] sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed font-normal sm:font-medium">{milestone.description}</p>
                   </div>
                 </motion.div>
               ))}
@@ -174,8 +174,8 @@ const AboutPrivateBank: React.FC = () => {
                       <Award className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium text-[13px] sm:text-base leading-tight truncate uppercase tracking-tight">{award.award}</p>
-                      <p className="text-[10px] sm:text-xs text-amber-400/70 font-medium uppercase tracking-widest mt-0.5">{award.org}</p>
+                      <p className="font-normal sm:font-medium text-[13px] sm:text-base leading-tight truncate uppercase tracking-tight">{award.award}</p>
+                      <p className="text-[10px] sm:text-xs text-amber-400/70 font-normal sm:font-medium uppercase tracking-widest mt-0.5">{award.org}</p>
                     </div>
                     <span className="text-[10px] sm:text-xs font-medium bg-white/10 px-2 sm:px-3 py-1.5 rounded-lg border border-white/5 tabular-nums">{award.year}</span>
                   </div>
@@ -186,16 +186,16 @@ const AboutPrivateBank: React.FC = () => {
             {/* Stats */}
             <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-8 sm:pt-10 border-t border-white/10 relative z-10 w-full">
               <div className="text-center group">
-                <p className="text-xl sm:text-3xl font-bold group-hover:text-amber-400 transition-colors leading-none tracking-tighter tabular-nums">25+</p>
-                <p className="text-[9px] sm:text-[11px] text-neutral-400 font-medium uppercase tracking-[0.2em] mt-2 group-hover:text-white transition-colors">Years</p>
+                <p className="text-xl sm:text-3xl font-normal sm:font-bold group-hover:text-amber-400 transition-colors leading-none tracking-tighter tabular-nums">25+</p>
+                <p className="text-[9px] sm:text-[11px] text-neutral-400 font-normal sm:font-medium uppercase tracking-[0.2em] mt-2 group-hover:text-white transition-colors">Years</p>
               </div>
               <div className="text-center group border-x border-white/5">
-                <p className="text-xl sm:text-3xl font-bold group-hover:text-amber-400 transition-colors leading-none tracking-tighter tabular-nums">2,500+</p>
-                <p className="text-[9px] sm:text-[11px] text-neutral-400 font-medium uppercase tracking-[0.2em] mt-2 group-hover:text-white transition-colors">Clients</p>
+                <p className="text-xl sm:text-3xl font-normal sm:font-bold group-hover:text-amber-400 transition-colors leading-none tracking-tighter tabular-nums">2,500+</p>
+                <p className="text-[9px] sm:text-[11px] text-neutral-400 font-normal sm:font-medium uppercase tracking-[0.2em] mt-2 group-hover:text-white transition-colors">Clients</p>
               </div>
               <div className="text-center group">
-                <p className="text-xl sm:text-3xl font-bold group-hover:text-amber-400 transition-colors leading-none tracking-tighter tabular-nums">$5B+</p>
-                <p className="text-[9px] sm:text-[11px] text-neutral-400 font-medium uppercase tracking-[0.2em] mt-2 group-hover:text-white transition-colors">AUM</p>
+                <p className="text-xl sm:text-3xl font-normal sm:font-bold group-hover:text-amber-400 transition-colors leading-none tracking-tighter tabular-nums">$5B+</p>
+                <p className="text-[9px] sm:text-[11px] text-neutral-400 font-normal sm:font-medium uppercase tracking-[0.2em] mt-2 group-hover:text-white transition-colors">AUM</p>
               </div>
             </div>
           </motion.div>

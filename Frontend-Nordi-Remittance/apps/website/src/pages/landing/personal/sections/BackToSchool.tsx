@@ -124,7 +124,7 @@ const OfferCard: React.FC<OfferCardProps> = ({ offer, index }) => (
     viewport={{ once: true }}
     transition={{ duration: 0.4, delay: index * 0.1 }}
     className={cn(
-      "relative flex flex-col h-full p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
+      "relative flex flex-col h-full p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
       "hover:shadow-lg dark:hover:shadow-neutral-900/50 hover:border-neutral-300 transition-all duration-300"
     )}
   >
@@ -196,7 +196,7 @@ const BackToSchool: React.FC = () => {
         </motion.div>
 
         {/* Offers Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 mb-6 sm:mb-12">
           {schoolOffers.map((offer, index) => (
             <OfferCard key={offer.id} offer={offer} index={index} />
           ))}
@@ -207,7 +207,7 @@ const BackToSchool: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8"
         >
           {/* Checklist */}
           <div className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
@@ -240,19 +240,19 @@ const BackToSchool: React.FC = () => {
             <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">Why Students Choose Nordea</h3>
             <div className="grid grid-cols-2 gap-4 sm:gap-6">
               <div>
-                <p className="text-3xl sm:text-4xl font-bold text-amber-400">500K+</p>
+                <p className="text-3xl sm:text-4xl font-normal sm:font-bold text-amber-400">500K+</p>
                 <p className="text-[10px] sm:text-sm text-indigo-200">Student accounts opened</p>
               </div>
               <div>
-                <p className="text-3xl sm:text-4xl font-bold text-amber-400">$0</p>
+                <p className="text-3xl sm:text-4xl font-normal sm:font-bold text-amber-400">$0</p>
                 <p className="text-[10px] sm:text-sm text-indigo-200">Monthly fees for students</p>
               </div>
               <div>
-                <p className="text-3xl sm:text-4xl font-bold text-amber-400">3,000+</p>
+                <p className="text-3xl sm:text-4xl font-normal sm:font-bold text-amber-400">3,000+</p>
                 <p className="text-[10px] sm:text-sm text-indigo-200">Campus ATM locations</p>
               </div>
               <div>
-                <p className="text-3xl sm:text-4xl font-bold text-amber-400">4.8★</p>
+                <p className="text-3xl sm:text-4xl font-normal sm:font-bold text-amber-400">4.8★</p>
                 <p className="text-[10px] sm:text-sm text-indigo-200">App store rating</p>
               </div>
             </div>

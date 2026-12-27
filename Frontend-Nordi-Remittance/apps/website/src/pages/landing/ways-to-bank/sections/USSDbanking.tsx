@@ -62,7 +62,7 @@ const USSDbanking: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-sm font-medium mb-4">
             <Phone className="w-4 h-4" />
@@ -71,7 +71,7 @@ const USSDbanking: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Bank Without Internet
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             Access your account from any phone, anywhere. Simply dial *901# to 
             transfer money, check balance, pay bills, and more - no data required.
           </p>
@@ -93,15 +93,15 @@ const USSDbanking: React.FC = () => {
                 <benefit.icon className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
-                <p className="font-medium text-[13px] sm:text-sm text-neutral-900 dark:text-white uppercase tracking-tight leading-tight mb-1">{benefit.title}</p>
-                <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">{benefit.description}</p>
+                <p className="font-normal sm:font-medium text-[13px] sm:text-sm text-neutral-900 dark:text-white uppercase tracking-tight leading-tight mb-1">{benefit.title}</p>
+                <p className="text-[10px] sm:text-xs text-neutral-500 dark:text-neutral-400 font-normal sm:font-medium leading-relaxed">{benefit.description}</p>
               </div>
             </div>
           ))}
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8">
           {/* USSD Codes */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -109,7 +109,7 @@ const USSDbanking: React.FC = () => {
             viewport={{ once: true }}
             className="p-6 sm:p-10 rounded-3xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 shadow-xl"
           >
-            <h4 className="text-sm font-semibold text-neutral-400 uppercase tracking-[0.2em] mb-8">Quick Access Codes</h4>
+            <h4 className="text-sm font-semibold text-neutral-400 uppercase tracking-[0.2em] mb-4 sm:mb-8">Quick Access Codes</h4>
             <div className="space-y-3 sm:space-y-4">
               {ussdServices.map((service) => (
                 <div
@@ -123,8 +123,8 @@ const USSDbanking: React.FC = () => {
                     {service.code.replace('*', '').replace('#', '')}#
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-neutral-900 dark:text-white text-[13px] sm:text-base tracking-tight truncate group-hover:text-orange-600 transition-colors">{service.name}</p>
-                    <p className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-widest truncate">{service.description}</p>
+                    <p className="font-normal sm:font-medium text-neutral-900 dark:text-white text-[13px] sm:text-base tracking-tight truncate group-hover:text-orange-600 transition-colors">{service.name}</p>
+                    <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium uppercase tracking-widest truncate">{service.description}</p>
                   </div>
                 </div>
               ))}
@@ -146,7 +146,7 @@ const USSDbanking: React.FC = () => {
                   USSD Menu
                 </div>
                 <div className="p-4 space-y-2 text-xs font-mono">
-                  <p className="text-neutral-900 dark:text-white font-semibold">Welcome to *901#</p>
+                  <p className="text-neutral-900 dark:text-white font-normal sm:font-semibold">Welcome to *901#</p>
                   <p className="text-neutral-600 dark:text-neutral-300">1. Transfer Money</p>
                   <p className="text-neutral-600 dark:text-neutral-300">2. Buy Airtime</p>
                   <p className="text-neutral-600 dark:text-neutral-300">3. Pay Bills</p>
@@ -161,7 +161,7 @@ const USSDbanking: React.FC = () => {
             </div>
 
             {/* How It Works */}
-            <div className="p-6 rounded-2xl bg-orange-600 text-white">
+            <div className="p-3.5 sm:p-6 rounded-2xl bg-orange-600 text-white">
               <h4 className="font-semibold mb-4">How to Get Started</h4>
               <ol className="space-y-3">
                 {[

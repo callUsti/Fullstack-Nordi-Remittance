@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import axios from 'axios';
 
-const baseURL = "http://localhost:3000/api/admin/wallets";
+const API_ORIGIN = (import.meta.env.VITE_API_URL || "http://localhost:3000/api/v1").replace(/\/api\/v1\/?$/, "");
+const baseURL = `${API_ORIGIN}/api/admin/wallets`;
 
 // List wallets with optional query params (including user)
 export const listWallets = (params?: any) =>

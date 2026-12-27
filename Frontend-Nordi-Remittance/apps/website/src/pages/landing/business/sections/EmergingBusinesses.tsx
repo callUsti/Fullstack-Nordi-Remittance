@@ -141,8 +141,8 @@ const ProgramCard: React.FC<ProgramCardProps> = ({ program, index }) => (
 
     {/* Benefit Badge */}
     <div className="py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-100 dark:border-emerald-800/30 mb-4 sm:mb-5">
-      <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium uppercase tracking-wider mb-0.5">Key Benefit</p>
-      <p className="text-base sm:text-lg font-semibold text-emerald-700 dark:text-emerald-300 leading-tight">{program.benefit}</p>
+      <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-normal sm:font-medium uppercase tracking-wider mb-0.5">Key Benefit</p>
+      <p className="text-base sm:text-lg font-normal sm:font-semibold text-emerald-700 dark:text-emerald-300 leading-tight">{program.benefit}</p>
     </div>
 
     {/* Features */}
@@ -191,7 +191,7 @@ const EmergingBusinesses: React.FC = () => {
         </motion.div>
 
         {/* Programs Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6 mb-7 sm:mb-16">
           {startupPrograms.map((program, index) => (
             <ProgramCard key={program.id} program={program} index={index} />
           ))}
@@ -221,7 +221,7 @@ const EmergingBusinesses: React.FC = () => {
                     {story.founder.charAt(0)}
                   </div>
                   <div>
-                    <p className="font-semibold text-neutral-900 dark:text-white text-sm sm:text-base leading-tight">{story.company}</p>
+                    <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-sm sm:text-base leading-tight">{story.company}</p>
                     <p className="text-[11px] sm:text-sm text-neutral-500 dark:text-neutral-400 leading-tight">Founded by {story.founder}</p>
                   </div>
                 </div>
@@ -229,11 +229,11 @@ const EmergingBusinesses: React.FC = () => {
                 <div className="flex gap-4 pt-3 sm:pt-4 border-t border-neutral-100 dark:border-neutral-700">
                   <div>
                     <p className="text-[10px] text-neutral-400 uppercase tracking-wider">Raised</p>
-                    <p className="font-medium text-emerald-600 text-sm sm:text-base leading-tight">{story.raised}</p>
+                    <p className="font-normal sm:font-medium text-emerald-600 text-sm sm:text-base leading-tight">{story.raised}</p>
                   </div>
                   <div>
                     <p className="text-[10px] text-neutral-400 uppercase tracking-wider">Employees</p>
-                    <p className="font-medium text-neutral-900 dark:text-white text-sm sm:text-base leading-tight">{story.employees}</p>
+                    <p className="font-normal sm:font-medium text-neutral-900 dark:text-white text-sm sm:text-base leading-tight">{story.employees}</p>
                   </div>
                 </div>
               </motion.div>

@@ -150,7 +150,7 @@ const LoanCard: React.FC<LoanCardProps> = ({ loan, index }) => {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "relative group p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
+        "relative group p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
         "hover:shadow-lg dark:hover:shadow-neutral-900/50 hover:border-neutral-300 transition-all duration-300"
       )}
     >
@@ -170,15 +170,15 @@ const LoanCard: React.FC<LoanCardProps> = ({ loan, index }) => {
       <div className="grid grid-cols-3 gap-2 sm:gap-3 py-3 sm:py-4 border-y border-neutral-100 dark:border-neutral-700 mb-3 sm:mb-4">
         <div>
           <p className="text-[10px] text-neutral-400">Rate from</p>
-          <p className="text-base sm:text-lg font-semibold text-neutral-900 dark:text-white">{loan.rateFrom}</p>
+          <p className="text-base sm:text-lg font-normal sm:font-semibold text-neutral-900 dark:text-white">{loan.rateFrom}</p>
         </div>
         <div>
           <p className="text-[10px] text-neutral-400">Max Amount</p>
-          <p className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-200">{loan.maxAmount}</p>
+          <p className="text-xs sm:text-sm font-normal sm:font-semibold text-neutral-700 dark:text-neutral-200">{loan.maxAmount}</p>
         </div>
         <div>
           <p className="text-[10px] text-neutral-400">Max Term</p>
-          <p className="text-xs sm:text-sm font-semibold text-neutral-700 dark:text-neutral-200">{loan.maxTerm}</p>
+          <p className="text-xs sm:text-sm font-normal sm:font-semibold text-neutral-700 dark:text-neutral-200">{loan.maxTerm}</p>
         </div>
       </div>
 
@@ -247,7 +247,7 @@ const LoanCalculatorPreview: React.FC = () => {
           onChange={(e) => setAmount(Number(e.target.value))}
           className="w-full accent-amber-400"
         />
-        <p className="text-xl sm:text-2xl font-semibold mt-1.5 sm:mt-2">${amount.toLocaleString()}</p>
+        <p className="text-xl sm:text-2xl font-normal sm:font-semibold mt-1.5 sm:mt-2">${amount.toLocaleString()}</p>
       </div>
 
       {/* Term */}
@@ -262,13 +262,13 @@ const LoanCalculatorPreview: React.FC = () => {
           onChange={(e) => setTerm(Number(e.target.value))}
           className="w-full accent-amber-400"
         />
-        <p className="text-xl sm:text-2xl font-semibold mt-1.5 sm:mt-2">{term} months</p>
+        <p className="text-xl sm:text-2xl font-normal sm:font-semibold mt-1.5 sm:mt-2">{term} months</p>
       </div>
 
       {/* Result */}
       <div className="p-3 sm:p-4 rounded-xl bg-white/10 mb-4 sm:mb-6">
         <p className="text-[10px] sm:text-sm text-indigo-200 mb-1">Estimated Monthly Payment</p>
-        <p className="text-3xl sm:text-4xl font-bold text-amber-400">
+        <p className="text-3xl sm:text-4xl font-normal sm:font-bold text-amber-400">
           ${payment.toFixed(2)}
         </p>
         <p className="text-[10px] text-indigo-300 mt-1.5 sm:mt-2">
@@ -326,16 +326,16 @@ const Loans: React.FC = () => {
               <div className="w-8 h-8 sm:w-10 sm:h-10 mx-auto rounded-full bg-indigo-100 dark:bg-indigo-800/30 text-indigo-600 flex items-center justify-center mb-2 sm:mb-3">
                 <benefit.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <p className="font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm">{benefit.title}</p>
+              <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm">{benefit.title}</p>
               <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5 sm:mt-1">{benefit.description}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8">
           {/* Loan Cards */}
-          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
             {loanTypes.map((loan, index) => (
               <LoanCard key={loan.id} loan={loan} index={index} />
             ))}

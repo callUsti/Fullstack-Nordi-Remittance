@@ -16,6 +16,7 @@ import InternetBankingSideBar from "./InternetBankingSideBar";
 import { ThemeToggle } from "@components/shared/ThemeToggle";
 import { CountrySelect } from "@components/shared/CountrySelect";
 import Images from '@constants/images';
+import { useBranding } from '@hooks/queries/useBranding';
 
 // ========================
 // NAV ITEMS DATA
@@ -183,6 +184,7 @@ export const ResponsiveNavbar: React.FC = () => {
   } = useNavbar();
 
   const navRef = useRef<HTMLDivElement>(null);
+  const { branding, logoSrc } = useBranding();
   const isMobile = useIsMobile();
   const { isLgUp } = useBreakpoint();
 
@@ -218,8 +220,8 @@ export const ResponsiveNavbar: React.FC = () => {
               {/* Logo */}
               <Link to="/" className="flex-shrink-0">
                 <img
-                  src={Images.headerLogo}
-                  alt="Nordea"
+                  src={logoSrc}
+                  alt={branding.brandName}
                   className={cn(
                     "transition-all duration-300",
                     isScrolled ? "w-24 sm:w-32" : "w-28 sm:w-40",

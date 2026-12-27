@@ -112,7 +112,7 @@ const ProductsServices: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-sm font-medium mb-4">
             <Briefcase className="w-4 h-4" />
@@ -121,7 +121,7 @@ const ProductsServices: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Comprehensive Private Banking Solutions
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             A complete suite of financial products and lifestyle services 
             designed exclusively for private banking clients.
           </p>
@@ -148,7 +148,7 @@ const ProductsServices: React.FC = () => {
               </div>
 
               <h3 className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white mb-2 sm:mb-3 uppercase tracking-tight leading-tight">{category.name}</h3>
-              <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-medium mb-6 sm:mb-8 leading-relaxed">{category.description}</p>
+              <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-normal sm:font-medium mb-6 sm:mb-8 leading-relaxed">{category.description}</p>
 
               <ul className="space-y-3 sm:space-y-4 mb-8 sm:mb-12">
                 {category.products.map((product) => (
@@ -180,7 +180,7 @@ const ProductsServices: React.FC = () => {
           
           <div className="text-center mb-10 sm:mb-16 relative z-10">
             <h3 className="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4 uppercase tracking-tighter">Premium Lifestyle Services</h3>
-            <p className="text-sm sm:text-lg text-neutral-400 font-medium">Global concierge and exclusive privileges for legacy members</p>
+            <p className="text-sm sm:text-lg text-neutral-400 font-normal sm:font-medium">Global concierge and exclusive privileges for legacy members</p>
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16 relative z-10">
@@ -191,13 +191,13 @@ const ProductsServices: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="p-6 rounded-3xl bg-white/5 border border-white/10 text-center hover:bg-white/10 transition-all group scale-100 hover:scale-105"
+                className="p-3.5 sm:p-6 rounded-3xl bg-white/5 border border-white/10 text-center hover:bg-white/10 transition-all group scale-100 hover:scale-105"
               >
                 <div className="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-2xl bg-amber-400/10 text-amber-400 flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-110 group-hover:bg-amber-400 group-hover:text-neutral-900 transition-all shadow-inner">
                   <service.icon className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <h4 className="font-semibold text-[13px] sm:text-sm mb-1.5 uppercase tracking-tight">{service.name}</h4>
-                <p className="text-[10px] sm:text-[11px] text-neutral-400 font-semibold leading-tight uppercase tracking-widest">{service.description}</p>
+                <p className="text-[10px] sm:text-[11px] text-neutral-400 font-normal sm:font-semibold leading-tight uppercase tracking-widest">{service.description}</p>
               </motion.div>
             ))}
           </div>

@@ -74,7 +74,7 @@ const MobileBanking: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 text-sm font-medium mb-4">
             <Smartphone className="w-4 h-4" />
@@ -83,7 +83,7 @@ const MobileBanking: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Your Bank in Your Pocket
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             The award-winning mobile app that puts complete control of your 
             finances at your fingertips. Bank smarter, not harder.
           </p>
@@ -102,13 +102,13 @@ const MobileBanking: React.FC = () => {
                 <stat.icon className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-600 dark:text-cyan-400" />
                 <span className="text-xl sm:text-3xl font-bold text-neutral-900 dark:text-white tabular-nums tracking-tighter">{stat.value}</span>
               </div>
-              <p className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-widest">{stat.label}</p>
+              <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium uppercase tracking-widest">{stat.label}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-8 items-center">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8 items-center">
           {/* Phone Mockup */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -129,15 +129,15 @@ const MobileBanking: React.FC = () => {
                 {/* App Content Preview */}
                 <div className="p-5 pt-12 relative z-10">
                   {/* Header */}
-                  <div className="flex items-center justify-between mb-8">
+                  <div className="flex items-center justify-between mb-4 sm:mb-8">
                     <div className="w-10 h-10 rounded-full bg-white/20 blur-[0.5px]" />
                     <Bell className="w-6 h-6 text-white/80" />
                   </div>
 
                   {/* Balance Card */}
-                  <div className="p-6 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 mb-6 shadow-2xl">
-                    <p className="text-[10px] sm:text-xs text-cyan-100 font-medium uppercase tracking-widest mb-1">Legacy Balance</p>
-                    <p className="text-2xl sm:text-3xl font-bold text-white tabular-nums tracking-tighter">₦2,458,900.00</p>
+                  <div className="p-3.5 sm:p-6 rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 mb-6 shadow-2xl">
+                    <p className="text-[10px] sm:text-xs text-cyan-100 font-normal sm:font-medium uppercase tracking-widest mb-1">Legacy Balance</p>
+                    <p className="text-2xl sm:text-3xl font-normal sm:font-bold text-white tabular-nums tracking-tighter">₦2,458,900.00</p>
                     <div className="flex gap-2 mt-6">
                       {['Send', 'Top-up'].map(btn => (
                         <div key={btn} className="flex-1 py-3 rounded-2xl bg-white/20 text-center text-[10px] sm:text-xs font-medium text-white uppercase tracking-widest hover:bg-white/30 transition-colors cursor-pointer">
@@ -154,7 +154,7 @@ const MobileBanking: React.FC = () => {
                         <div className="w-12 h-12 mx-auto rounded-2xl bg-white/10 flex items-center justify-center mb-1 group-hover/icon:bg-white/20 transition-all border border-white/5">
                           <Download className="w-5 h-5 text-white/70" />
                         </div>
-                        <p className="text-[9px] text-white/80 font-medium uppercase tracking-tighter">{action}</p>
+                        <p className="text-[9px] text-white/80 font-normal sm:font-medium uppercase tracking-tighter">{action}</p>
                       </div>
                     ))}
                   </div>
@@ -192,7 +192,7 @@ const MobileBanking: React.FC = () => {
                       : feature.icon}
                   </div>
                   <h4 className="font-semibold text-[13px] sm:text-base text-neutral-900 dark:text-white mb-1.5 uppercase tracking-tight leading-tight">{feature.name}</h4>
-                  <p className="text-[10px] sm:text-[13px] text-neutral-500 dark:text-neutral-400 font-semibold leading-relaxed">{feature.description}</p>
+                  <p className="text-[10px] sm:text-[13px] text-neutral-500 dark:text-neutral-400 font-normal sm:font-semibold leading-relaxed">{feature.description}</p>
                 </div>
               ))}
             </div>
@@ -220,13 +220,13 @@ const MobileBanking: React.FC = () => {
 
             {/* Download CTAs */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button variant="primary" size="lg" className="w-full bg-neutral-900 hover:bg-black text-white font-medium py-4 px-8 shadow-xl border border-white/10 uppercase tracking-widest text-xs sm:text-sm">
+              <Button variant="primary" size="lg" className="w-full bg-neutral-900 hover:bg-black text-white font-medium py-4 px-4 sm:px-8 shadow-xl border border-white/10 uppercase tracking-widest text-xs sm:text-sm">
                 <svg className="w-5 h-5 sm:w-6 sm:h-6 mr-3" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
                 </svg>
                 App Store
               </Button>
-              <Button variant="primary" size="lg" className="w-full bg-neutral-900 hover:bg-black text-white font-medium py-4 px-8 shadow-xl border border-white/10 uppercase tracking-widest text-xs sm:text-sm">
+              <Button variant="primary" size="lg" className="w-full bg-neutral-900 hover:bg-black text-white font-medium py-4 px-4 sm:px-8 shadow-xl border border-white/10 uppercase tracking-widest text-xs sm:text-sm">
                 <svg className="w-5 h-5 sm:w-6 sm:h-6 mr-3" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
                 </svg>

@@ -22,6 +22,8 @@ import {
   Wifi,
   Database,
   Server,
+  Upload,
+  RotateCcw,
 } from "lucide-react";
 import {
   PageContainer,
@@ -31,6 +33,7 @@ import {
 } from "@components/shared/DashboardPrimitives";
 import { PageHeader } from "@components/shared/PageHeader";
 import { useToast } from "@store/toast.store";
+import { useBranding, useUpdateBranding } from "@hooks/queries/useBranding";
 
 const settingsSections = [
   { id: "general", label: "General", icon: <Settings size={16} /> },
@@ -62,14 +65,38 @@ function SettingRow({ label, description, children }: { label: string; descripti
 
 export default function SystemSettings() {
   const toast = useToast();
+  const { branding, logoSrc } = useBranding();
+  const updateBranding = useUpdateBranding();
   const [activeSection, setActiveSection] = useState("general");
+
+  // Branding
+  const [brandName, setBrandName] = useState(branding.brandName);
+  const [shortName, setShortName] = useState(branding.shortName);
+  const [fullName, setFullName] = useState(branding.fullName);
+  const [logoUrl, setLogoUrl] = useState(branding.logoUrl);
+  const [faviconUrl, setFaviconUrl] = useState(branding.faviconUrl);
+  const [tagline, setTagline] = useState(branding.tagline);
+  const [supportEmail, setSupportEmail] = useState(branding.supportEmail);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [logoPreview, setLogoPreview] = useState<string>("");
 
   // General
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [registrationOpen, setRegistrationOpen] = useState(true);
   const [defaultCurrency, setDefaultCurrency] = useState("EUR");
   const [sessionTimeout, setSessionTimeout] = useState("30");
-  const [platformName, setPlatformName] = useState("Nordi Remittance");
+  const [platformName, setPlatformName] = useState(branding.fullName);
+
+  useEffect(() => {
+    setBrandName(branding.brandName);
+    setShortName(branding.shortName);
+    setFullName(branding.fullName);
+    setLogoUrl(branding.logoUrl);
+    setFaviconUrl(branding.faviconUrl);
+    setTagline(branding.tagline);
+    setSupportEmail(branding.supportEmail);
+    setPlatformName(branding.fullName);
+  }, [branding]);
 
   // Security
   const [require2FA, setRequire2FA] = useState(true);
@@ -115,7 +142,45 @@ export default function SystemSettings() {
   const [transactionAlerts, setTransactionAlerts] = useState(true);
   const [weeklyDigest, setWeeklyDigest] = useState(false);
 
-  const handleSave = () => toast.success("Settings saved successfully");
+  const handleLogoFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0] ?? null;
+    setLogoFile(file);
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => setLogoPreview(typeof reader.result === "string" ? reader.result : "");
+      reader.readAsDataURL(file);
+    } else {
+      setLogoPreview("");
+    }
+  };
+
+  const handleSaveBranding = async () => {
+    try {
+      await updateBranding.mutateAsync({
+        brandName,
+        shortName,
+        fullName: fullName.trim() || `${brandName} ${shortName}`.trim(),
+        logoUrl,
+        faviconUrl,
+        tagline,
+        supportEmail,
+        logoFile,
+      });
+      setLogoFile(null);
+      setLogoPreview("");
+      toast.success("Branding updated across the entire platform");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to save branding");
+    }
+  };
+
+  const handleSave = async () => {
+    if (activeSection === "general") {
+      await handleSaveBranding();
+      return;
+    }
+    toast.success("Settings saved successfully");
+  };
 
   const inputStyles = "w-full sm:w-48 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all";
   const selectStyles = "px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none";
@@ -187,7 +252,134 @@ export default function SystemSettings() {
           <AnimatePresence mode="wait">
             {/* General Settings */}
             {activeSection === "general" && (
-              <motion.div key="general" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
+              <motion.div key="general" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
+                <DashCard>
+                  <SectionHeader
+                    title="Branding & Identity"
+                    subtitle="Update the logo and platform name once to reflect across headers, footers, auth pages, and titles"
+                  />
+                  <SettingRow
+                    label="Platform Logo"
+                    description="Upload a PNG/SVG/JPG image (hosted on Cloudinary) or paste an image URL"
+                  >
+                    <div className="flex flex-col sm:items-end gap-2">
+                      <div className="flex items-center gap-3">
+                        <div className="h-12 min-w-[120px] px-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 flex items-center justify-center overflow-hidden">
+                          <img
+                            src={logoPreview || logoUrl.trim() || logoSrc}
+                            alt={fullName || "Platform logo"}
+                            className="max-h-9 w-auto object-contain"
+                          />
+                        </div>
+                        <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition-colors">
+                          <Upload size={13} />
+                          Upload
+                          <input
+                            id="branding-logo-upload"
+                            name="logo"
+                            type="file"
+                            accept="image/*"
+                            onChange={handleLogoFileChange}
+                            className="hidden"
+                          />
+                        </label>
+                        {(logoUrl || logoFile) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setLogoUrl("");
+                              setLogoFile(null);
+                              setLogoPreview("");
+                            }}
+                            title="Reset to default logo"
+                            className="p-1.5 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-500 hover:text-rose-500 transition-colors"
+                          >
+                            <RotateCcw size={13} />
+                          </button>
+                        )}
+                      </div>
+                      <input
+                        id="branding-logo-url"
+                        name="logoUrl"
+                        type="url"
+                        placeholder="https://example.com/logo.png"
+                        value={logoUrl}
+                        onChange={(e) => setLogoUrl(e.target.value)}
+                        className="w-full sm:w-72 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                      />
+                    </div>
+                  </SettingRow>
+                  <SettingRow label="Brand Name" description="Primary bank/brand name (replaces &quot;Nordea&quot;)">
+                    <input
+                      id="branding-brand-name"
+                      name="brandName"
+                      type="text"
+                      value={brandName}
+                      onChange={(e) => setBrandName(e.target.value)}
+                      className={inputStyles}
+                    />
+                  </SettingRow>
+                  <SettingRow label="Short / Product Name" description="Secondary product name (replaces &quot;RemitWave&quot;)">
+                    <input
+                      id="branding-short-name"
+                      name="shortName"
+                      type="text"
+                      value={shortName}
+                      onChange={(e) => setShortName(e.target.value)}
+                      className={inputStyles}
+                    />
+                  </SettingRow>
+                  <SettingRow label="Full Display Name" description="Shown in browser tab title and full brand headers">
+                    <input
+                      id="branding-full-name"
+                      name="fullName"
+                      type="text"
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      className={inputStyles}
+                    />
+                  </SettingRow>
+                  <SettingRow label="Tagline" description="Short description used in footers and auth banners">
+                    <input
+                      id="branding-tagline"
+                      name="tagline"
+                      type="text"
+                      value={tagline}
+                      onChange={(e) => setTagline(e.target.value)}
+                      className="w-full sm:w-72 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                    />
+                  </SettingRow>
+                  <SettingRow label="Support Email" description="Displayed in footers and help sections">
+                    <input
+                      id="branding-support-email"
+                      name="supportEmail"
+                      type="email"
+                      value={supportEmail}
+                      onChange={(e) => setSupportEmail(e.target.value)}
+                      className="w-full sm:w-72 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                    />
+                  </SettingRow>
+                  <SettingRow label="Favicon URL" description="Optional browser tab icon URL">
+                    <input
+                      id="branding-favicon-url"
+                      name="faviconUrl"
+                      type="url"
+                      placeholder="https://example.com/favicon.png"
+                      value={faviconUrl}
+                      onChange={(e) => setFaviconUrl(e.target.value)}
+                      className="w-full sm:w-72 px-3 py-1.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-xs text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none"
+                    />
+                  </SettingRow>
+                  <div className="pt-4 flex justify-end">
+                    <ActionButton
+                      label={updateBranding.isPending ? "Saving..." : "Save Branding"}
+                      icon={<Save size={14} />}
+                      onClick={handleSaveBranding}
+                      disabled={updateBranding.isPending}
+                    />
+                  </div>
+                </DashCard>
+
                 <DashCard>
                   <SectionHeader title="General Settings" subtitle="Basic platform configuration and preferences" />
                   <SettingRow label="Platform Name" description="The name displayed across the platform">

@@ -5,6 +5,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '@utils/cn';
+import { useBrandingStore } from '@store/branding.store';
 
 // ========================
 // TYPES
@@ -114,24 +115,35 @@ export const Logo: React.FC<LogoProps> = ({
 }) => {
   const sizes = sizeConfig[size];
   const colors = colorConfig[color];
+  const branding = useBrandingStore((s) => s.branding);
+  const customLogoUrl = branding.logoUrl?.trim();
+  const displayName = branding.shortName || branding.brandName || 'Remit';
 
   const content = (
     <>
-      {/* Icon */}
+      {/* Icon / Uploaded Brand Logo */}
       {(variant === 'full' || variant === 'icon') && (
-        <motion.div
-          whileHover={animated ? { rotate: 10, scale: 1.05 } : undefined}
-          transition={{ type: 'spring', stiffness: 400, damping: 17 }}
-          className={cn(sizes.icon, colors.primary)}
-        >
-          <LogoIcon className="w-full h-full" />
-        </motion.div>
+        customLogoUrl ? (
+          <img
+            src={customLogoUrl}
+            alt={branding.fullName || displayName}
+            className={cn(sizes.height, 'w-auto object-contain')}
+          />
+        ) : (
+          <motion.div
+            whileHover={animated ? { rotate: 10, scale: 1.05 } : undefined}
+            transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+            className={cn(sizes.icon, colors.primary)}
+          >
+            <LogoIcon className="w-full h-full" />
+          </motion.div>
+        )
       )}
 
       {/* Text */}
       {(variant === 'full' || variant === 'text') && (
         <span className={cn('font-medium tracking-tight', sizes.text, colors.text)}>
-          Remit
+          {displayName}
           <span className={colors.primary}>.</span>
         </span>
       )}
@@ -179,15 +191,17 @@ export interface LogoWithTaglineProps extends LogoProps {
 }
 
 export const LogoWithTagline: React.FC<LogoWithTaglineProps> = ({
-  tagline = 'Send money globally',
+  tagline,
   ...props
 }) => {
+  const storeTagline = useBrandingStore((s) => s.branding.tagline);
+  const displayTagline = tagline ?? storeTagline;
   return (
     <div className="flex flex-col">
       <Logo {...props} />
-      {tagline && (
+      {displayTagline && (
         <span className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 ml-10">
-          {tagline}
+          {displayTagline}
         </span>
       )}
     </div>

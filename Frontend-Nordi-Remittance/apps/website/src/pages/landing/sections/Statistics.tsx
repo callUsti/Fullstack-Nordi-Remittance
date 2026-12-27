@@ -75,7 +75,7 @@ const StatCard: React.FC<StatCardProps> = ({ stat, index }) => {
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.08 }}
       className={cn(
-        "relative p-6 rounded-xl",
+        "relative p-3.5 sm:p-6 rounded-xl",
         "bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700",
         "hover:shadow-lg dark:hover:shadow-neutral-900/50 hover:border-indigo-100 dark:hover:border-indigo-700 transition-all duration-300",
         "group cursor-default"
@@ -98,7 +98,7 @@ const StatCard: React.FC<StatCardProps> = ({ stat, index }) => {
           <div className="text-[11px] sm:text-sm font-medium text-neutral-500 uppercase tracking-widest mt-1">
             {stat.label}
           </div>
-          <p className="text-[10px] sm:text-xs text-neutral-400 font-medium mt-1 opacity-70">
+          <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium mt-1 opacity-70">
             {stat.description}
           </p>
         </div>
@@ -119,7 +119,7 @@ const Statistics: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-10"
+          className="text-center mb-5 sm:mb-10"
         >
           <span className="inline-block px-3 py-1 text-xs font-semibold text-indigo-600 bg-indigo-50 dark:bg-indigo-900/30 rounded-full mb-3">
             Our Impact

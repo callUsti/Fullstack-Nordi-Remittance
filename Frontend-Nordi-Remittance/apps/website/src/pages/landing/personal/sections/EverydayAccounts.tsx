@@ -139,7 +139,7 @@ const AccountCard: React.FC<AccountCardProps> = ({ account, index }) => (
     viewport={{ once: true }}
     transition={{ duration: 0.4, delay: index * 0.1 }}
     className={cn(
-      "relative flex flex-col h-full p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
+      "relative flex flex-col h-full p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
       "hover:shadow-lg dark:hover:shadow-neutral-900/50 hover:border-neutral-300 transition-all duration-300"
     )}
   >
@@ -239,13 +239,13 @@ const EverydayAccounts: React.FC = () => {
               <div className="w-8 h-8 sm:w-10 sm:h-10 mx-auto rounded-full bg-indigo-100 dark:bg-indigo-800/30 text-indigo-600 flex items-center justify-center mb-1.5 sm:mb-2">
                 <feature.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <p className="font-semibold text-neutral-900 dark:text-white text-[10px] sm:text-xs">{feature.title}</p>
+              <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[10px] sm:text-xs">{feature.title}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Accounts Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6">
           {everydayAccounts.map((account, index) => (
             <AccountCard key={account.id} account={account} index={index} />
           ))}

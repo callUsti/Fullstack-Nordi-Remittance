@@ -6,6 +6,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '@utils/cn';
 import { useBreakpoint, useIsMobile } from '@hooks/index';
+import { useBranding } from '@hooks/queries/useBranding';
 import Images from '@constants/images';
 
 // ========================
@@ -58,7 +59,7 @@ const ContentCard: React.FC<ContentCardProps> = ({ item, index }) => {
       whileHover={{ y: -5, scale: 1.02 }}
       className={cn(
         "flex flex-col items-center",
-        "p-3 sm:p-4 md:p-6",
+        "p-2.5 sm:p-4 md:p-6",
         "bg-gradient-to-br from-lime-500/90 to-lime-600/90",
         "backdrop-blur-sm rounded-xl sm:rounded-2xl",
         "border border-lime-400/30 shadow-lg",
@@ -81,7 +82,7 @@ const ContentCard: React.FC<ContentCardProps> = ({ item, index }) => {
       </div>
       
       {/* Title */}
-      <h3 className="text-sm sm:text-base md:text-lg font-semibold text-white mb-1 md:mb-2 text-center">
+      <h3 className="text-xs sm:text-base md:text-lg font-medium sm:font-semibold text-white mb-0.5 sm:mb-1 md:mb-2 text-center leading-tight">
         {item.title}
       </h3>
       
@@ -97,16 +98,26 @@ const ContentCard: React.FC<ContentCardProps> = ({ item, index }) => {
 // MAIN COMPONENT
 // ========================
 const Contents: React.FC = () => {
+  const { branding } = useBranding();
   const isMobile = useIsMobile();
   const { isSmUp, isMdUp, isLgUp } = useBreakpoint();
+  const items = React.useMemo(
+    () =>
+      contentData.map((item) =>
+        item.title === 'Nordea Cards'
+          ? { ...item, title: `${branding.brandName} Cards` }
+          : item,
+      ),
+    [branding.brandName],
+  );
 
   return (
     <section className="w-full">
       <div className={cn(
-        "grid gap-3 sm:gap-4 md:gap-6",
+        "grid gap-2 sm:gap-4 md:gap-6",
         "grid-cols-2 sm:grid-cols-2 md:grid-cols-4"
       )}>
-        {contentData.map((item, idx) => (
+        {items.map((item, idx) => (
           <ContentCard key={idx} item={item} index={idx} />
         ))}
       </div>

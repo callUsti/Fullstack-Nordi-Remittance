@@ -78,7 +78,7 @@ const MyAccess: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-sm font-medium mb-4">
             <Globe className="w-4 h-4" />
@@ -87,7 +87,7 @@ const MyAccess: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             One Account, Multiple Channels
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             Access your bank account seamlessly across all our digital platforms. 
             Whether on web, mobile, or USSD - your bank is always with you.
           </p>
@@ -104,17 +104,17 @@ const MyAccess: React.FC = () => {
             <div
               key={platform.name}
               className={cn(
-                "p-8 rounded-[2.5rem] border border-neutral-100 dark:border-neutral-700 shadow-xl bg-white dark:bg-neutral-800 group transition-all duration-500",
+                "p-4 sm:p-8 rounded-[2.5rem] border border-neutral-100 dark:border-neutral-700 shadow-xl bg-white dark:bg-neutral-800 group transition-all duration-500",
                 "hover:shadow-2xl dark:hover:shadow-neutral-900/50 hover:border-blue-500/30"
               )}
             >
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-8 shadow-inner group-hover:scale-110 transition-transform duration-500">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4 sm:mb-8 shadow-inner group-hover:scale-110 transition-transform duration-500">
                 {React.isValidElement(platform.icon) 
                   ? React.cloneElement(platform.icon as React.ReactElement, { className: "w-8 h-8 sm:w-10 sm:h-10" })
                   : platform.icon}
               </div>
               <h3 className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white mb-3 uppercase tracking-tight">{platform.name}</h3>
-              <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-semibold leading-relaxed mb-8">{platform.description}</p>
+              <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-normal sm:font-semibold leading-relaxed mb-4 sm:mb-8">{platform.description}</p>
               
               <ul className="space-y-4">
                 {platform.features.map((feature) => (
@@ -135,9 +135,9 @@ const MyAccess: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="p-6 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200"
+          className="p-3.5 sm:p-6 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200"
         >
-          <h3 className="text-xl font-semibold text-neutral-900 dark:text-white mb-6 text-center">Digital Services</h3>
+          <h3 className="text-sm sm:text-xl font-semibold text-neutral-900 dark:text-white mb-6 text-center">Digital Services</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {digitalServices.map((service) => (
               <div

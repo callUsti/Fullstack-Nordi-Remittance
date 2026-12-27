@@ -62,7 +62,7 @@ const Partners: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-8"
+          className="text-center mb-4 sm:mb-8"
         >
           <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">
             Trusted Partners
@@ -96,7 +96,7 @@ const Partners: React.FC = () => {
         </motion.div>
 
         {/* Divider */}
-        <div className="border-t border-neutral-200 dark:border-neutral-700 mb-12" />
+        <div className="border-t border-neutral-200 dark:border-neutral-700 mb-6 sm:mb-12" />
 
         {/* Awards Section */}
         <motion.div

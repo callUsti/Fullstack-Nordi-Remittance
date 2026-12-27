@@ -192,7 +192,13 @@ export const env: EnvConfig = {
   BCRYPT_ROUNDS: getEnvNumber('BCRYPT_ROUNDS', 12),
   RATE_LIMIT_WINDOW_MS: getEnvNumber('RATE_LIMIT_WINDOW_MS', 900000), // 15 minutes
   RATE_LIMIT_MAX_REQUESTS: getEnvNumber('RATE_LIMIT_MAX_REQUESTS', 100),
-  CORS_ORIGINS: getEnvArray('CORS_ORIGINS', ['http://localhost:3000', 'http://localhost:5173']),
+  CORS_ORIGINS: Array.from(
+    new Set([
+      ...getEnvArray('CORS_ORIGINS', ['http://localhost:3000', 'http://localhost:5173']),
+      ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
+      ...(process.env.RENDER_EXTERNAL_URL ? [process.env.RENDER_EXTERNAL_URL] : []),
+    ])
+  ),
 
   // Admin
   ADMIN_EMAIL: getEnvString('ADMIN_EMAIL', 'admin@nordea.com'),

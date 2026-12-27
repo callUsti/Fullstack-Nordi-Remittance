@@ -146,7 +146,7 @@ const AccountCard: React.FC<AccountCardProps> = ({ account, index }) => (
     viewport={{ once: true }}
     transition={{ duration: 0.4, delay: index * 0.1 }}
     className={cn(
-      "relative flex flex-col h-full p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
+      "relative flex flex-col h-full p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700",
       "hover:shadow-lg dark:hover:shadow-neutral-900/50 hover:border-neutral-300 transition-all duration-300"
     )}
   >
@@ -168,7 +168,7 @@ const AccountCard: React.FC<AccountCardProps> = ({ account, index }) => (
       </div>
       <div>
         <h3 className="text-lg sm:text-xl font-semibold text-neutral-900 dark:text-white leading-tight">{account.name}</h3>
-        <p className="text-xs sm:text-sm text-indigo-600 font-medium leading-tight">{account.ageRange}</p>
+        <p className="text-xs sm:text-sm text-indigo-600 font-normal sm:font-medium leading-tight">{account.ageRange}</p>
       </div>
     </div>
 
@@ -177,7 +177,7 @@ const AccountCard: React.FC<AccountCardProps> = ({ account, index }) => (
 
     {/* Features */}
     <div className="flex-1">
-      <p className="text-xs font-semibold text-neutral-400 uppercase mb-2">Features</p>
+      <p className="text-xs font-normal sm:font-semibold text-neutral-400 uppercase mb-2">Features</p>
       <ul className="space-y-2 mb-4">
         {account.features.map((feature) => (
           <li key={feature} className="flex items-start gap-2">
@@ -187,7 +187,7 @@ const AccountCard: React.FC<AccountCardProps> = ({ account, index }) => (
         ))}
       </ul>
 
-      <p className="text-xs font-semibold text-neutral-400 uppercase mb-2">Benefits</p>
+      <p className="text-xs font-normal sm:font-semibold text-neutral-400 uppercase mb-2">Benefits</p>
       <div className="flex flex-wrap gap-2 mb-6">
         {account.benefits.map((benefit) => (
           <span
@@ -250,14 +250,14 @@ const KidsTeens: React.FC = () => {
               <div className="w-8 h-8 sm:w-10 sm:h-10 mx-auto rounded-full bg-violet-100 text-violet-600 flex items-center justify-center mb-2 sm:mb-3">
                 <feature.icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <p className="font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{feature.title}</p>
+              <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white text-[13px] sm:text-sm leading-tight">{feature.title}</p>
               <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-0.5 sm:mt-1 leading-tight">{feature.description}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Accounts Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6">
           {youthAccounts.map((account, index) => (
             <AccountCard key={account.id} account={account} index={index} />
           ))}
@@ -268,7 +268,7 @@ const KidsTeens: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8 p-6 sm:p-8 rounded-2xl bg-neutral-50 dark:bg-neutral-700/50"
+          className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-8 p-6 sm:p-8 rounded-2xl bg-neutral-50 dark:bg-neutral-700/50"
         >
           <div>
             <Gift className="w-6 h-6 sm:w-8 sm:h-8 text-violet-500 mb-2 sm:mb-3" />
@@ -296,7 +296,7 @@ const KidsTeens: React.FC = () => {
           </div>
           <div className="flex items-center justify-center lg:border-l lg:border-neutral-200 dark:lg:border-neutral-700">
             <div className="text-center">
-              <p className="text-4xl sm:text-5xl font-bold text-violet-600 mb-1 sm:mb-2 text-center">89%</p>
+              <p className="text-4xl sm:text-5xl font-normal sm:font-bold text-violet-600 mb-1 sm:mb-2 text-center">89%</p>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 max-w-xs mx-auto">
                 of parents say our youth banking has improved their child's money management skills
               </p>

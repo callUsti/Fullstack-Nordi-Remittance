@@ -9,6 +9,7 @@ import { Globe, User, Building, ArrowRight, X } from "lucide-react";
 import { cn } from "@utils/cn";
 import { useNavbar } from "@contexts/navbar-context";
 import Images from '@constants/images';
+import { useBranding } from '@hooks/queries/useBranding';
 
 // ========================
 // ANIMATION VARIANTS
@@ -32,6 +33,7 @@ const sidebarVariants = {
 // ========================
 const InternetBankingSideBar: React.FC = () => {
   const { isSidebarOpen, closeSidebar } = useNavbar();
+  const { branding } = useBranding();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -149,7 +151,7 @@ const InternetBankingSideBar: React.FC = () => {
                   </div>
                   <div className="flex-1">
                     <p className="text-sm font-semibold text-white sm:text-base">
-                      Open Nordea IBanking
+                      Open {branding.brandName} IBanking
                     </p>
                     <p className="text-xs text-white/70">
                       Create a new account
@@ -191,7 +193,7 @@ const InternetBankingSideBar: React.FC = () => {
                 More than banking
               </p>
               <p className="mt-1 text-xs text-white/70">
-                Experience the Nordea difference
+                Experience the {branding.brandName} difference
               </p>
             </div>
           </motion.div>

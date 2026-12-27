@@ -2,7 +2,8 @@
 import axios from 'axios';
 
 // Define the base URL for your backend API
-const baseURL = "http://localhost:3000/api/admin/users";
+const API_ORIGIN = (import.meta.env.VITE_API_URL || "http://localhost:3000/api/v1").replace(/\/api\/v1\/?$/, "");
+const baseURL = `${API_ORIGIN}/api/admin/users`;
 
 // Get all users with pagination, filtering, and search
 export const getAllUsers = async (params?: {

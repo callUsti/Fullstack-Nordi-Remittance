@@ -67,7 +67,7 @@ const FacePay: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 text-sm font-medium mb-4">
             <Scan className="w-4 h-4" />
@@ -76,7 +76,7 @@ const FacePay: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Your Face is Your Wallet
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             Experience the future of payments. Just look at the terminal and pay - 
             no cards, no phones, no PINs. Powered by advanced facial recognition technology.
           </p>
@@ -98,19 +98,19 @@ const FacePay: React.FC = () => {
                 <benefit.icon className="w-6 h-6 sm:w-8 sm:h-8" />
               </div>
               <h4 className="font-semibold text-[13px] sm:text-base text-neutral-900 dark:text-white uppercase tracking-tight leading-tight mb-1">{benefit.title}</h4>
-              <p className="text-[10px] sm:text-[13px] text-neutral-500 dark:text-neutral-400 font-semibold leading-relaxed">{benefit.description}</p>
+              <p className="text-[10px] sm:text-[13px] text-neutral-500 dark:text-neutral-400 font-normal sm:font-semibold leading-relaxed">{benefit.description}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8">
           {/* How It Works */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"
+            className="p-3.5 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"
           >
             <h4 className="font-semibold text-neutral-900 dark:text-white mb-6">How FacePay Works</h4>
             <div className="space-y-6">
@@ -179,7 +179,7 @@ const FacePay: React.FC = () => {
             </div>
 
             {/* Enroll CTA */}
-            <div className="p-6 rounded-xl bg-violet-600 text-white">
+            <div className="p-3.5 sm:p-6 rounded-xl bg-violet-600 text-white">
               <div className="flex items-center gap-3 mb-4">
                 <Fingerprint className="w-8 h-8" />
                 <div>
@@ -211,7 +211,7 @@ const FacePay: React.FC = () => {
           </div>
           <div className="text-center sm:text-left">
             <h5 className="text-lg sm:text-xl font-semibold text-neutral-900 dark:text-white mb-3 uppercase tracking-tight">Privacy Protocol X-10</h5>
-            <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed max-w-2xl">
+            <p className="text-[13px] sm:text-sm text-neutral-500 dark:text-neutral-400 font-normal sm:font-medium leading-relaxed max-w-2xl">
               Your facial data is encrypted via military-grade RSA-4096 and remains strictly localized on your secure element. 
               FacePay uses advanced liveness detection to neutralize spoofing threats. Your biometric hash is <span className="text-violet-600">never transmitted</span> to external servers.
             </p>

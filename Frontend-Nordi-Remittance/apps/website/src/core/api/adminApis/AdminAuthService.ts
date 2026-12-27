@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 // Define the base URL for your backend API
-const baseURL = "http://localhost:3000/api/admin/auth";
+const API_ORIGIN = (import.meta.env.VITE_API_URL || "http://localhost:3000/api/v1").replace(/\/api\/v1\/?$/, "");
+const baseURL = `${API_ORIGIN}/api/admin/auth`;
 
 // Define the interface for the login request
 export interface LoginRequest {

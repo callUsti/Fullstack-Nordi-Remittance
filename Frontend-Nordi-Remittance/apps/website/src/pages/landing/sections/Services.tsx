@@ -104,7 +104,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ slide, index }) => {
             alt={slide.desc}
             className="h-8 w-8 sm:h-10 sm:w-10"
           />
-          <p className="text-sm sm:text-base md:text-lg font-semibold text-center leading-tight">
+          <p className="text-sm sm:text-base md:text-lg font-normal sm:font-semibold text-center leading-tight">
             {slide.desc}
           </p>
         </motion.div>

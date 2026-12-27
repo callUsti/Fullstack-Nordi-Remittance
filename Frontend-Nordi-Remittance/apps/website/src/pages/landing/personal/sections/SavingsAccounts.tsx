@@ -141,7 +141,7 @@ const AccountCard: React.FC<AccountCardProps> = ({ account, index }) => (
     viewport={{ once: true }}
     transition={{ duration: 0.4, delay: index * 0.1 }}
     className={cn(
-      "relative flex flex-col h-full p-6 rounded-2xl",
+      "relative flex flex-col h-full p-3.5 sm:p-6 rounded-2xl",
       "bg-white dark:bg-neutral-800 border shadow-sm",
       account.popular
         ? "border-indigo-200 shadow-lg shadow-indigo-100/50 ring-2 ring-indigo-500"
@@ -237,7 +237,7 @@ const SavingsAccounts: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12"
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 sm:mb-12"
         >
           {benefits.map((benefit) => (
             <div
@@ -248,7 +248,7 @@ const SavingsAccounts: React.FC = () => {
                 <benefit.icon className="w-5 h-5" />
               </div>
               <div>
-                <p className="font-semibold text-neutral-900 dark:text-white">{benefit.title}</p>
+                <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white">{benefit.title}</p>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400">{benefit.description}</p>
               </div>
             </div>
@@ -256,7 +256,7 @@ const SavingsAccounts: React.FC = () => {
         </motion.div>
 
         {/* Accounts Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {savingsAccounts.map((account, index) => (
             <AccountCard key={account.id} account={account} index={index} />
           ))}

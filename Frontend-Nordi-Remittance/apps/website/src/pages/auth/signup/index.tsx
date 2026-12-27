@@ -14,6 +14,7 @@ import { Button, Spinner } from "@components/ui";
 import Modal from "@components/ui/Modal";
 import { FormContainer } from "@components/shared/FormContainer";
 import AuthLayout from "@components/auth_components/AuthLayout";
+import { useBranding } from "@hooks/queries/useBranding";
 
 // Steps
 import {
@@ -61,6 +62,7 @@ const stepTitles = [
 // ============================================================================
 
 const Signup = () => {
+  const { branding } = useBranding();
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [countries, setCountries] = useState<SelectOption[]>([]);
@@ -282,7 +284,7 @@ const Signup = () => {
 
   return (
     <AuthLayout
-      title="Join Nordea Banking"
+      title={`Join ${branding.brandName} Banking`}
       subtitle="Complete your registration in a few easy steps."
       variant="signup"
       contentClassName="max-w-full"

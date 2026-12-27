@@ -8,6 +8,7 @@ import { Section, Container, Grid } from "@components/layout";
 import { Card, StatsCard } from "@components/ui/Card";
 import { Button } from "@components/ui/Button";
 import { ArrowRight, Users, Globe, CreditCard, TrendingUp } from "lucide-react";
+import { useBranding } from "@hooks/queries/useBranding";
 
 // ========================
 // ANIMATION VARIANTS
@@ -63,6 +64,7 @@ const stats = [
 // COMPONENT
 // ========================
 export const CtaSection: React.FC = () => {
+  const { branding } = useBranding();
   return (
     <Section
       id="cta"
@@ -78,7 +80,7 @@ export const CtaSection: React.FC = () => {
           viewport={{ once: true, margin: "-100px" }}
         >
           {/* Main CTA Content */}
-          <div className="mb-12 text-center">
+          <div className="mb-6 sm:mb-12 text-center">
             <motion.h2
               variants={itemVariants}
               className="mb-4 text-2xl font-bold text-white sm:text-3xl lg:text-4xl xl:text-5xl"
@@ -88,22 +90,22 @@ export const CtaSection: React.FC = () => {
 
             <motion.p
               variants={itemVariants}
-              className="mx-auto mb-8 max-w-2xl text-sm text-white/80 sm:text-base lg:text-lg"
+              className="mx-auto mb-4 sm:mb-8 max-w-2xl text-sm text-white/80 sm:text-base lg:text-lg"
             >
-              Join millions of people who trust Nordea Remit for their international money transfers. Fast, secure, and
+              Join millions of people who trust {branding.brandName} Remit for their international money transfers. Fast, secure, and
               affordable.
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
                 size="lg"
-                className="bg-white px-8 text-primary-700 hover:bg-neutral-100  dark:bg-neutral-800 dark:text-white"
+                className="bg-white px-4 sm:px-8 text-primary-700 hover:bg-neutral-100 dark:bg-neutral-800 dark:text-white"
               >
                 Open Free Account
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
 
-              <Button variant="outline" size="lg" className="border-white/30 px-8 text-white hover:bg-white/10">
+              <Button variant="outline" size="lg" className="border-white/30 px-4 sm:px-8 text-white hover:bg-white/10">
                 Learn More
               </Button>
             </motion.div>

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import SubNavItem from "@components/navbar_components/SubNavBar";
 import NavbarItems from "@components/navbar_components/NavbarItems";
 import Images from '@constants/images';
+import { useBranding } from '@hooks/queries/useBranding';
 import InternetBankingSideBar from "@components/navbar_components/InternetBankingSideBar";
 import { BsSearch } from "react-icons/bs";
 import { CiLock } from "react-icons/ci";
@@ -9,6 +10,7 @@ import { CiLock } from "react-icons/ci";
 
 const RemitNavBar = () => {
   const [HoverActive, setHoverActive] = useState(false);
+  const { branding, logoSrc } = useBranding();
 
   const toggleHover = (isHovered : boolean) => {
     setHoverActive(isHovered);
@@ -28,8 +30,8 @@ const RemitNavBar = () => {
             {/* ---------------- Remit Logo ---------------- */}
             <a className="title-font text-gray-900 dark:text-white mb-4 flex items-center font-medium md:mb-0">
               <img
-                src={Images.headerLogo}
-                alt="Nordea"
+                src={logoSrc}
+                alt={branding.brandName}
                 className=" w-40 px-2"
               />
               {/* <svg

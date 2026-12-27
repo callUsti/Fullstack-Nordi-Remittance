@@ -95,7 +95,7 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ feature, index }) => (
     </div>
     <div>
       <h4 className="text-base sm:text-lg font-semibold text-white uppercase tracking-tight">{feature.title}</h4>
-      <p className="mt-2 text-[11px] sm:text-sm text-slate-400 font-semibold opacity-75 leading-relaxed">
+      <p className="mt-2 text-[11px] sm:text-sm text-slate-400 font-normal sm:font-semibold opacity-75 leading-relaxed">
         {feature.description}
       </p>
     </div>

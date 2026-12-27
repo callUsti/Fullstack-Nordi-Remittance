@@ -10,6 +10,7 @@ import { useBreakpoint, useIsMobile } from "@hooks/index";
 import { Button } from "@components/ui/Button";
 import { Container } from "@components/layout/Container";
 import Images from "@constants/images";
+import { useBranding } from "@hooks/queries/useBranding";
 
 // ========================
 // FOOTER DATA
@@ -124,6 +125,7 @@ const socialLinks = [
 // ========================
 const RemitFooter: React.FC = () => {
   const isMobile = useIsMobile();
+  const { branding } = useBranding();
   const { isMdUp, isLgUp } = useBreakpoint();
 
   return (
@@ -181,7 +183,7 @@ const RemitFooter: React.FC = () => {
                     </Button>
                   </div>
                   <p className="mt-2 text-xs text-neutral-400 dark:text-neutral-500">
-                    Get updates on Nordea's banking services and promotions.
+                    Get updates on {branding.brandName}&apos;s banking services and promotions.
                   </p>
                 </div>
 
@@ -216,9 +218,9 @@ const RemitFooter: React.FC = () => {
           <Container>
             <div className={cn("py-4 sm:py-5", "flex flex-col items-center justify-between gap-3 sm:flex-row")}>
               <p className="text-center text-xs text-neutral-400 dark:text-neutral-500 sm:text-left sm:text-sm">
-                © {new Date().getFullYear()} Nordea Bank — All rights reserved.{" "}
+                © {new Date().getFullYear()} {branding.fullName} — All rights reserved.{" "}
                 <a href="#" className="text-primary-500 transition-colors hover:text-primary-400">
-                  @Nordea
+                  @{branding.brandName}
                 </a>
               </p>
               <div className="flex items-center gap-4 text-xs text-neutral-400 dark:text-neutral-500 sm:text-sm">

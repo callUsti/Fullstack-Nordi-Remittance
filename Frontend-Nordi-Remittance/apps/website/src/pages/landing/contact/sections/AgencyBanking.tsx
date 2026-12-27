@@ -72,7 +72,7 @@ const AgencyBanking: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12"
+          className="text-center max-w-3xl mx-auto mb-6 sm:mb-12"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-sm font-medium mb-4">
             <Store className="w-4 h-4" />
@@ -81,7 +81,7 @@ const AgencyBanking: React.FC = () => {
           <h2 className="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white mb-4">
             Banking at Your Doorstep
           </h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-300">
+          <p className="text-sm sm:text-lg text-neutral-600 dark:text-neutral-300">
             Access banking services through our network of 50,000+ agents 
             located in markets, shops, and neighborhoods across Nigeria.
           </p>
@@ -96,14 +96,14 @@ const AgencyBanking: React.FC = () => {
         >
           {agentStats.map((stat) => (
             <div key={stat.label} className="text-center p-4 sm:p-6 rounded-2xl bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700 shadow-sm hover:shadow-xl transition-all">
-              <p className="text-xl sm:text-3xl font-bold text-orange-600 dark:text-orange-400 tabular-nums tracking-tighter">{stat.value}</p>
-              <p className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-widest mt-1">{stat.label}</p>
+              <p className="text-xl sm:text-3xl font-normal sm:font-bold text-orange-600 dark:text-orange-400 tabular-nums tracking-tighter">{stat.value}</p>
+              <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium uppercase tracking-widest mt-1">{stat.label}</p>
             </div>
           ))}
         </motion.div>
 
         {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8">
           {/* Services */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -111,7 +111,7 @@ const AgencyBanking: React.FC = () => {
             viewport={{ once: true }}
             className="p-6 sm:p-10 rounded-[2.5rem] bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700 shadow-xl"
           >
-            <h3 className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white mb-8 uppercase tracking-tight">Nexus Services</h3>
+            <h3 className="text-xl sm:text-2xl font-semibold text-neutral-900 dark:text-white mb-4 sm:mb-8 uppercase tracking-tight">Nexus Services</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {agentServices.map((service) => (
                 <div
@@ -127,7 +127,7 @@ const AgencyBanking: React.FC = () => {
                       : service.icon}
                   </div>
                   <h4 className="font-semibold text-neutral-900 dark:text-white text-[15px] sm:text-base uppercase tracking-tight mb-1">{service.name}</h4>
-                  <p className="text-[13px] text-neutral-500 dark:text-neutral-400 font-semibold leading-relaxed">{service.description}</p>
+                  <p className="text-[13px] text-neutral-500 dark:text-neutral-400 font-normal sm:font-semibold leading-relaxed">{service.description}</p>
                 </div>
               ))}
             </div>
@@ -137,7 +137,7 @@ const AgencyBanking: React.FC = () => {
               <div className="flex items-center gap-3">
                 <MapPin className="w-8 h-8 text-orange-600" />
                 <div>
-                  <p className="font-semibold text-neutral-900 dark:text-white">Find Nearest Agent</p>
+                  <p className="font-normal sm:font-semibold text-neutral-900 dark:text-white">Find Nearest Agent</p>
                   <p className="text-sm text-neutral-600 dark:text-neutral-300">Locate agents close to you</p>
                 </div>
               </div>
@@ -152,11 +152,11 @@ const AgencyBanking: React.FC = () => {
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="p-6 rounded-2xl bg-gradient-to-br from-orange-600 to-amber-600 text-white"
+            className="p-3.5 sm:p-6 rounded-2xl bg-gradient-to-br from-orange-600 to-amber-600 text-white"
           >
             <div className="flex items-center gap-2 mb-4">
               <TrendingUp className="w-5 h-5" />
-              <h3 className="text-xl font-semibold">Become an Agent</h3>
+              <h3 className="text-sm sm:text-xl font-semibold">Become an Agent</h3>
             </div>
             <p className="text-orange-100 mb-6">
               Join our agent network and earn steady income by providing banking 
@@ -174,7 +174,7 @@ const AgencyBanking: React.FC = () => {
 
             {/* Requirements */}
             <div className="p-4 rounded-xl bg-white/10 backdrop-blur-sm mb-4">
-              <p className="font-semibold mb-2">Requirements:</p>
+              <p className="font-normal sm:font-semibold mb-2">Requirements:</p>
               <ul className="text-sm text-orange-100 space-y-1">
                 <li>• Valid ID (NIN, Voter's Card, Driver's License)</li>
                 <li>• Shop or designated business space</li>
@@ -195,7 +195,7 @@ const AgencyBanking: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-neutral-600 dark:text-neutral-300"
+          className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-sm text-neutral-600 dark:text-neutral-300"
         >
           <div className="flex items-center gap-2">
             <Shield className="w-5 h-5 text-emerald-600" />

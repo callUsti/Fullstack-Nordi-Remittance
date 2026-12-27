@@ -81,11 +81,11 @@ const PrivateHero: React.FC = () => {
 
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-4 mb-8 sm:mb-12">
-              <Button variant="primary" className="w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-neutral-900 font-medium py-3 sm:py-4 px-8 shadow-xl shadow-amber-400/10">
+              <Button variant="primary" className="w-full sm:w-auto bg-amber-400 hover:bg-amber-500 text-neutral-900 font-medium py-3 sm:py-4 px-4 sm:px-8 shadow-xl shadow-amber-400/10">
                 <Sparkles className="w-5 h-5 mr-2" />
                 Become a Member
               </Button>
-              <Button variant="outline" className="w-full sm:w-auto border-white/20 text-white hover:bg-white/5 py-3 sm:py-4 px-8 font-medium">
+              <Button variant="outline" className="w-full sm:w-auto border-white/20 text-white hover:bg-white/5 py-3 sm:py-4 px-4 sm:px-8 font-medium">
                 Learn More
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
@@ -128,8 +128,8 @@ const PrivateHero: React.FC = () => {
                   <Crown className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
                 </div>
                 <div>
-                  <p className="text-lg sm:text-2xl font-semibold text-white uppercase tracking-tight">Private Circle</p>
-                  <p className="text-[11px] sm:text-xs text-amber-400/80 font-medium uppercase tracking-widest">By Invitation Only</p>
+                  <p className="text-lg sm:text-2xl font-normal sm:font-semibold text-white uppercase tracking-tight">Private Circle</p>
+                  <p className="text-[11px] sm:text-xs text-amber-400/80 font-normal sm:font-medium uppercase tracking-widest">By Invitation Only</p>
                 </div>
               </div>
 
@@ -145,8 +145,8 @@ const PrivateHero: React.FC = () => {
                     <div className="w-10 h-10 sm:w-12 sm:h-12 mx-auto rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform">
                       <stat.icon className="w-5 h-5 sm:w-6 sm:h-6" />
                     </div>
-                    <p className="text-xl sm:text-3xl font-bold text-white leading-tight tabular-nums">{stat.value}</p>
-                    <p className="text-[10px] sm:text-xs text-neutral-400 font-medium uppercase tracking-wider mt-1.5">{stat.label}</p>
+                    <p className="text-xl sm:text-3xl font-normal sm:font-bold text-white leading-tight tabular-nums">{stat.value}</p>
+                    <p className="text-[10px] sm:text-xs text-neutral-400 font-normal sm:font-medium uppercase tracking-wider mt-1.5">{stat.label}</p>
                   </motion.div>
                 ))}
               </div>

@@ -150,7 +150,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
   return (
     <section
-      className={cn("relative h-[85vh] max-h-[900px] min-h-[500px] w-full overflow-hidden", className)}
+      className={cn("relative h-[46vh] sm:h-[85vh] max-h-[900px] min-h-[300px] sm:min-h-[500px] w-full overflow-hidden", className)}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >

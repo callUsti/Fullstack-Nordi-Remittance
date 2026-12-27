@@ -42,7 +42,7 @@ export function buildTextSearchQuery(
 export function buildDateRangeQuery(
   startDate?: string | Date,
   endDate?: string | Date,
-): FilterQuery<any> {
+): Record<string, any> {
   if (!startDate && !endDate) return {};
 
   const dateQuery: Record<string, any> = {};

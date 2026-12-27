@@ -1,10 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "npm run build",
+  "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
+  "buildCommand": "cd ../.. && pnpm --filter remitwave build",
   "outputDirectory": "dist",
-  "installCommand": "npm ci",
-  "devCommand": "npm run dev -- --port $PORT",
+  "devCommand": "pnpm dev -- --port $PORT",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
   "headers": [
     {
