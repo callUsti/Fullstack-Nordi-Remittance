@@ -17,11 +17,13 @@ services:
       - key: HOST
         value: 0.0.0.0
 
-      # ── Frontend URL (Vercel) — auto-merged into CORS_ORIGINS ───────────────
+      # ── Production URLs ─────────────────────────────────────────────────────
+      - key: BASE_URL
+        value: https://fullstack-nordi-remittance.onrender.com
       - key: FRONTEND_URL
-        sync: false
+        value: https://remitwave.vercel.app
       - key: CORS_ORIGINS
-        sync: false
+        value: https://remitwave.vercel.app,https://fullstack-nordi-remittance.onrender.com
 
       # ── External Database (MongoDB Atlas / external URI only) ───────────────
       - key: MONGODB_URI

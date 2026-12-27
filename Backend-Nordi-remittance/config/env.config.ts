@@ -154,8 +154,18 @@ export const env: EnvConfig = {
   PORT: getEnvNumber('PORT', 3000),
   HOST: getEnvString('HOST', '0.0.0.0'),
   API_VERSION: getEnvString('API_VERSION', 'v1'),
-  BASE_URL: getEnvString('BASE_URL', 'http://localhost:3000'),
-  FRONTEND_URL: getEnvString('FRONTEND_URL', 'http://localhost:5173'),
+  BASE_URL: getEnvString(
+    'BASE_URL',
+    process.env.NODE_ENV === 'production'
+      ? 'https://fullstack-nordi-remittance.onrender.com'
+      : 'http://localhost:3000'
+  ),
+  FRONTEND_URL: getEnvString(
+    'FRONTEND_URL',
+    process.env.NODE_ENV === 'production'
+      ? 'https://remitwave.vercel.app'
+      : 'http://localhost:5173'
+  ),
 
   // Database
   MONGODB_URI: getEnvString('MONGODB_URI'),
@@ -194,7 +204,14 @@ export const env: EnvConfig = {
   RATE_LIMIT_MAX_REQUESTS: getEnvNumber('RATE_LIMIT_MAX_REQUESTS', 100),
   CORS_ORIGINS: Array.from(
     new Set([
-      ...getEnvArray('CORS_ORIGINS', ['http://localhost:3000', 'http://localhost:5173']),
+      ...getEnvArray('CORS_ORIGINS', [
+        'https://remitwave.vercel.app',
+        'https://fullstack-nordi-remittance.onrender.com',
+        'http://localhost:3000',
+        'http://localhost:5173',
+      ]),
+      'https://remitwave.vercel.app',
+      'https://fullstack-nordi-remittance.onrender.com',
       ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
       ...(process.env.RENDER_EXTERNAL_URL ? [process.env.RENDER_EXTERNAL_URL] : []),
     ])

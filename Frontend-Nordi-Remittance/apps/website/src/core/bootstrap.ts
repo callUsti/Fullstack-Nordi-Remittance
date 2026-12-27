@@ -12,11 +12,13 @@ import { configureAuthStore } from "@nordi/shared/store/auth.store";
 import { networkDetector } from "./network/detector";
 import { sessionManager } from "./auth/session.manager";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api/v1";
+const DEFAULT_API_BASE = import.meta.env.PROD
+  ? "https://fullstack-nordi-remittance.onrender.com/api/v1"
+  : "http://localhost:3000/api/v1";
+const API_BASE_URL = import.meta.env.VITE_API_URL || DEFAULT_API_BASE;
 const SOCKET_URL =
   import.meta.env.VITE_WS_URL ||
-  import.meta.env.VITE_API_URL?.replace("/api/v1", "") ||
-  "http://localhost:3000";
+  API_BASE_URL.replace(/\/api\/v1\/?$/, "");
 
 export function bootstrapWebPlatform(): void {
   configureApiClient({
