@@ -5,8 +5,8 @@
 
 import { Request, Response, NextFunction } from "express";
 import rateLimit from "express-rate-limit";
-import { RateLimits, HttpStatus, ErrorCodes } from "../config/constants";
-import { getRedisService } from "../services/redis.service";
+import { RateLimits, HttpStatus, ErrorCodes } from "../config/constants.js";
+import { getRedisService } from "../services/redis.service.js";
 
 // ============================================================================
 // RATE LIMITER FACTORY

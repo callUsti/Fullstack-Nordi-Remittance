@@ -5,7 +5,7 @@
 // ============================================================================
 
 import privacyJson from "./privacy-policy.json" with { type: "json" };
-import type { LegalDocumentData } from "./terms.ts";
+import type { LegalDocumentData } from "./terms.js";
 
 export const PRIVACY_POLICY: LegalDocumentData = privacyJson as LegalDocumentData;
 export default PRIVACY_POLICY;

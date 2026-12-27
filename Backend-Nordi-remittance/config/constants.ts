@@ -11,9 +11,9 @@
  * New code should import directly from the canonical sources above.
  */
 
-export { HttpStatus, constants } from "./env.config";
-export { WS as SocketEvents } from "../core/constants/ws-events";
-export { KycStatus, TransactionType, TransactionStatus, UserRole } from "../types/index";
+export { HttpStatus, constants } from "./env.config.js";
+export { WS as SocketEvents } from "../core/constants/ws-events.js";
+export { KycStatus, TransactionType, TransactionStatus, UserRole } from "../types/index.js";
 
 // Re-export the error codes enum expected by rate-limit.middleware.ts
 // Maps the simple enum names to the structured constants.ERROR_CODES values

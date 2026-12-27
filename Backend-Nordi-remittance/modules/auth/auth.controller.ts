@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import type { AuthenticatedRequest, UserRegistrationData } from '../../types/index.js';
 import Users from '../users/users.model.js';
-import { safeUploadToCloudinary, cleanupCloudinaryAssets } from '../../services/cloudinary.service';
+import { safeUploadToCloudinary, cleanupCloudinaryAssets } from '../../services/cloudinary.service.js';
 import { Wallets } from '../accounts/accounts.model.js';
 import { ConfirmationToken, LoginAttempt, SecurityEvent } from './confirm.model.js';
 import {

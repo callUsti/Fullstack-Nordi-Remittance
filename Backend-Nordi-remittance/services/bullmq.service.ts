@@ -4,10 +4,10 @@
 // ============================================================================
 
 import { Queue, Worker, type Processor, type WorkerOptions, type JobsOptions } from "bullmq";
-import { env } from "../config/env.config";
-import { BullQueues } from "../config/constants";
-import { createIoredisClient } from "../config/redis.config";
-import { createLogger } from "../logs/logger";
+import { env } from "../config/env.config.js";
+import { BullQueues } from "../config/constants.js";
+import { createIoredisClient } from "../config/redis.config.js";
+import { createLogger } from "../logs/logger.js";
 
 const log = createLogger("BullMQ");
 

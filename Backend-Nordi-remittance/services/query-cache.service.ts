@@ -6,7 +6,7 @@
 // NEVER cache sensitive financial data without validation.
 // ============================================================================
 
-import { getRedisClient } from "./redis.service";
+import { getRedisClient } from "./redis.service.js";
 
 // Cache key prefixes
 const CACHE_PREFIX = {

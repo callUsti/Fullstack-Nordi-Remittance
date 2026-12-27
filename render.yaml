@@ -1,4 +1,6 @@
 # Backend-only Render Blueprint (Frontend deploys separately on Vercel)
+# All database, Redis, and BullMQ connections use EXTERNAL URLs only (sync: false).
+# No Render-managed databases or Redis instances are provisioned here.
 services:
   - type: web
     name: nordi-remittance-api
@@ -14,21 +16,38 @@ services:
         value: production
       - key: HOST
         value: 0.0.0.0
-      # Your deployed Vercel frontend URL (e.g. https://your-app.vercel.app)
-      # Automatically merged into CORS_ORIGINS by config/env.config.ts
+
+      # ── Frontend URL (Vercel) — auto-merged into CORS_ORIGINS ───────────────
       - key: FRONTEND_URL
         sync: false
-      # Optional comma-separated extra origins (e.g. preview/custom domains)
       - key: CORS_ORIGINS
         sync: false
+
+      # ── External Database (MongoDB Atlas / external URI only) ───────────────
       - key: MONGODB_URI
         sync: false
+
+      # ── External Redis & BullMQ (external provider only, e.g. Upstash/Redis Cloud) ─
+      - key: REDIS_URL
+        sync: false
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        sync: false
+      - key: REDIS_PASSWORD
+        sync: false
+      - key: REDIS_DB
+        value: "0"
+      - key: BULLMQ_REDIS_URL
+        sync: false
+
+      # ── Auth & Security ─────────────────────────────────────────────────────
       - key: JWT_SECRET
         sync: false
       - key: JWT_REFRESH_SECRET
         sync: false
-      - key: REDIS_URL
-        sync: false
+
+      # ── External Media & Email ──────────────────────────────────────────────
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
