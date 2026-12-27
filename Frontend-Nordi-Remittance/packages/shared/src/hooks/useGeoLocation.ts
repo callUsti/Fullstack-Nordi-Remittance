@@ -1,12 +1,15 @@
-﻿import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Countries from '../core/data/Countries';
 
-interface GeoIpResponse {
-  status: string;
-  country: string;
-  countryCode: string;
-  regionName: string;
-  city: string;
+interface GeoIpWhoResponse {
+  success: boolean;
+  country?: string;
+  country_code?: string;
+}
+
+interface GeoJsResponse {
+  country?: string;
+  name?: string;
 }
 
 export interface DetectedCountry {
@@ -24,21 +27,40 @@ export const useGeoLocation = () => {
     setLoading(true);
     setError(null);
     try {
-      // ip-api.com — free, no API key, returns country from user's IP
-      const response = await fetch(
-        'http://ip-api.com/json/?fields=status,country,countryCode,regionName,city'
-      );
-      const data: GeoIpResponse = await response.json();
+      let countryCode: string | undefined;
+      let countryName: string | undefined;
 
-      if (data.status === 'success' && data.countryCode) {
-        // Match against our local Countries list for the flag emoji
-        const matched = Countries.find(
-          (c) => c.code === data.countryCode
-        );
+      // Primary: ipwho.is (free, HTTPS, CORS-enabled, no API key)
+      try {
+        const res = await fetch('https://ipwho.is/');
+        if (res.ok) {
+          const data: GeoIpWhoResponse = await res.json();
+          if (data.success && data.country_code) {
+            countryCode = data.country_code;
+            countryName = data.country;
+          }
+        }
+      } catch {
+        // fall through to secondary provider
+      }
 
+      // Secondary fallback: geojs.io (free, HTTPS, CORS-enabled, no API key)
+      if (!countryCode) {
+        const res = await fetch('https://get.geojs.io/v1/ip/country.json');
+        if (res.ok) {
+          const data: GeoJsResponse = await res.json();
+          if (data.country) {
+            countryCode = data.country;
+            countryName = data.name;
+          }
+        }
+      }
+
+      if (countryCode) {
+        const matched = Countries.find((c) => c.code === countryCode);
         setDetectedCountry({
-          name: matched?.name || data.country,
-          code: data.countryCode,
+          name: matched?.name || countryName || countryCode,
+          code: countryCode,
           flag: matched?.flag || '🌍',
         });
       } else {
