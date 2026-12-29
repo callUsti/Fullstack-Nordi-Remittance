@@ -6,6 +6,33 @@ import React from "react";
 import { Play, RotateCcw, X } from "lucide-react";
 import type { ResumableUploadItem } from "@hooks/useResumableUpload";
 
+function formatFriendlyUploadError(raw?: string): string {
+  if (!raw) return "Upload interrupted — click Continue to resume.";
+  const lower = raw.toLowerCase();
+  // Never expose raw API routes, URLs, or server path strings to users
+  if (
+    lower.includes("/api/") ||
+    lower.includes("http://") ||
+    lower.includes("https://") ||
+    lower.includes("cannot post") ||
+    lower.includes("cannot get") ||
+    lower.includes("route ") ||
+    lower.includes("not found")
+  ) {
+    return "Upload service is temporarily unavailable. Please try again.";
+  }
+  if (lower.includes("50mb") || lower.includes("size") || lower.includes("too large")) {
+    return "File is too large. Maximum allowed size is 50 MB.";
+  }
+  if (lower.includes("network")) {
+    return "Network interrupted — click Continue to resume.";
+  }
+  if (lower.includes("cancelled")) {
+    return "Upload cancelled — click Retry to continue.";
+  }
+  return "Upload interrupted — click Continue to resume.";
+}
+
 export const UploadProgressList: React.FC<{
   items: ResumableUploadItem[];
   onCancel: (id: string) => void;
@@ -51,7 +78,7 @@ export const UploadProgressList: React.FC<{
                 {item.status === "slow"
                   ? "Slow network — please wait..."
                   : item.error
-                    ? item.error
+                    ? formatFriendlyUploadError(item.error)
                     : `Uploading (${item.progress}%)...`}
               </span>
 

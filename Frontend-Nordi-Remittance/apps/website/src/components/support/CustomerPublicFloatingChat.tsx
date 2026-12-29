@@ -230,7 +230,13 @@ export const CustomerPublicFloatingChat: React.FC = () => {
   const needsGuestOnboarding = !isAuthenticated && !cf.guestConfirmed;
 
   return (
-    <div className="fixed right-4 bottom-4 z-[95]">
+    <div
+      className={
+        cf.open
+          ? "fixed inset-0 z-[95] sm:inset-auto sm:right-4 sm:bottom-4"
+          : "fixed right-4 bottom-4 z-[95]"
+      }
+    >
       <audio ref={remoteAudioRef} autoPlay playsInline className="hidden" />
 
       {/* Incoming Call Toast even when widget is closed */}
@@ -276,7 +282,7 @@ export const CustomerPublicFloatingChat: React.FC = () => {
           )}
         </button>
       ) : (
-        <div className="flex h-[500px] w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl">
+        <div className="flex h-[100dvh] w-screen flex-col overflow-hidden rounded-none border-0 bg-white dark:bg-slate-900 shadow-2xl sm:h-[500px] sm:w-[360px] sm:max-w-[calc(100vw-1.5rem)] sm:rounded-2xl sm:border sm:border-slate-200 dark:sm:border-slate-700">
           <div className="flex items-center justify-between bg-indigo-600 px-4 py-3 text-white">
             <div>
               <p className="text-xs font-bold">{branding.brandName} Live Support</p>

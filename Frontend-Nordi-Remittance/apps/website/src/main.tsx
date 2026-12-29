@@ -19,6 +19,15 @@ if (!CLERK_PUBLISHABLE_KEY) {
 // anything in the React tree can call the API client, socket, or auth store.
 bootstrapWebPlatform();
 
+// Register Progressive Web App (PWA) service worker
+if (typeof window !== "undefined" && "serviceWorker" in navigator && import.meta.env.PROD) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((err) => {
+      console.warn("[PWA] Service worker registration failed:", err);
+    });
+  });
+}
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY || ""}>

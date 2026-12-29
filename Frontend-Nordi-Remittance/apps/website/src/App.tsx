@@ -11,6 +11,7 @@ import ThemeProvider from "@contexts/ThemeProvider";
 import { ProtectedRoute } from "@components/shared/ProtectedRoute";
 import { useBranding } from "@hooks/queries/useBranding";
 import { FloatingLiveChat } from "@components/support/FloatingLiveChat";
+import { PwaInstallPrompt } from "@components/shared/PwaInstallPrompt";
 import "./App.css";
 
 // Landing Routes
@@ -78,6 +79,7 @@ function App() {
 
           {/* Global Floating Live Chat (Visitors, Customers & Admin Multi-Chat Desk) */}
           <FloatingLiveChat />
+          <PwaInstallPrompt />
         </Router>
       </ThemeProvider>
     </ErrorBoundary>
