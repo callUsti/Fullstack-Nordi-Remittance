@@ -203,18 +203,22 @@ export const env: EnvConfig = {
   RATE_LIMIT_WINDOW_MS: getEnvNumber('RATE_LIMIT_WINDOW_MS', 900000), // 15 minutes
   RATE_LIMIT_MAX_REQUESTS: getEnvNumber('RATE_LIMIT_MAX_REQUESTS', 100),
   CORS_ORIGINS: Array.from(
-    new Set([
-      ...getEnvArray('CORS_ORIGINS', [
+    new Set(
+      [
+        ...getEnvArray('CORS_ORIGINS', [
+          'https://remitwave.vercel.app',
+          'https://fullstack-nordi-remittance.onrender.com',
+          'http://localhost:3000',
+          'http://localhost:5173',
+        ]),
         'https://remitwave.vercel.app',
         'https://fullstack-nordi-remittance.onrender.com',
-        'http://localhost:3000',
-        'http://localhost:5173',
-      ]),
-      'https://remitwave.vercel.app',
-      'https://fullstack-nordi-remittance.onrender.com',
-      ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
-      ...(process.env.RENDER_EXTERNAL_URL ? [process.env.RENDER_EXTERNAL_URL] : []),
-    ])
+        ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
+        ...(process.env.RENDER_EXTERNAL_URL ? [process.env.RENDER_EXTERNAL_URL] : []),
+      ]
+        .map((o) => o.trim().replace(/\/+$/, ''))
+        .filter(Boolean)
+    )
   ),
 
   // Admin

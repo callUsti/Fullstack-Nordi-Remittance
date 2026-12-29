@@ -19,22 +19,37 @@ import {
 
 export const corsMiddleware = cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (mobile apps, Postman, etc.)
+    // Allow requests with no origin (mobile apps, Postman, server-to-server)
     if (!origin) {
       return callback(null, true);
     }
 
-    if (env.CORS_ORIGINS.includes(origin) || env.NODE_ENV === "development") {
+    const normalizedOrigin = origin.trim().replace(/\/+$/, "");
+    const allowedOrigins = env.CORS_ORIGINS.map((o) => o.trim().replace(/\/+$/, ""));
+    const isRemitwaveVercelPreview = /^https:\/\/remitwave(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(
+      normalizedOrigin,
+    );
+
+    if (
+      allowedOrigins.includes(normalizedOrigin) ||
+      isRemitwaveVercelPreview ||
+      env.NODE_ENV === "development"
+    ) {
       return callback(null, true);
     }
 
-    callback(new Error("Not allowed by CORS"));
+    callback(new Error(`Not allowed by CORS: ${normalizedOrigin}`));
   },
   credentials: true,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: [
     "Content-Type",
     "Authorization",
+    "Accept",
+    "Origin",
+    "Cache-Control",
+    "Pragma",
+    "X-Requested-With",
     "X-Request-ID",
     "X-Correlation-ID",
     "X-Device-ID",
@@ -45,6 +60,7 @@ export const corsMiddleware = cors({
     "X-RateLimit-Remaining",
     "X-RateLimit-Reset",
   ],
+  optionsSuccessStatus: 204,
   maxAge: 86400, // 24 hours
 });
 

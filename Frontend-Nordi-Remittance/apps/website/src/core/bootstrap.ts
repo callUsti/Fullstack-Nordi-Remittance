@@ -15,10 +15,13 @@ import { sessionManager } from "./auth/session.manager";
 const DEFAULT_API_BASE = import.meta.env.PROD
   ? "https://fullstack-nordi-remittance.onrender.com/api/v1"
   : "http://localhost:3000/api/v1";
-const API_BASE_URL = import.meta.env.VITE_API_URL || DEFAULT_API_BASE;
-const SOCKET_URL =
+const API_BASE_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_BASE).trim().replace(/\/+$/, "");
+const SOCKET_URL = (
   import.meta.env.VITE_WS_URL ||
-  API_BASE_URL.replace(/\/api\/v1\/?$/, "");
+  API_BASE_URL.replace(/\/api\/v1\/?$/, "")
+)
+  .trim()
+  .replace(/\/+$/, "");
 
 export function bootstrapWebPlatform(): void {
   configureApiClient({

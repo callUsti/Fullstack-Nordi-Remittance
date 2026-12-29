@@ -5,8 +5,8 @@ import axios from 'axios';
 const DEFAULT_API_BASE = import.meta.env.PROD
   ? "https://fullstack-nordi-remittance.onrender.com/api/v1"
   : "http://localhost:3000/api/v1";
-const API_ORIGIN = (import.meta.env.VITE_API_URL || DEFAULT_API_BASE).replace(/\/api\/v1\/?$/, "");
-const baseURL = `${API_ORIGIN}/api/admin/users`;
+const API_BASE = (import.meta.env.VITE_API_URL || DEFAULT_API_BASE).trim().replace(/\/+$/, "");
+const baseURL = `${API_BASE}/admin/users`;
 
 // Get all users with pagination, filtering, and search
 export const getAllUsers = async (params?: {
