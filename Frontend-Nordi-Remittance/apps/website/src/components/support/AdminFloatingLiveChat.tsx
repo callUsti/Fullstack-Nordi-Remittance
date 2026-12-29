@@ -86,6 +86,17 @@ export const AdminFloatingLiveChat: React.FC = () => {
     void refreshTickets();
   }, [refreshTickets, af.open]);
 
+  // Lock background scroll on mobile when full-screen chat is open
+  useEffect(() => {
+    if (!af.open || typeof window === "undefined") return;
+    if (window.innerWidth >= 640) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [af.open]);
+
   useEffect(() => {
     if (!af.recording) return;
     const t = setInterval(
@@ -337,7 +348,7 @@ export const AdminFloatingLiveChat: React.FC = () => {
             <div className="bg-rose-50 px-3 py-1 text-[10px] text-rose-600">{af.error || callError}</div>
           )}
 
-          <div className="flex-1 overflow-y-auto p-3 bg-slate-50/40 dark:bg-slate-950/20">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 bg-slate-50/40 dark:bg-slate-950/20">
             {af.messages.map((m) => (
               <ChatMessageBubble
                 key={m.id}
@@ -385,7 +396,7 @@ export const AdminFloatingLiveChat: React.FC = () => {
             </div>
           )}
 
-          <form onSubmit={(e) => void handleSend(e)} className="flex items-center gap-1.5 border-t border-slate-200 dark:border-slate-800 p-2 bg-white dark:bg-slate-900">
+          <form onSubmit={(e) => void handleSend(e)} className="shrink-0 flex items-center gap-1.5 border-t border-slate-200 dark:border-slate-800 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] bg-white dark:bg-slate-900">
             <input
               ref={fileInputRef}
               type="file"
