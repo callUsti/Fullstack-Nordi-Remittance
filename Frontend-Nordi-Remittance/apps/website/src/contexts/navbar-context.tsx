@@ -5,6 +5,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
 import Countries from '../core/data/Countries';
 import { useGeoLocation } from '../hooks/useGeoLocation';
+import { useUIStore } from '@store/ui.store';
 
 // ========================
 // CONTEXT CREATION
@@ -65,10 +66,12 @@ export const NavbarProvider: React.FC<NavbarProviderProps> = ({ children }) => {
     setIsSidebarOpen(false); // Close sidebar when opening mobile menu
     setActiveMegaMenuItem(null); // Close mega menu
     setIsMobileMenuOpen(true);
+    useUIStore.getState().setMobileSidebarOpen(true);
   }, []);
 
   const closeMobileMenu = useCallback(() => {
     setIsMobileMenuOpen(false);
+    useUIStore.getState().setMobileSidebarOpen(false);
   }, []);
 
   const toggleMobileMenu = useCallback(() => {
@@ -159,6 +162,8 @@ export const NavbarProvider: React.FC<NavbarProviderProps> = ({ children }) => {
     setActiveMegaMenuItem(null);
     setIsHoveringMegaMenu(false);
     setIsSidebarOpen(false);
+    useUIStore.getState().setMobileSidebarOpen(false);
+    document.body.style.overflow = '';
   }, []);
 
 

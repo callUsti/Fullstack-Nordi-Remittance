@@ -3,7 +3,7 @@
 // ============================================================================
 
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavbar } from "@contexts/navbar-context";
 import {
@@ -262,25 +262,24 @@ const MobileNavItem: React.FC<MobileNavItemProps> = ({ item, index }) => {
 // MOBILE NAVBAR COMPONENT
 // ========================
 export const MobileNavbar: React.FC = () => {
-  const { isMobileMenuOpen, closeMobileMenu } = useNavbar();
+  const { isMobileMenuOpen, closeMobileMenu, closeAll } = useNavbar();
   const location = useLocation();
+  const navigate = useNavigate();
 
-  // Force close menu unconditionally on route change
+  // Force close menu and sidebar unconditionally on route or hash change
   useEffect(() => {
-    closeMobileMenu();
-  }, [location.pathname, closeMobileMenu]);
+    closeAll();
+  }, [location.pathname, location.hash, closeAll]);
 
-  // Prevent body scroll when menu is open
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isMobileMenuOpen]);
+  // Never keep the mobile drawer visible over auth routes
+  if (location.pathname.startsWith("/auth")) {
+    return null;
+  }
+
+  const handleAuthNavigate = (path: string) => {
+    closeAll();
+    navigate(path);
+  };
 
   return (
     <AnimatePresence>
@@ -364,17 +363,23 @@ export const MobileNavbar: React.FC = () => {
 
               {/* CTA Buttons */}
               <div className="space-y-2 sm:space-y-2.5">
-                <Link to="/auth/login" onClick={closeMobileMenu} className="block w-full">
-                  <Button variant="primary" className="w-full text-xs sm:text-sm py-1.5 sm:py-2 h-9 sm:h-10">
-                    <Lock size={14} className="mr-1.5 sm:mr-2 sm:w-[16px] sm:h-[16px]" />
-                    Internet Banking
-                  </Button>
-                </Link>
-                <Link to="/auth/signup" onClick={closeMobileMenu} className="block w-full">
-                  <Button variant="outline" className="w-full text-xs sm:text-sm py-1.5 sm:py-2 h-9 sm:h-10">
-                    Open Account
-                  </Button>
-                </Link>
+                <Button
+                  type="button"
+                  variant="primary"
+                  onClick={() => handleAuthNavigate("/auth/login")}
+                  className="w-full text-xs sm:text-sm py-1.5 sm:py-2 h-9 sm:h-10"
+                >
+                  <Lock size={14} className="mr-1.5 sm:mr-2 sm:w-[16px] sm:h-[16px]" />
+                  Internet Banking
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => handleAuthNavigate("/auth/signup")}
+                  className="w-full text-xs sm:text-sm py-1.5 sm:py-2 h-9 sm:h-10"
+                >
+                  Open Account
+                </Button>
               </div>
             </div>
           </motion.div>

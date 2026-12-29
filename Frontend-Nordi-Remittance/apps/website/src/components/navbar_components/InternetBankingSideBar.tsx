@@ -32,17 +32,15 @@ const sidebarVariants = {
 // COMPONENT
 // ========================
 const InternetBankingSideBar: React.FC = () => {
-  const { isSidebarOpen, closeSidebar } = useNavbar();
+  const { isSidebarOpen, closeSidebar, closeAll } = useNavbar();
   const { branding } = useBranding();
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Close sidebar automatically on route change (e.g., when reaching auth/login)
+  // Close sidebar and mobile menu automatically on route change (e.g., reaching auth/login)
   React.useEffect(() => {
-    if (isSidebarOpen) {
-      closeSidebar();
-    }
-  }, [location.pathname, closeSidebar]);
+    closeAll();
+  }, [location.pathname, closeAll]);
 
   // Do not show the sidebar on authentication routes
   if (location.pathname.startsWith("/auth")) {
@@ -51,7 +49,7 @@ const InternetBankingSideBar: React.FC = () => {
 
   // Handle navigation with sidebar close
   const handleNavigate = (path: string) => {
-    closeSidebar();
+    closeAll();
     navigate(path);
   };
 
