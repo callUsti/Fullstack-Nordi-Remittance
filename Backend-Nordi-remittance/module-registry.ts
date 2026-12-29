@@ -158,6 +158,13 @@ const ROUTE_MODULES: RouteModule[] = [
     prefix: '/permissions',
     loader: () => import('./modules/permissions/permissions.routes.js'),
   },
+
+  // ── Support & Live Chat ───────────────────────────────────────────────
+  {
+    name: 'Support',
+    prefix: '/support',
+    loader: () => import('./modules/support/support.routes.js'),
+  },
 ];
 
 // ============================================================================

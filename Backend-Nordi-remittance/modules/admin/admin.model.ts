@@ -181,6 +181,9 @@ const OperationalTaskSchema = new Schema({
 const SupportTicketSchema = new Schema({
   ticketId: { type: String, required: true, unique: true, default: uuidv4 },
   user: { type: String, ref: "Users", required: true },
+  isGuest: { type: Boolean, default: false },
+  guestName: { type: String },
+  guestEmail: { type: String },
   subject: { type: String, required: true },
   category: {
     type: String,
@@ -193,11 +196,13 @@ const SupportTicketSchema = new Schema({
       "billing",
       "other",
     ],
+    default: "other",
     required: true,
   },
   priority: {
     type: String,
     enum: ["low", "medium", "high", "urgent"],
+    default: "medium",
     required: true,
   },
   status: {
@@ -206,9 +211,10 @@ const SupportTicketSchema = new Schema({
     default: "open",
   },
   assignedTo: { type: String },
-  description: { type: String, required: true },
-  attachments: [{ type: String }],
+  description: { type: String, default: "" },
+  attachments: [{ type: Schema.Types.Mixed }],
   resolution: { type: String },
+  lastMessageAt: { type: Date, default: Date.now },
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now },
   closedAt: { type: Date },
@@ -222,10 +228,30 @@ const SupportMessageSchema = new Schema({
   },
   messageId: { type: String, required: true, unique: true, default: uuidv4 },
   sender: { type: String, required: true },
-  senderType: { type: String, enum: ["user", "admin"], required: true },
-  message: { type: String, required: true },
-  attachments: [{ type: String }],
+  senderName: { type: String },
+  senderType: {
+    type: String,
+    enum: ["user", "admin", "guest", "system"],
+    required: true,
+  },
+  message: { type: String, default: "" },
+  attachments: [
+    {
+      url: { type: String, required: true },
+      resourceType: {
+        type: String,
+        enum: ["image", "video", "raw", "audio"],
+        default: "raw",
+      },
+      format: { type: String },
+      name: { type: String },
+    },
+  ],
   isInternal: { type: Boolean, default: false },
+  readAt: { type: Date, default: null },
+  editedAt: { type: Date, default: null },
+  deletedAt: { type: Date, default: null },
+  isUnsent: { type: Boolean, default: false },
   createdAt: { type: Date, default: Date.now, immutable: true },
 });
 

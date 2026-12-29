@@ -201,7 +201,8 @@ export default function UserRoutes() {
       <Route path="rewards/offers" element={<SpecialOffers />} />
       <Route path="rewards/partners" element={<PartnerDiscounts />} />
 
-      {/* Support */}
+      {/* Support & Live Messages */}
+      <Route path="messages" element={<LiveChat />} />
       <Route path="support" element={<ContactUs />} />
       <Route path="support/contact" element={<ContactUs />} />
       <Route path="support/chat" element={<LiveChat />} />

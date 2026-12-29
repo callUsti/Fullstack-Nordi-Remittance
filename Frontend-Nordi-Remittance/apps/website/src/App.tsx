@@ -10,6 +10,7 @@ import { PageLoader } from "@components/ui/Spinner";
 import ThemeProvider from "@contexts/ThemeProvider";
 import { ProtectedRoute } from "@components/shared/ProtectedRoute";
 import { useBranding } from "@hooks/queries/useBranding";
+import { FloatingLiveChat } from "@components/support/FloatingLiveChat";
 import "./App.css";
 
 // Landing Routes
@@ -74,6 +75,9 @@ function App() {
               />
             </Routes>
           </Suspense>
+
+          {/* Global Floating Live Chat (Visitors, Customers & Admin Multi-Chat Desk) */}
+          <FloatingLiveChat />
         </Router>
       </ThemeProvider>
     </ErrorBoundary>

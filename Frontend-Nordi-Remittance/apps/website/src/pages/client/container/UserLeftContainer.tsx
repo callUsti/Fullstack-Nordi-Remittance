@@ -185,6 +185,7 @@ const menuItems = [
     children: [
       { title: "Contact Us", route: "/customer/support/contact" },
       { title: "Live Chat", route: "/customer/support/chat" },
+      { title: "Messages", route: "/customer/messages" },
       { title: "FAQs", route: "/customer/support/faqs" },
       { title: "Schedule Appointment", route: "/customer/support/appointment" },
     ],

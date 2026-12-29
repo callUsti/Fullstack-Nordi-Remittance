@@ -160,6 +160,7 @@ const menu = [
     icon: <Mail size={20} />,
     route: "/admin/communications",
     children: [
+      { title: "Live Chat Messages", route: "/admin/messages" },
       { title: "Email Templates", route: "/admin/communications/email-templates" },
       { title: "SMS Templates", route: "/admin/communications/sms-templates" },
       { title: "Push Notifications", route: "/admin/communications/push" },

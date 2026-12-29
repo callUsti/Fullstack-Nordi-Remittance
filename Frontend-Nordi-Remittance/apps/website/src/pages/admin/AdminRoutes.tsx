@@ -86,6 +86,7 @@ import EmailTemplates from "./app/communications/EmailTemplates";
 import SmsTemplates from "./app/communications/SmsTemplates";
 import PushNotifications from "./app/communications/PushNotifications";
 import Campaigns from "./app/communications/Campaigns";
+import AdminMessages from "./app/communications/AdminMessages";
 
 // Settings
 import SystemSettings from "./app/settings/SystemSettings";
@@ -175,8 +176,10 @@ export default function AdminRoutes() {
       <Route path="fraud/aml" element={<AmlMonitoring />} />
       {/* Audit Logs */}
       <Route path="logs" element={<AuditLogs />} />
-      {/* Communications */}
+      {/* Communications & Live Chat Messages */}
+      <Route path="messages" element={<AdminMessages />} />
       <Route path="communications" element={<EmailCommunications />} />
+      <Route path="communications/live-chat" element={<AdminMessages />} />
       <Route path="communications/email-templates" element={<EmailTemplates />} />
       <Route path="communications/sms-templates" element={<SmsTemplates />} />
       <Route path="communications/push" element={<PushNotifications />} />
