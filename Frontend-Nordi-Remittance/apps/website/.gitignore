@@ -70,7 +70,6 @@ out
 
 # Gatsby files (if applicable)
 .cache/
-public
 
 # Vite
 *.local

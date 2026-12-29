@@ -9,7 +9,7 @@ import { Request, Response, NextFunction } from "express";
 import {
   extensionToMimeType,
   allowedExtensions,
-} from "@core/utils/extentions.js";
+} from "../core/utils/extentions.js";
 import path from "path";
 import { CloudinaryUploadResult } from "../types/index.js";
 
