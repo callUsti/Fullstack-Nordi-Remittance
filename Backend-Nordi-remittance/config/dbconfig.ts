@@ -8,11 +8,13 @@ const connectDB = async (): Promise<void> => {
     }
 
     const isProduction = process.env.NODE_ENV === 'production';
+    const maxPoolSize = Number(process.env.MONGODB_MAX_POOL_SIZE) || 10;
+    const minPoolSize = Number(process.env.MONGODB_MIN_POOL_SIZE) || 2;
 
     await mongoose.connect(uri, {
-      // Connection pool — tune based on expected concurrency
-      maxPoolSize: isProduction ? 50 : 10,
-      minPoolSize: isProduction ? 10 : 2,
+      // Lightweight connection pool suited for managed hosting (tunable via env)
+      maxPoolSize,
+      minPoolSize,
       // Timeouts
       serverSelectionTimeoutMS: 5000,
       socketTimeoutMS: 45000,

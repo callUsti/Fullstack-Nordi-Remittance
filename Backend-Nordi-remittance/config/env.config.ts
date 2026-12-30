@@ -48,6 +48,7 @@ interface EnvConfig {
   JWT_ISSUER: string;
 
   // Redis
+  REDIS_URL: string;
   REDIS_HOST: string;
   REDIS_PORT: number;
   REDIS_PASSWORD: string;
@@ -194,6 +195,7 @@ export const env: EnvConfig = {
   JWT_ISSUER: getEnvString('JWT_ISSUER', 'nordea-remittance'),
 
   // Redis
+  REDIS_URL: getEnvString('REDIS_URL', ''),
   REDIS_HOST: getEnvString('REDIS_HOST', 'localhost'),
   REDIS_PORT: getEnvNumber('REDIS_PORT', 6379),
   REDIS_PASSWORD: getEnvString('REDIS_PASSWORD', ''),

@@ -57,37 +57,45 @@ export async function getRedisClient(): Promise<RedisClientType> {
  */
 async function initializeRedis(): Promise<void> {
   try {
-    // Build connection options from shared config
-    const opts = buildRedisOptions({
-      host: env.REDIS_HOST,
-      port: env.REDIS_PORT,
-      password: env.REDIS_PASSWORD,
-      db: env.REDIS_DB,
-    });
+    // Prefer external REDIS_URL (or BULLMQ_REDIS_URL), fall back to REDIS_HOST/PORT/PASSWORD
+    const externalUrl = (env.REDIS_URL || '').trim();
+    const opts = buildRedisOptions(
+      externalUrl
+        ? { url: externalUrl }
+        : {
+            host: env.REDIS_HOST,
+            port: env.REDIS_PORT,
+            password: env.REDIS_PASSWORD,
+            db: env.REDIS_DB,
+          },
+    );
 
     // buildRedisOptions returns either a string URL or a flat options object
-    // node-redis's createClient expects { socket: { host, port }, password }
-    const socketConfig =
-      typeof opts === 'string'
-        ? { url: opts }
-        : {
-            username: (opts as RedisConnectionOptions).username || 'default',
-            password: (opts as RedisConnectionOptions).password || undefined,
-            database: (opts as RedisConnectionOptions).db,
-            socket: {
-              host: (opts as RedisConnectionOptions).host || 'localhost',
-              port: (opts as RedisConnectionOptions).port || 6379,
-              reconnectStrategy: (retries: number) => {
-                if (retries > 10) {
-                  Logger.error('[Redis] Max reconnection attempts reached');
-                  return new Error('Max reconnection attempts reached');
-                }
-                return Math.min(retries * 100, 3000);
-              },
-            },
-          };
+    // node-redis's createClient expects { socket: { host, port, tls }, password }
+    const reconnectStrategy = (retries: number) => {
+      if (retries > 10) {
+        Logger.error('[Redis] Max reconnection attempts reached');
+        return new Error('Max reconnection attempts reached');
+      }
+      return Math.min(retries * 100, 3000);
+    };
 
-    redisClient = createClient(socketConfig);
+    if (typeof opts === 'string') {
+      redisClient = createClient({ url: opts });
+    } else {
+      const conn = opts as RedisConnectionOptions;
+      const baseSocket = {
+        host: conn.host || 'localhost',
+        port: conn.port || 6379,
+        reconnectStrategy,
+      };
+      redisClient = createClient({
+        username: conn.username || 'default',
+        password: conn.password || undefined,
+        database: conn.db,
+        socket: conn.tls ? { ...baseSocket, tls: true as const } : { ...baseSocket, tls: false as const },
+      });
+    }
 
     redisClient.on('error', (err) => {
       Logger.error(`[Redis] Client Error: ${err.message}`);

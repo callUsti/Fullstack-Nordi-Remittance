@@ -27,15 +27,13 @@ let sharedBullConnection: any = null;
 function getConnection() {
   if (sharedBullConnection) return sharedBullConnection;
 
+  const bullUrl = (env.BULLMQ_REDIS_URL || '').trim();
+  if (!bullUrl) {
+    throw new Error('BULLMQ_REDIS_URL is not set — refusing to fall back to cache REDIS_URL');
+  }
+
   sharedBullConnection = createIoredisClient(
-    env.BULLMQ_REDIS_URL
-      ? env.BULLMQ_REDIS_URL
-      : {
-          host: env.REDIS_HOST,
-          port: env.REDIS_PORT,
-          password: env.REDIS_PASSWORD,
-          db: env.REDIS_DB,
-        },
+    { url: bullUrl },
     "BullMQ",
     {
       maxRetriesPerRequest: null as any, // REQUIRED BY BULLMQ FOR BLOCKING JOBS

@@ -60,13 +60,14 @@ export function buildRedisOptions(
     try {
       const u = new URL(url);
       const dbNum = u.pathname.length > 1 ? parseDb(u.pathname.slice(1)) : undefined;
+      const useTls = tls ?? u.protocol === 'rediss:';
       return {
         host: u.hostname,
         port: u.port ? parseInt(u.port, 10) : 6379,
         password: u.password ? decodeURIComponent(u.password) : undefined,
         username: u.username ? decodeURIComponent(u.username) : undefined,
         db: dbNum,
-        tls: tls ? {} : undefined,
+        tls: useTls ? {} : undefined,
       };
     } catch {
       // If URL parsing fails, return the raw string — ioredis can handle it
