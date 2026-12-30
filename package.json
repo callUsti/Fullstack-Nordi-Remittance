@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "description": "Nordi Remittance - Full-Stack Fintech Banking Platform",
-  "type": "module",
   "scripts": {
     "prepare": "husky || true",
     "lint:frontend": "cd Frontend-Nordi-Remittance && npm run lint",
