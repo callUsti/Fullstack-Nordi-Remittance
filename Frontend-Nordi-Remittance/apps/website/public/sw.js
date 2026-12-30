@@ -4,7 +4,7 @@
 // Never caches API responses, auth requests, WebSocket traffic, or HTML as assets.
 // ============================================================================
 
-const CACHE_NAME = "remitwave-pwa-v2";
+const CACHE_NAME = "remitwave-pwa-v3";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE_URLS = [
   "/offline.html",
