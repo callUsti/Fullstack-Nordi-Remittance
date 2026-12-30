@@ -104,13 +104,18 @@ export async function bootstrapServices(server: Server): Promise<void> {
     Logger.warn('[Startup] Database seeding failed — continuing', { error });
   }
 
-  // ── WebSocket (non-critical) ───────────────────────────────────────────
-  await initOptionalService(
-    'WebSocket',
-    'websocket',
-    () => initializeWebSocket(server),
-    'real-time features unavailable',
-  );
+  // ── WebSocket (non-critical; disable on hosts without WS via ENABLE_WEBSOCKET=false) ──
+  if (process.env.ENABLE_WEBSOCKET === 'false') {
+    serviceStatus.websocket = 'disabled';
+    Logger.info('[Startup] WebSocket disabled via ENABLE_WEBSOCKET=false');
+  } else {
+    await initOptionalService(
+      'WebSocket',
+      'websocket',
+      () => initializeWebSocket(server),
+      'real-time features unavailable',
+    );
+  }
 
   // ── Redis (non-critical) ───────────────────────────────────────────────
   await initOptionalService(
@@ -138,13 +143,18 @@ export async function bootstrapServices(server: Server): Promise<void> {
   serviceStatus.kafka = 'disabled';
   Logger.info('[Startup] Kafka disabled — events handled by no-op adapter (BullMQ + Redis remain active)');
 
-  // ── BullMQ Workers (non-critical) ──────────────────────────────────────
-  await initOptionalService(
-    'BullMQ Workers',
-    'bullmq',
-    () => startWorkers(),
-    'background jobs unavailable',
-  );
+  // ── BullMQ Workers (non-critical; disable on managed web hosts via ENABLE_WORKERS=false) ──
+  if (process.env.ENABLE_WORKERS === 'false') {
+    serviceStatus.bullmq = 'disabled';
+    Logger.info('[Startup] BullMQ Workers disabled via ENABLE_WORKERS=false');
+  } else {
+    await initOptionalService(
+      'BullMQ Workers',
+      'bullmq',
+      () => startWorkers(),
+      'background jobs unavailable',
+    );
+  }
 }
 
 // ============================================================================

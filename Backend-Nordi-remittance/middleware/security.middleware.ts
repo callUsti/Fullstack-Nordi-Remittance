@@ -26,13 +26,13 @@ export const corsMiddleware = cors({
 
     const normalizedOrigin = origin.trim().replace(/\/+$/, "");
     const allowedOrigins = env.CORS_ORIGINS.map((o) => o.trim().replace(/\/+$/, ""));
-    const isRemitwaveVercelPreview = /^https:\/\/remitwave(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(
-      normalizedOrigin,
-    );
+    const isAllowedDomain =
+      /^https:\/\/(?:www\.)?quadiancapital\.com$/i.test(normalizedOrigin) ||
+      /^https:\/\/remitwave(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(normalizedOrigin);
 
     if (
       allowedOrigins.includes(normalizedOrigin) ||
-      isRemitwaveVercelPreview ||
+      isAllowedDomain ||
       env.NODE_ENV === "development"
     ) {
       return callback(null, true);
@@ -72,14 +72,26 @@ export const helmetMiddleware = helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
-      scriptSrc: ["'self'"],
-      imgSrc: ["'self'", "data:", "https:"],
-      connectSrc: ["'self'"],
-      fontSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      scriptSrc: [
+        "'self'",
+        "'unsafe-inline'",
+        "'unsafe-eval'",
+        "https://*.clerk.accounts.dev",
+        "https://*.clerk.dev",
+      ],
+      imgSrc: ["'self'", "data:", "blob:", "https:"],
+      connectSrc: [
+        "'self'",
+        "https:",
+        "wss:",
+        "https://*.clerk.accounts.dev",
+        "https://*.clerk.dev",
+      ],
+      fontSrc: ["'self'", "data:", "https://fonts.gstatic.com"],
       objectSrc: ["'none'"],
-      mediaSrc: ["'self'"],
-      frameSrc: ["'none'"],
+      mediaSrc: ["'self'", "blob:", "https:"],
+      frameSrc: ["'self'", "https://*.clerk.accounts.dev", "https://*.clerk.dev"],
     },
   },
   crossOriginEmbedderPolicy: false,

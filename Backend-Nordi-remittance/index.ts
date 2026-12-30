@@ -8,8 +8,11 @@
 //   4. Server lifecycle (init-setup.ts)
 // ============================================================================
 
-import express, { type Express, type Request, type Response } from 'express';
+import express, { type Express, type Request, type Response, type NextFunction } from 'express';
 import http from 'http';
+import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
 import cookieParser from 'cookie-parser';
 import compression from 'compression';
 
@@ -58,7 +61,19 @@ const server = http.createServer(app);
 // ============================================================================
 
 const API_PREFIX = '/api/v1';
-const PORT = env.PORT || 5000;
+const PORT = Number(process.env.PORT) || env.PORT || 3000;
+const HOST = env.HOST || '0.0.0.0';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Resolve compiled Vite website dist/ regardless of working directory.
+// From dist/index.js -> ../../Frontend-Nordi-Remittance/apps/website/dist
+const FRONTEND_DIST_PATH = process.env.FRONTEND_DIST_PATH
+  ? path.resolve(process.env.FRONTEND_DIST_PATH)
+  : path.resolve(__dirname, '../../Frontend-Nordi-Remittance/apps/website/dist');
+const FRONTEND_INDEX_HTML = path.join(FRONTEND_DIST_PATH, 'index.html');
+const HAS_FRONTEND_BUILD = fs.existsSync(FRONTEND_INDEX_HTML);
 
 // ============================================================================
 // MIDDLEWARE PIPELINE
@@ -103,6 +118,15 @@ app.use(metricsMiddleware);
 // HEALTH & OBSERVABILITY ENDPOINTS
 // ============================================================================
 
+app.get('/api/health', (_req: Request, res: Response) => {
+  res.status(HttpStatus.OK).json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    environment: env.NODE_ENV,
+  });
+});
+
 app.get('/health', (_req: Request, res: Response) => {
   res.status(HttpStatus.OK).json({
     status: 'healthy',
@@ -146,16 +170,82 @@ async function startServer(): Promise<void> {
   // 4. Sentry error handler (must be before custom error handler)
   setupSentryExpress(app);
 
-  // 5. 404 + global error handler (must be last)
+  // 5. Serve compiled Vite website (unified single-server Hostinger deployment)
+  if (HAS_FRONTEND_BUILD) {
+    // Long-term immutable caching for Vite hashed bundles
+    app.use(
+      '/assets',
+      express.static(path.join(FRONTEND_DIST_PATH, 'assets'), {
+        index: false,
+        maxAge: '1y',
+        immutable: true,
+      }),
+    );
+
+    // PWA service worker must never be aggressively cached
+    app.get('/sw.js', (_req: Request, res: Response) => {
+      res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.sendFile(path.join(FRONTEND_DIST_PATH, 'sw.js'));
+    });
+
+    // Web app manifest with proper MIME type
+    app.get('/manifest.webmanifest', (_req: Request, res: Response) => {
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+      res.sendFile(path.join(FRONTEND_DIST_PATH, 'manifest.webmanifest'));
+    });
+
+    // Other static public assets (icons, offline.html, etc.) — no caching for HTML
+    app.use(
+      express.static(FRONTEND_DIST_PATH, {
+        index: false,
+        maxAge: '1d',
+        setHeaders: (res, filePath) => {
+          if (filePath.endsWith('.html')) {
+            res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+          }
+        },
+      }),
+    );
+
+    // Express 5-compatible SPA fallback (never intercepts /api, /socket.io, /health, /metrics, or missing files)
+    app.use((req: Request, res: Response, next: NextFunction) => {
+      if (req.method !== 'GET' && req.method !== 'HEAD') {
+        return next();
+      }
+      const p = req.path;
+      if (
+        p === '/api' ||
+        p.startsWith('/api/') ||
+        p.startsWith('/socket.io') ||
+        p === '/health' ||
+        p.startsWith('/health/') ||
+        p === '/metrics' ||
+        path.extname(p) !== ''
+      ) {
+        return next();
+      }
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+      return res.sendFile(FRONTEND_INDEX_HTML);
+    });
+  }
+
+  // 6. 404 + global error handler (must be last)
   app.use(notFoundHandler);
   app.use(errorHandler);
 
-  // 6. Wire process-level signal and crash handlers
+  // 7. Wire process-level signal and crash handlers
   registerProcessHandlers(server);
 
-  // 7. Start listening
-  server.listen(PORT, env.HOST, () => {
+  // 8. Start listening on HOST:PORT
+  server.listen(PORT, HOST, () => {
     printStartupBanner(PORT, API_PREFIX);
+    if (HAS_FRONTEND_BUILD) {
+      Logger.info(`  🌐  Frontend    : serving ${FRONTEND_DIST_PATH}`);
+    } else {
+      Logger.warn(`  ⚠️  Frontend    : build not found at ${FRONTEND_DIST_PATH} (API-only mode)`);
+    }
   });
 }
 

@@ -157,13 +157,13 @@ export const env: EnvConfig = {
   BASE_URL: getEnvString(
     'BASE_URL',
     process.env.NODE_ENV === 'production'
-      ? 'https://fullstack-nordi-remittance.onrender.com'
+      ? 'https://quadiancapital.com'
       : 'http://localhost:3000'
   ),
   FRONTEND_URL: getEnvString(
     'FRONTEND_URL',
     process.env.NODE_ENV === 'production'
-      ? 'https://remitwave.vercel.app'
+      ? 'https://quadiancapital.com'
       : 'http://localhost:5173'
   ),
 
@@ -206,11 +206,15 @@ export const env: EnvConfig = {
     new Set(
       [
         ...getEnvArray('CORS_ORIGINS', [
+          'https://quadiancapital.com',
+          'https://www.quadiancapital.com',
           'https://remitwave.vercel.app',
           'https://fullstack-nordi-remittance.onrender.com',
           'http://localhost:3000',
           'http://localhost:5173',
         ]),
+        'https://quadiancapital.com',
+        'https://www.quadiancapital.com',
         'https://remitwave.vercel.app',
         'https://fullstack-nordi-remittance.onrender.com',
         ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
