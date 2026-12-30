@@ -19,7 +19,7 @@
     "build:frontend": "npm run install:frontend && npm run build:website && npm run install:backend && npm run build:backend",
     "build:backend": "cd Backend-Nordi-remittance && npm run build",
     "install:frontend": "cd Frontend-Nordi-Remittance && pnpm install --prod=false --frozen-lockfile --filter remitwave...",
-    "install:backend": "cd Backend-Nordi-remittance && npm ci --include=dev --legacy-peer-deps",
+    "install:backend": "cd Backend-Nordi-remittance && PUPPETEER_SKIP_DOWNLOAD=true npm ci --include=dev --legacy-peer-deps",
     "build": "npm run install:frontend && npm run build:website && npm run install:backend && npm run build:backend",
     "build:fast": "npm run build:website && npm run build:backend",
     "start": "node server.js",

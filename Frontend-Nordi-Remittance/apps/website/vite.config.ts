@@ -10,6 +10,24 @@ export default defineConfig(({ mode }) => ({
   esbuild: {
     drop: mode === "production" ? ["console", "debugger"] : [],
   },
+  build: {
+    target: "es2020",
+    sourcemap: false,
+    chunkSizeWarningLimit: 600,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "vendor-react": ["react", "react-dom", "react-router-dom"],
+          "vendor-motion": ["framer-motion"],
+          "vendor-charts": ["recharts"],
+          "vendor-query": ["@tanstack/react-query"],
+          "vendor-clerk": ["@clerk/clerk-react"],
+          "vendor-icons": ["lucide-react"],
+          "vendor-socket": ["socket.io-client"],
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       "@core": path.resolve(__dirname, "src/core"),
