@@ -4,9 +4,25 @@
 
 import dotenv from 'dotenv';
 import path from 'path';
+import fs from 'fs';
+import { fileURLToPath } from 'url';
 
-// Load environment variables
-dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+const __envFilename = fileURLToPath(import.meta.url);
+const __envDirname = path.dirname(__envFilename);
+
+// Load unified root .env (works whether started from repo root or Backend-Nordi-remittance,
+// from tsx source config/env.config.ts or compiled dist/config/env.config.js)
+const envCandidates = [
+  path.resolve(process.cwd(), '.env'),
+  path.resolve(__envDirname, '../../.env'),
+  path.resolve(__envDirname, '../../../.env'),
+];
+for (const candidate of envCandidates) {
+  if (fs.existsSync(candidate)) {
+    dotenv.config({ path: candidate });
+    break;
+  }
+}
 
 // ============================================================================
 // ENVIRONMENT VALIDATION
