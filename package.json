@@ -17,7 +17,7 @@
     "test": "npm run test:frontend && npm run test:backend",
     "build:frontend": "cd Frontend-Nordi-Remittance && pnpm --filter remitwave build",
     "build:backend": "cd Backend-Nordi-remittance && npm run build",
-    "install:frontend": "cd Frontend-Nordi-Remittance && pnpm install --frozen-lockfile --filter remitwave...",
+    "install:frontend": "cd Frontend-Nordi-Remittance && pnpm install --prod=false --frozen-lockfile --filter remitwave...",
     "install:backend": "cd Backend-Nordi-remittance && npm ci --include=dev --legacy-peer-deps",
     "build": "npm run install:frontend && npm run build:frontend && npm run install:backend && npm run build:backend",
     "build:fast": "npm run build:frontend && npm run build:backend",
