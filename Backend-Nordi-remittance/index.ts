@@ -99,6 +99,19 @@ app.use(botDdosMiddleware);
 // Legacy manual IP blocklist check
 app.use(ipBlockingMiddleware);
 
+// Serve Vite hashed static bundles BEFORE CORS/body-parsing so same-origin
+// assets never trigger CORS errors on preview domains or waste CPU.
+if (HAS_FRONTEND_BUILD) {
+  app.use(
+    '/assets',
+    express.static(path.join(FRONTEND_DIST_PATH, 'assets'), {
+      index: false,
+      maxAge: '1y',
+      immutable: true,
+    }),
+  );
+}
+
 // CORS
 app.use(corsMiddleware);
 

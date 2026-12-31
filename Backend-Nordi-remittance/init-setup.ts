@@ -97,11 +97,17 @@ export async function bootstrapServices(server: Server): Promise<void> {
     'continuing without centralised logging',
   );
 
-  // ── Database seeders (non-critical) ────────────────────────────────────
-  try {
-    await runSeeders();
-  } catch (error) {
-    Logger.warn('[Startup] Database seeding failed — continuing', { error });
+  // ── Database seeders (skip in production unless RUN_SEEDERS=true) ───────
+  // Running seeders on every cold start wastes ~3-4s and DB round-trips
+  // (especially on Hostinger/LiteSpeed lsnode which restarts after 300s idle).
+  if (env.NODE_ENV === 'production' && process.env.RUN_SEEDERS !== 'true') {
+    Logger.info('[Startup] Skipping automatic seeders in production (set RUN_SEEDERS=true to run)');
+  } else {
+    try {
+      await runSeeders();
+    } catch (error) {
+      Logger.warn('[Startup] Database seeding failed — continuing', { error });
+    }
   }
 
   // ── WebSocket (non-critical; disable on hosts without WS via ENABLE_WEBSOCKET=false) ──
