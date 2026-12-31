@@ -53,6 +53,17 @@ Thumbs.db
 
 # ── Docker ───────────────────────────────────────────────────────────────────
 docker-compose.override.yml
+Dockerfile
+Dockerfile.*
+docker-compose.yml
+docker-compose.dev.yml
+docker-compose.prod.yml
+
+# ── Internal / Deployment Configs (kept local only) ──────────────────────────
+.agent/
+docs/
+render.yaml
+vercel.json
 
 # ── Terraform ────────────────────────────────────────────────────────────────
 *.tfstate
