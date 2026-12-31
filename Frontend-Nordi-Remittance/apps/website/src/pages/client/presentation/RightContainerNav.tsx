@@ -117,25 +117,25 @@ const RightContainerNav: React.FC<RightContainerNavProps> = ({ onOpenMobileMenu 
 
   return (
     <nav className="w-full border-b border-blue-100 bg-white transition-colors duration-200 dark:border-gray-800 dark:bg-gray-900">
-      <div className="mx-auto max-w-7xl px-4 py-1.5 sm:px-6 lg:px-8">
-        <div className="flex h-14 items-center justify-between">
+      <div className="mx-auto max-w-7xl px-3 py-1 sm:px-6 sm:py-1.5 lg:px-8">
+        <div className="flex h-12 items-center justify-between lg:h-14">
           {/* ── Left: Mobile Drawer Trigger + Logo + Greeting ── */}
-          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             {onOpenMobileMenu && (
               <motion.button
                 type="button"
                 aria-label="Open navigation menu"
                 whileTap={{ scale: 0.92 }}
                 onClick={onOpenMobileMenu}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50/80 text-blue-700 transition hover:bg-blue-100 dark:border-gray-700 dark:bg-gray-800 dark:text-blue-300 lg:hidden"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50/70 text-blue-700 transition hover:bg-blue-100 dark:border-gray-700 dark:bg-gray-800 dark:text-blue-300 lg:hidden"
               >
-                <Menu size={20} />
+                <Menu size={17} />
               </motion.button>
             )}
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-sm font-medium text-white shadow-sm">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-[11px] font-semibold text-white shadow-sm lg:h-9 lg:w-9 lg:rounded-xl lg:text-sm lg:font-medium">
               NR
             </div>
-            <span className="text-base font-medium text-blue-700 dark:text-blue-300">Nordi</span>
+            <span className="text-sm font-semibold tracking-tight text-blue-700 dark:text-blue-300 lg:text-base lg:font-medium">Nordi</span>
             <div className="ml-2 hidden items-center text-sm lg:flex">
               <span className="mr-1 text-blue-400 dark:text-blue-500">{greeting},</span>
               <span className="max-w-[180px] truncate font-medium text-blue-700 dark:text-blue-300">
@@ -242,7 +242,7 @@ const RightContainerNav: React.FC<RightContainerNavProps> = ({ onOpenMobileMenu 
             {/* Theme Toggle */}
             <div ref={themeRef} className="relative">
               <motion.button
-                className="rounded-full bg-blue-50 p-2 text-blue-500 transition hover:bg-blue-100 dark:bg-gray-800 dark:text-blue-400 dark:hover:bg-gray-700"
+                className="rounded-full bg-blue-50 p-1.5 text-blue-500 transition hover:bg-blue-100 dark:bg-gray-800 dark:text-blue-400 dark:hover:bg-gray-700 lg:p-2"
                 whileTap={{ scale: 0.9 }}
                 onClick={() => {
                   setIsThemeOpen(!isThemeOpen);
@@ -251,7 +251,7 @@ const RightContainerNav: React.FC<RightContainerNavProps> = ({ onOpenMobileMenu 
                 }}
                 title={`Theme: ${mode}`}
               >
-                {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+                {isDarkMode ? <Sun size={16} className="lg:h-[18px] lg:w-[18px]" /> : <Moon size={16} className="lg:h-[18px] lg:w-[18px]" />}
               </motion.button>
 
               <AnimatePresence>
@@ -292,13 +292,13 @@ const RightContainerNav: React.FC<RightContainerNavProps> = ({ onOpenMobileMenu 
 
             {/* Notifications */}
             <motion.button
-              className="relative rounded-full bg-blue-50 p-2 text-blue-500 transition hover:bg-blue-100 dark:bg-gray-800 dark:text-blue-400 dark:hover:bg-gray-700"
+              className="relative rounded-full bg-blue-50 p-1.5 text-blue-500 transition hover:bg-blue-100 dark:bg-gray-800 dark:text-blue-400 dark:hover:bg-gray-700 lg:p-2"
               whileTap={{ scale: 0.9 }}
               onClick={() => navigate("/customer/notifications")}
             >
-              <Bell size={18} />
+              <Bell size={16} className="lg:h-[18px] lg:w-[18px]" />
               {unreadCount > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] text-white">
+                <span className="absolute -right-0.5 -top-0.5 flex h-3.5 min-w-[14px] items-center justify-center rounded-full bg-blue-600 px-1 text-[9px] text-white lg:h-4 lg:min-w-[16px] lg:text-[10px]">
                   {unreadCount > 99 ? "99+" : unreadCount}
                 </span>
               )}
@@ -314,14 +314,14 @@ const RightContainerNav: React.FC<RightContainerNavProps> = ({ onOpenMobileMenu 
             </motion.button>
 
             {/* Profile Avatar + Dropdown */}
-            <div ref={profileRef} className="relative ml-1">
+            <div ref={profileRef} className="relative ml-0.5 lg:ml-1">
               <motion.button
                 onClick={() => {
                   setIsProfileOpen(!isProfileOpen);
                   setIsAccountOpen(false);
                   setIsThemeOpen(false);
                 }}
-                className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-blue-200 bg-blue-50/70 dark:border-gray-700 dark:bg-gray-900"
+                className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-blue-200 bg-blue-50/70 dark:border-gray-700 dark:bg-gray-900 lg:h-9 lg:w-9 lg:border-2"
                 whileTap={{ scale: 0.95 }}
               >
                 {avatarUrl ? (

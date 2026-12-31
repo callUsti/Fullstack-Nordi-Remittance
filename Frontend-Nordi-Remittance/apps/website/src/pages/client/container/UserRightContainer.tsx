@@ -16,7 +16,7 @@ const UserRightContainer = ({ children, onOpenMobileMenu }: UserRightContainerPr
 
       {/* Scrollable Content with bottom clearance for mobile bottom nav */}
       <div
-        className="flex-1 overflow-y-auto overflow-x-hidden bg-gray-50 pb-20 dark:bg-gray-950 lg:pb-0"
+        className="client-main-scroll flex-1 overflow-y-auto overflow-x-hidden bg-gray-50 pb-[74px] dark:bg-gray-950 lg:pb-0"
         style={{ WebkitOverflowScrolling: "touch" }}
       >
         {children}

@@ -18,7 +18,7 @@ const UserMainLayout = () => {
 
   return (
     <>
-      <div className="flex h-[100dvh] w-full overflow-hidden bg-white transition-colors duration-200 dark:bg-gray-950">
+      <div className="client-shell flex h-[100dvh] w-full overflow-hidden bg-white transition-colors duration-200 dark:bg-gray-950">
         {/* Left Container - docked on desktop (lg+), slide-over drawer on mobile/tablet */}
         <UserLeftContainer
           mobileOpen={mobileMenuOpen}

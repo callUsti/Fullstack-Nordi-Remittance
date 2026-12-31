@@ -1,6 +1,0 @@
-UNIFIED_BUILD_EXIT=0
-Backend-Nordi-remittance/dist/index.js exists=True
-Frontend-Nordi-Remittance/apps/website/dist/index.html exists=True
-Frontend-Nordi-Remittance/apps/website/dist/manifest.webmanifest exists=True
-Frontend-Nordi-Remittance/apps/website/dist/sw.js exists=True
-Frontend-Nordi-Remittance/apps/website/dist/icon.svg exists=True

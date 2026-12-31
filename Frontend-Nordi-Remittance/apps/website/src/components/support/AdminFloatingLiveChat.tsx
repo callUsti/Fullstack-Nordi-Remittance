@@ -22,6 +22,7 @@ import { supportRepository, type ChatAttachment } from "@core/api/repositories/s
 import { useSupportChatStore } from "@store/supportChat.store";
 import { useResumableUpload } from "@hooks/useResumableUpload";
 import { useAdminCustomerCall } from "@hooks/useAdminCustomerCall";
+import { useDraggableFloatingPosition } from "@hooks/useDraggableFloatingPosition";
 import { UploadProgressList } from "./UploadProgressList";
 import { ChatMessageBubble } from "./ChatMessageBubble";
 
@@ -64,6 +65,13 @@ export const AdminFloatingLiveChat: React.FC = () => {
   const chunksRef = useRef<Blob[]>([]);
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { elRef: dragRef, position, isDragging, dragHandlers, shouldIgnoreClick } =
+    useDraggableFloatingPosition({
+      storageKey: "nordi_admin_chat_launcher_pos",
+      defaultRight: 16,
+      defaultBottom: 16,
+      defaultBottomMobile: 78,
+    });
 
   const refreshTickets = useCallback(async () => {
     if (!accessToken) return;
@@ -231,10 +239,21 @@ export const AdminFloatingLiveChat: React.FC = () => {
 
   return (
     <div
+      ref={af.open ? undefined : dragRef}
+      style={
+        af.open
+          ? undefined
+          : {
+              left: 0,
+              top: 0,
+              transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
+              willChange: isDragging ? "transform" : undefined,
+            }
+      }
       className={
         af.open
           ? "fixed inset-0 z-[95] sm:inset-auto sm:right-4 sm:bottom-4"
-          : "fixed right-4 bottom-4 z-[95]"
+          : "fixed z-[95] select-none touch-none"
       }
     >
       <audio ref={remoteAudioRef} autoPlay playsInline className="hidden" />
@@ -242,13 +261,23 @@ export const AdminFloatingLiveChat: React.FC = () => {
       {!af.open ? (
         <button
           type="button"
-          onClick={() => setAdminFloating({ open: true })}
-          className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-3 text-xs font-semibold text-white shadow-xl hover:bg-indigo-700 transition-all"
+          title="Drag to move • Tap to open Admin Live Desk"
+          aria-label="Open Admin Live Desk (draggable)"
+          {...dragHandlers}
+          onClick={(e) => {
+            if (shouldIgnoreClick(e)) return;
+            setAdminFloating({ open: true });
+          }}
+          className={`inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-2 text-[11px] font-semibold text-white shadow-lg ring-1 ring-white/15 transition-shadow sm:gap-2 sm:px-3.5 sm:py-2.5 sm:text-xs ${
+            isDragging
+              ? "cursor-grabbing scale-105 shadow-2xl"
+              : "cursor-grab hover:bg-indigo-700 hover:shadow-xl active:scale-95"
+          }`}
         >
-          <MessageCircle className="h-4 w-4 text-emerald-400" />
-          <span>Admin Live Desk</span>
+          <MessageCircle className="h-3.5 w-3.5 text-emerald-400 sm:h-4 sm:w-4" />
+          <span>Live Desk</span>
           {totalUnread > 0 && (
-            <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-500 px-1.5 text-[10px] font-bold text-white">
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-500 px-1 text-[9px] font-bold text-white sm:h-5 sm:min-w-5 sm:text-[10px]">
               {totalUnread}
             </span>
           )}
