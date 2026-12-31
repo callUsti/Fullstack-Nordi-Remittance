@@ -290,7 +290,7 @@ export async function isIpTemporarilyBanned(
 
   try {
     const raw = await redis.get(`nordi:ban:ip:${ipKeyHash(ip)}`);
-    if (!raw) return null;
+    if (!raw || typeof raw !== 'string') return null;
     const parsed = JSON.parse(raw) as Partial<BanEntry>;
     if (!parsed?.expiresAt || parsed.expiresAt <= now) return null;
     const remainingSec = Math.max(1, Math.ceil((parsed.expiresAt - now) / 1000));
