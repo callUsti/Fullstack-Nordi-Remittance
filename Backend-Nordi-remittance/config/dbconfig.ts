@@ -35,7 +35,7 @@ const connectDB = async (): Promise<void> => {
     } as ConnectOptions);
 
     console.log(
-      `✅ MongoDB connected successfully [pool: ${isProduction ? 50 : 10}, autoIndex: ${!isProduction}]`,
+      `✅ MongoDB connected successfully [pool: ${minPoolSize}-${maxPoolSize}, autoIndex: ${!isProduction}]`,
     );
 
     // Connection event handlers

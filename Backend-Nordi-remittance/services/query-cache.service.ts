@@ -114,16 +114,23 @@ export async function invalidateCache(cacheKey: string): Promise<void> {
 }
 
 /**
- * Invalidate all cache keys matching a pattern
+ * Invalidate all cache keys matching a pattern using non-blocking SCAN.
  */
 export async function invalidateCachePattern(pattern: string): Promise<void> {
   try {
     const redis = await getRedisClient();
     if (!redis) return;
 
-    const keys = await redis.keys(pattern);
-    if (keys.length > 0) {
-      await redis.del(keys);
+    const batch: string[] = [];
+    for await (const key of redis.scanIterator({ MATCH: pattern, COUNT: 100 })) {
+      const keysToPush = Array.isArray(key) ? key : [key];
+      batch.push(...keysToPush);
+      if (batch.length >= 100) {
+        await redis.del(batch.splice(0, batch.length));
+      }
+    }
+    if (batch.length > 0) {
+      await redis.del(batch);
     }
   } catch {
     // Silent fail

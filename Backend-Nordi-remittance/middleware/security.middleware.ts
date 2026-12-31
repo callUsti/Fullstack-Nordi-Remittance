@@ -12,6 +12,11 @@ import {
   IpBlockedError,
   ValidationError,
 } from "../core/errors/AppError.js";
+import {
+  banIpManually,
+  unbanIpManually,
+  recordViolation,
+} from "./bot-ddos.middleware.js";
 
 // ============================================================================
 // CORS CONFIGURATION
@@ -102,26 +107,36 @@ export const helmetMiddleware = helmet({
 // RATE LIMITING (In-Memory for now, Redis in production)
 // ============================================================================
 
-interface RateLimitStore {
-  [key: string]: {
-    count: number;
-    resetAt: number;
-  };
-}
+const MAX_RATE_LIMIT_ENTRIES = 10_000;
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
 
-const rateLimitStore: RateLimitStore = {};
-
-function cleanupRateLimitStore(): void {
-  const now = Date.now();
-  for (const key in rateLimitStore) {
-    if (rateLimitStore[key].resetAt < now) {
-      delete rateLimitStore[key];
+function cleanupRateLimitStore(now = Date.now()): void {
+  for (const [key, entry] of rateLimitStore) {
+    if (entry.resetAt < now) {
+      rateLimitStore.delete(key);
     }
   }
 }
 
-// Cleanup every 5 minutes
-setInterval(cleanupRateLimitStore, 5 * 60 * 1000);
+function enforceRateLimitStoreBound(now = Date.now()): void {
+  if (rateLimitStore.size < MAX_RATE_LIMIT_ENTRIES) return;
+  cleanupRateLimitStore(now);
+  if (rateLimitStore.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const excess = Math.ceil(MAX_RATE_LIMIT_ENTRIES * 0.1);
+    let removed = 0;
+    for (const key of rateLimitStore.keys()) {
+      rateLimitStore.delete(key);
+      removed += 1;
+      if (removed >= excess) break;
+    }
+  }
+}
+
+// Cleanup every 5 minutes (unref so timer never blocks graceful shutdown/tests)
+const rateLimitCleanupTimer = setInterval(() => cleanupRateLimitStore(), 5 * 60 * 1000);
+if (typeof rateLimitCleanupTimer.unref === "function") {
+  rateLimitCleanupTimer.unref();
+}
 
 export function rateLimit(
   options: {
@@ -136,23 +151,25 @@ export function rateLimit(
     windowMs = env.RATE_LIMIT_WINDOW_MS,
     maxRequests = env.RATE_LIMIT_MAX_REQUESTS,
     keyGenerator = (req: Request) => req.ip || "unknown",
-    message = "Too many requests, please try again later",
   } = options;
 
   return (req: Request, res: Response, next: NextFunction): void => {
     const key = `ratelimit:${keyGenerator(req)}`;
     const now = Date.now();
 
-    if (!rateLimitStore[key] || rateLimitStore[key].resetAt < now) {
-      rateLimitStore[key] = {
+    let entry = rateLimitStore.get(key);
+    if (!entry || entry.resetAt < now) {
+      enforceRateLimitStoreBound(now);
+      entry = {
         count: 1,
         resetAt: now + windowMs,
       };
+      rateLimitStore.set(key, entry);
     } else {
-      rateLimitStore[key].count++;
+      entry.count++;
     }
 
-    const { count, resetAt } = rateLimitStore[key];
+    const { count, resetAt } = entry;
     const remaining = Math.max(0, maxRequests - count);
     const retryAfter = Math.ceil((resetAt - now) / 1000);
 
@@ -205,18 +222,24 @@ export const transactionRateLimit = rateLimit({
 });
 
 // ============================================================================
-// IP BLOCKING
+// IP BLOCKING (bounded local cache + delegated to Redis-backed bot-ddos layer)
 // ============================================================================
 
+const MAX_BLOCKED_IPS = 10_000;
 const blockedIPs = new Set<string>();
-const suspiciousIPs = new Map<string, number>(); // IP -> failure count
 
 export function blockIP(ip: string): void {
+  if (blockedIPs.size >= MAX_BLOCKED_IPS) {
+    const oldest = blockedIPs.values().next().value;
+    if (oldest) blockedIPs.delete(oldest);
+  }
   blockedIPs.add(ip);
+  banIpManually(ip);
 }
 
 export function unblockIP(ip: string): void {
   blockedIPs.delete(ip);
+  unbanIpManually(ip);
 }
 
 export function isIPBlocked(ip: string): boolean {
@@ -224,14 +247,7 @@ export function isIPBlocked(ip: string): boolean {
 }
 
 export function recordSuspiciousActivity(ip: string): void {
-  const count = (suspiciousIPs.get(ip) || 0) + 1;
-  suspiciousIPs.set(ip, count);
-
-  // Auto-block after 10 suspicious activities
-  if (count >= 10) {
-    blockIP(ip);
-    suspiciousIPs.delete(ip);
-  }
+  void recordViolation({ ip, weight: 1, reason: "suspicious_activity" });
 }
 
 export function ipBlockingMiddleware(

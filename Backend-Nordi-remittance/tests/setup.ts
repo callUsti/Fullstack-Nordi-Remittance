@@ -123,6 +123,8 @@ vi.mock('../services/redis.service.js', () => ({
   getBlocked: vi.fn().mockResolvedValue(null),
   setBlocked: vi.fn().mockResolvedValue('OK'),
   getRateLimitInfo: vi.fn().mockResolvedValue(null),
+  isRedisConnected: vi.fn().mockReturnValue(false),
+  getRedisClient: vi.fn().mockResolvedValue(null),
 }));
 
 // Mock WebSocket service

@@ -214,7 +214,13 @@ export function metricsMiddleware(
   res.on("finish", () => {
     const durationNs = Number(process.hrtime.bigint() - start);
     const durationS = durationNs / 1e9;
-    const route = normalizeRoute(req.route?.path || req.path || "unknown");
+    // Guard against unbounded label cardinality from random/scanner URLs.
+    // Only record exact route patterns when Express matched a route handler.
+    const route = req.route?.path
+      ? normalizeRoute(`${req.baseUrl || ""}${req.route.path}`)
+      : req.path === "/health" || req.path.startsWith("/health/") || req.path === "/api/health"
+        ? normalizeRoute(req.path)
+        : "unmatched";
     const statusCode = String(res.statusCode);
 
     httpRequestDuration.observe(

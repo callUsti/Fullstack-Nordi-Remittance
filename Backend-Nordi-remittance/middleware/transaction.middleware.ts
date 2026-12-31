@@ -23,17 +23,30 @@ import { constants } from '../config/env.config.js';
 // IDEMPOTENCY KEY HANDLING
 // ============================================================================
 
+const MAX_IDEMPOTENCY_ENTRIES = 10_000;
 const idempotencyStore = new Map<string, { response: any; timestamp: number }>();
 
-// Cleanup old entries every 10 minutes
-setInterval(() => {
+// Cleanup old entries every 10 minutes (unref so timer never blocks shutdown/tests)
+const idempotencyCleanupTimer = setInterval(() => {
   const cutoff = Date.now() - 24 * 60 * 60 * 1000; // 24 hours
   for (const [key, value] of idempotencyStore.entries()) {
     if (value.timestamp < cutoff) {
       idempotencyStore.delete(key);
     }
   }
+  if (idempotencyStore.size >= MAX_IDEMPOTENCY_ENTRIES) {
+    const excess = Math.ceil(MAX_IDEMPOTENCY_ENTRIES * 0.1);
+    let removed = 0;
+    for (const key of idempotencyStore.keys()) {
+      idempotencyStore.delete(key);
+      removed += 1;
+      if (removed >= excess) break;
+    }
+  }
 }, 10 * 60 * 1000);
+if (typeof idempotencyCleanupTimer.unref === 'function') {
+  idempotencyCleanupTimer.unref();
+}
 
 /**
  * Handle idempotency for transaction requests

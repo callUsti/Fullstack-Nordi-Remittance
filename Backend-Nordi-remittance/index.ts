@@ -26,6 +26,7 @@ import {
   helmetMiddleware,
   ipBlockingMiddleware,
 } from './middleware/security.middleware.js';
+import { botDdosMiddleware } from './middleware/bot-ddos.middleware.js';
 import {
   requestIdMiddleware,
   clientIpMiddleware,
@@ -56,6 +57,11 @@ import {
 const app: Express = express();
 const server = http.createServer(app);
 
+// Slowloris & stalled-connection protection (matches/exceeds Nginx keepalive_timeout=65s)
+server.keepAliveTimeout = 65_000;
+server.headersTimeout = 66_000;
+server.requestTimeout = 30_000;
+
 // ============================================================================
 // CONSTANTS
 // ============================================================================
@@ -85,26 +91,31 @@ app.set('trust proxy', 1);
 // Security headers
 app.use(helmetMiddleware);
 
+// Bot, crawler, exploit-probe, IP-blacklist & DDoS burst protection
+// Placed BEFORE body parsing, cookies, compression, and metrics so abusive
+// traffic is dropped in O(1) without burning CPU/RAM.
+app.use(botDdosMiddleware);
+
+// Legacy manual IP blocklist check
+app.use(ipBlockingMiddleware);
+
 // CORS
 app.use(corsMiddleware);
 
-// Body parsing
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+// Body parsing (bounded global limit; upload routes use multer with their own limits)
+app.use(express.json({ limit: env.JSON_BODY_LIMIT }));
+app.use(express.urlencoded({ extended: true, limit: env.JSON_BODY_LIMIT }));
 
 // Cookie parsing
 app.use(cookieParser(env.JWT_SECRET));
 
-// Compression
-app.use(compression());
+// Compression (skip tiny payloads where gzip overhead exceeds savings)
+app.use(compression({ threshold: 1024 }));
 
 // Request tracking
 app.use(requestIdMiddleware);
 app.use(clientIpMiddleware);
 app.use(deviceInfoMiddleware);
-
-// IP blocking
-app.use(ipBlockingMiddleware);
 
 // Request logging (skip during tests)
 if (env.NODE_ENV !== 'test') {

@@ -302,14 +302,27 @@ export async function cacheDelete(key: string): Promise<boolean> {
 }
 
 /**
- * Delete multiple keys by pattern
+ * Delete multiple keys by pattern using non-blocking SCAN (never KEYS in production).
  */
 export async function cacheDeletePattern(pattern: string): Promise<number> {
   try {
     const client = await getRedisClient();
-    const keys = await client.keys(pattern);
-    if (keys.length === 0) return 0;
-    return await client.del(keys);
+    let deleted = 0;
+    const batch: string[] = [];
+
+    for await (const key of client.scanIterator({ MATCH: pattern, COUNT: 100 })) {
+      const keysToPush = Array.isArray(key) ? key : [key];
+      batch.push(...keysToPush);
+      if (batch.length >= 100) {
+        deleted += await client.del(batch.splice(0, batch.length));
+      }
+    }
+
+    if (batch.length > 0) {
+      deleted += await client.del(batch);
+    }
+
+    return deleted;
   } catch (error) {
     console.error(`[Redis] Cache delete pattern error for ${pattern}:`, error);
     return 0;

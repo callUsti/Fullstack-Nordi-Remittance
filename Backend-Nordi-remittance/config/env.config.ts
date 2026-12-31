@@ -75,6 +75,13 @@ interface EnvConfig {
   RATE_LIMIT_WINDOW_MS: number;
   RATE_LIMIT_MAX_REQUESTS: number;
   CORS_ORIGINS: string[];
+  JSON_BODY_LIMIT: string;
+  BOT_PROTECTION_ENABLED: boolean;
+  IP_BLACKLIST: string[];
+  IP_ALLOWLIST: string[];
+  DDOS_BURST_LIMIT: number;
+  DDOS_BURST_WINDOW_MS: number;
+  IP_BAN_STRIKE_THRESHOLD: number;
 
   // Admin
   ADMIN_EMAIL: string;
@@ -220,6 +227,13 @@ export const env: EnvConfig = {
   BCRYPT_ROUNDS: getEnvNumber('BCRYPT_ROUNDS', 12),
   RATE_LIMIT_WINDOW_MS: getEnvNumber('RATE_LIMIT_WINDOW_MS', 900000), // 15 minutes
   RATE_LIMIT_MAX_REQUESTS: getEnvNumber('RATE_LIMIT_MAX_REQUESTS', 100),
+  JSON_BODY_LIMIT: getEnvString('JSON_BODY_LIMIT', '1mb'),
+  BOT_PROTECTION_ENABLED: getEnvBoolean('BOT_PROTECTION_ENABLED', true),
+  IP_BLACKLIST: getEnvArray('IP_BLACKLIST', []).filter(Boolean),
+  IP_ALLOWLIST: getEnvArray('IP_ALLOWLIST', []).filter(Boolean),
+  DDOS_BURST_LIMIT: getEnvNumber('DDOS_BURST_LIMIT', 60),
+  DDOS_BURST_WINDOW_MS: getEnvNumber('DDOS_BURST_WINDOW_MS', 1000),
+  IP_BAN_STRIKE_THRESHOLD: getEnvNumber('IP_BAN_STRIKE_THRESHOLD', 3),
   CORS_ORIGINS: Array.from(
     new Set(
       [
